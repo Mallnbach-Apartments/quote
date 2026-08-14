@@ -678,29 +678,59 @@ const ACTIVITIES = {
 };
 const WEBSITE_URLS = { de:'https://de.mallnbach.com', en:'https://en.mallnbach.com', nl:'https://www.mallnbach.com' };
 
+// Personal welcome story shown at the top of the PDF, opening with the
+// guest's name. Family intro and EV-charger note stay constant; only the
+// activity examples in the middle swap by season.
+const WELCOME_STORY = {
+  de: {
+    summer: 'Wir sind Erik, Annemiek und Willem Jan – eine niederländische Familie, die 2019 nach Mallnitz gezogen ist, um Mallnbach Apartments mit viel Herzblut zu führen. Wir haben dieses Angebot ganz persönlich für Sie zusammengestellt und heißen Sie bei Ihrer Ankunft gerne selbst willkommen. Ob beim gemeinsamen Pizzabacken am Lagerfeuer, beim Entspannen in unserem Garten am Mallnitzbach oder bei einem Spaziergang durch die Berge – wir freuen uns darauf, Ihren Urlaub in Mallnitz zu einer echten Erfahrung zu machen. Reisen Sie mit dem Elektroauto an? Bei uns steht Ihnen eine Ladestation zur Verfügung, sodass Sie sich um das Aufladen keine Sorgen machen müssen.',
+    winter: 'Wir sind Erik, Annemiek und Willem Jan – eine niederländische Familie, die 2019 nach Mallnitz gezogen ist, um Mallnbach Apartments mit viel Herzblut zu führen. Wir haben dieses Angebot ganz persönlich für Sie zusammengestellt und heißen Sie bei Ihrer Ankunft gerne selbst willkommen. Ob beim Langlaufen auf den Loipen rund um Mallnitz, beim Rodeln bei der Stockerhütte, bei einer Schneeschuhwanderung mit einem Ranger (inklusive mit der Alpine-Pearls-Karte) oder beim Skifahren am Ankogel, am Mölltaler Gletscher oder in einem der anderen Skigebiete – wir freuen uns darauf, Ihren Winterurlaub in Mallnitz zu einer echten Erfahrung zu machen. Reisen Sie mit dem Elektroauto an? Bei uns steht Ihnen eine Ladestation zur Verfügung, sodass Sie sich um das Aufladen keine Sorgen machen müssen.',
+  },
+  en: {
+    summer: "We're Erik, Annemiek and Willem Jan — a Dutch family who moved to Mallnitz in 2019 to run Mallnbach Apartments with a lot of heart. We've put this quote together personally for you, and we'll be there to welcome you ourselves when you arrive. Whether it's baking pizza together around the campfire, relaxing in our garden by the Mallnitzbach, or a walk through the mountains — we can't wait to make your stay in Mallnitz a real experience. Travelling by electric car? There's a charger for electric cars on site, so you won't have to worry about charging the car.",
+    winter: "We're Erik, Annemiek and Willem Jan — a Dutch family who moved to Mallnitz in 2019 to run Mallnbach Apartments with a lot of heart. We've put this quote together personally for you, and we'll be there to welcome you ourselves when you arrive. Whether it's cross-country skiing on the loipes around Mallnitz, tobogganing by the Stockerhütte, a snowshoe hike with a ranger (included with the Alpine Pearls card), or skiing at Ankogel, the Mölltaler Glacier, or one of the other ski areas — we can't wait to make your winter stay in Mallnitz a real experience. Travelling by electric car? There's a charger for electric cars on site, so you won't have to worry about charging the car.",
+  },
+  nl: {
+    summer: "Wij zijn Erik, Annemiek en Willem Jan – een Nederlands gezin dat in 2019 naar Mallnitz is verhuisd om Mallnbach Apartments met veel liefde te runnen. Wij hebben deze offerte persoonlijk voor u samengesteld en heten u bij aankomst graag zelf welkom. Of het nu is bij het samen pizza's bakken bij het kampvuur, ontspannen in onze tuin aan de Mallnitzbach, of een wandeling door de bergen – wij kijken ernaar uit om van uw vakantie in Mallnitz een echte belevenis te maken. Reist u met de elektrische auto? Bij ons staat een laadpaal tot uw beschikking, zodat u zich geen zorgen hoeft te maken over het opladen van de auto.",
+    winter: "Wij zijn Erik, Annemiek en Willem Jan – een Nederlands gezin dat in 2019 naar Mallnitz is verhuisd om Mallnbach Apartments met veel liefde te runnen. Wij hebben deze offerte persoonlijk voor u samengesteld en heten u bij aankomst graag zelf welkom. Of het nu is bij het langlaufen op de loipes rond Mallnitz, sleeën bij de Stockerhütte, een sneeuwschoenwandeling met een ranger (inbegrepen bij de Alpine Pearls-kaart), of skiën bij de Ankogel, de Mölltaler Gletsjer of een van de andere skigebieden – wij kijken ernaar uit om van uw winterse vakantie in Mallnitz een echte belevenis te maken. Reist u met de elektrische auto? Bij ons staat een laadpaal tot uw beschikking, zodat u zich geen zorgen hoeft te maken over het opladen van de auto.",
+  },
+};
+
 // Fixed "why Mallnbach" story shown in the PDF instead of the seasonal
 // winter/summer activities block — same for every quote, written as a
 // short narrative rather than a bullet list.
 const DESTINATION_HIGHLIGHTS = {
   de: {
     title: 'Mallnbach Apartments – Ihr Urlaubsziel:',
-    paragraphs: [
+    summer: [
       'Mallnbach Apartments liegt mitten im Nationalpark Hohe Tauern – der perfekte Ausgangspunkt für einen unvergesslichen Urlaub. Direkt von unserem Grundstück aus wandern Sie los: zahlreiche herrliche Routen beginnen buchstäblich vor der Tür, für Einsteiger ebenso wie für erfahrene Wanderer.',
       'Abends treffen sich unsere Gäste gerne am Lagerfeuer zu einem gemütlichen Pizza-Abend in unserem Garten am Mallnitzbach, wo Sie mühelos andere Reisende kennenlernen.',
+    ],
+    winter: [
+      'Mallnbach Apartments liegt an der perfekten Lage für den Winter: Der Skibus hält direkt vor unserer Tür und bringt Sie bequem in die Skigebiete der Region. Auch zahlreiche Winterwanderungen starten direkt ab unserer Unterkunft.',
+      'Der perfekte Ort, um den Winter in vollen Zügen zu genießen.',
     ],
   },
   en: {
     title: 'Mallnbach Apartments – your holiday destination:',
-    paragraphs: [
+    summer: [
       "Mallnbach Apartments sits right in the middle of the Hohe Tauern National Park — the perfect base for an unforgettable holiday. You can set off hiking straight from our doorstep: countless beautiful routes start literally at our location, for beginners and experienced hikers alike.",
       "In the evenings, guests love gathering around the campfire for a relaxed pizza night in our garden by the Mallnitzbach, where you'll easily meet fellow travellers.",
+    ],
+    winter: [
+      "Mallnbach Apartments is in the perfect spot for winter: the ski bus stops right outside our door and takes you comfortably to the region's ski areas. Numerous winter hikes also start directly from our accommodation.",
+      "The perfect place to enjoy winter to the fullest.",
     ],
   },
   nl: {
     title: 'Mallnbach Apartments jouw vakantiebestemming:',
-    paragraphs: [
+    summer: [
       'Mallnbach Apartments ligt midden in het Nationalpark Hohe Tauern – de perfecte uitvalsbasis voor een onvergetelijke vakantie. Vanaf onze locatie wandelt u zo de bergen in: talloze schitterende routes beginnen letterlijk voor de deur, voor beginners én ervaren wandelaars.',
       '\'s Avonds komen gasten graag samen rond het kampvuur voor een gezellige pizza-avond in onze tuin aan de Mallnitzbach, waar u moeiteloos andere reizigers ontmoet.',
+    ],
+    winter: [
+      'Mallnbach Apartments ligt ideaal voor de winter: de skibus stopt direct voor onze deur en brengt u gemakkelijk naar de skigebieden van de regio. Ook talloze winterwandelingen starten direct vanaf onze locatie.',
+      'De perfecte plek om optimaal van de winter te genieten.',
     ],
   },
 };
@@ -749,6 +779,8 @@ const T = {
     exBreakfast:'Frühstück', exBreakfastDesc:'Hausgemacht, mit regionalen Produkten',
     exBreakfastIncluded:'Im Preis dieses Apartments inbegriffen',
     exDog:'Hund', exDogDesc:'Mitreisender Hund, pro Nacht',
+    discountsTitle:'Rabatte', discountReturning:'Stammgast-Rabatt (5%)', discountReturningDesc:'5% auf den Übernachtungspreis für wiederkehrende Gäste',
+    discountManual:'Individueller Rabatt', discountManualDesc:'Manuell festgelegter Rabattbetrag in €',
     evNote:'⚡ E-Auto-Ladepunkt vor Ort verfügbar, € 0,60 pro kWh — wird separat nach Verbrauch abgerechnet und ist nicht in dieser Schätzung enthalten.',
     multiRoomExtrasNote:'Frühstück und Hund gelten einmalig für die gesamte Buchung, nicht pro Apartment.',
     copyQuoteLink:'Link zu diesem Angebot kopieren', linkCopied:'Link kopiert ✓',
@@ -759,7 +791,7 @@ const T = {
     bookNowNote:'Sind Datum und Apartment auf der Buchungsseite nicht automatisch ausgewählt, wählen Sie diese bitte einmal manuell aus.',
     aboutApartmentTitle:'Ihr Apartment',
     welcomeGreetingPrefix:'Liebe/r', welcomeGreetingFallback:'Liebe Gäste,',
-    welcomeStoryBody:'Wir sind Erik, Annemiek und Willem Jan – eine niederländische Familie, die 2019 nach Mallnitz gezogen ist, um Mallnbach Apartments mit viel Herzblut zu führen. Wir haben dieses Angebot ganz persönlich für Sie zusammengestellt und heißen Sie bei Ihrer Ankunft gerne selbst willkommen. Ob beim gemeinsamen Pizzabacken am Lagerfeuer, beim Entspannen in unserem Garten am Mallnitzbach oder bei einem Spaziergang durch die Berge – wir freuen uns darauf, Ihren Urlaub in Mallnitz zu einer echten Erfahrung zu machen. Reisen Sie mit dem Elektroauto an? Bei uns steht Ihnen eine Ladestation zur Verfügung, sodass Sie sich um das Aufladen keine Sorgen machen müssen.',
+    
     sharedTitle:'Ihr persönliches Angebot von Mallnbach Apartments', sharedIntro:'Wir haben dieses Angebot speziell für Sie zusammengestellt. Unten finden Sie die Details und einen Link zur direkten Buchung.',
     sharedBookCta:'Jetzt direkt buchen', sharedContactNote:'Fragen zu diesem Angebot? Kontaktieren Sie uns unter info@mallnbach.com oder +43 664 514 6964.',
     perPersonPerNight:'pro Person/Nacht', perStay:'pro Aufenthalt', perNightUnit:'pro Nacht',
@@ -807,6 +839,8 @@ const T = {
     exBreakfast:'Breakfast', exBreakfastDesc:'Home-made, with local produce',
     exBreakfastIncluded:'Included in this apartment\'s rate',
     exDog:'Dog', exDogDesc:'Travelling dog, per night',
+    discountsTitle:'Discounts', discountReturning:'Returning guest discount (5%)', discountReturningDesc:'5% off the accommodation price for returning guests',
+    discountManual:'Custom discount', discountManualDesc:'Manually set discount amount in €',
     evNote:'⚡ EV charging point on site, €0.60 per kWh — billed separately based on usage and not included in this estimate.',
     multiRoomExtrasNote:'Breakfast and dog apply once for the whole booking, not per apartment.',
     copyQuoteLink:'Copy link to this quote', linkCopied:'Link copied ✓',
@@ -817,7 +851,7 @@ const T = {
     bookNowNote:"If the dates and apartment aren't already selected on the booking page, please select them once manually.",
     aboutApartmentTitle:'Your apartment',
     welcomeGreetingPrefix:'Dear', welcomeGreetingFallback:'Dear guest,',
-    welcomeStoryBody:"We're Erik, Annemiek and Willem Jan — a Dutch family who moved to Mallnitz in 2019 to run Mallnbach Apartments with a lot of heart. We've put this quote together personally for you, and we'll be there to welcome you ourselves when you arrive. Whether it's baking pizza together around the campfire, relaxing in our garden by the Mallnitzbach, or a walk through the mountains — we can't wait to make your stay in Mallnitz a real experience. Travelling by electric car? There's a charger for electric cars on site, so you won't have to worry about charging the car.",
+    
     sharedTitle:'Your personal quote from Mallnbach Apartments', sharedIntro:"We've put this quote together especially for you. You'll find the details below, along with a link to book directly.",
     sharedBookCta:'Book now', sharedContactNote:'Questions about this quote? Contact us at info@mallnbach.com or +43 664 514 6964.',
     perPersonPerNight:'per person/night', perStay:'per stay', perNightUnit:'per night',
@@ -865,6 +899,8 @@ const T = {
     exBreakfast:'Ontbijt', exBreakfastDesc:'Huisgemaakt, met lokale producten',
     exBreakfastIncluded:'Inbegrepen bij dit appartement',
     exDog:'Hond', exDogDesc:'Meereizende hond, per nacht',
+    discountsTitle:'Kortingen', discountReturning:'Terugkerende gast-korting (5%)', discountReturningDesc:'5% korting op de overnachtingsprijs voor terugkerende gasten',
+    discountManual:'Zelf toegevoegde korting', discountManualDesc:'Handmatig ingesteld kortingsbedrag in €',
     evNote:'⚡ E-laadpunt op locatie beschikbaar, € 0,60 per kWh — wordt apart afgerekend op basis van verbruik en is niet inbegrepen in deze schatting.',
     multiRoomExtrasNote:'Ontbijt en hond gelden eenmalig voor de hele boeking, niet per appartement.',
     copyQuoteLink:'Link naar deze offerte kopiëren', linkCopied:'Link gekopieerd ✓',
@@ -875,7 +911,7 @@ const T = {
     bookNowNote:'Staan de data en het appartement niet automatisch geselecteerd op de boekingspagina? Selecteer deze dan eenmalig handmatig.',
     aboutApartmentTitle:'Uw appartement',
     welcomeGreetingPrefix:'Beste', welcomeGreetingFallback:'Beste gast,',
-    welcomeStoryBody:'Wij zijn Erik, Annemiek en Willem Jan – een Nederlands gezin dat in 2019 naar Mallnitz is verhuisd om Mallnbach Apartments met veel liefde te runnen. Wij hebben deze offerte persoonlijk voor u samengesteld en heten u bij aankomst graag zelf welkom. Of het nu is bij het samen pizza\'s bakken bij het kampvuur, ontspannen in onze tuin aan de Mallnitzbach, of een wandeling door de bergen – wij kijken ernaar uit om van uw vakantie in Mallnitz een echte belevenis te maken. Reist u met de elektrische auto? Bij ons staat een laadpaal tot uw beschikking, zodat u zich geen zorgen hoeft te maken over het opladen van de auto.',
+    
     sharedTitle:'Uw persoonlijke offerte van Mallnbach Apartments', sharedIntro:'Wij hebben deze offerte speciaal voor u samengesteld. Hieronder vindt u de details en een link om direct te boeken.',
     sharedBookCta:'Nu direct boeken', sharedContactNote:'Vragen over deze offerte? Neem contact met ons op via info@mallnbach.com of +43 664 514 6964.',
     perPersonPerNight:'per persoon/nacht', perStay:'per verblijf', perNightUnit:'per nacht',
@@ -902,6 +938,7 @@ let state = {
   checkIn:'', checkOut:'', guests:2,
   roomIds:[],
   extras:{ breakfast:0, dog:false },
+  discounts:{ returning:false, manual:0 },
   firstName:'', lastName:'', email:'', phone:'', message:'', extraInfo:'',
   quoteLogId:null, // ties this session to a row in the local Quotes Dashboard
 };
@@ -1004,7 +1041,9 @@ function renderPrintQuote(){
     <p><b>${t(rb.room.nameKey)}</b> — ${rb.room.size} ${t('sqm')} · ${t('capacity')} ${rb.room.capacity}<br>${t(rb.room.descKey)}</p>
   `).join('');
 
+  const welcomeStory = (WELCOME_STORY[lang] || WELCOME_STORY.en)[season] || (WELCOME_STORY[lang] || WELCOME_STORY.en).summer;
   const highlights = DESTINATION_HIGHLIGHTS[lang] || DESTINATION_HIGHLIGHTS.en;
+  const highlightParagraphs = highlights[season] || highlights.summer;
   const websiteUrl = WEBSITE_URLS[lang] || WEBSITE_URLS.en;
   const bookNowUrl = bookingLink(state.checkIn, state.checkOut, b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.roomEngineId : undefined);
 
@@ -1022,9 +1061,9 @@ function renderPrintQuote(){
 
       <div class="print-story">
         <p class="print-welcome-greeting">${welcomeGreeting}</p>
-        <p>${t('welcomeStoryBody')}</p>
+        <p>${welcomeStory}</p>
         <h3>${highlights.title}</h3>
-        ${highlights.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        ${highlightParagraphs.map(p => `<p>${p}</p>`).join('')}
       </div>
 
       <div class="print-section print-apartment-info">
@@ -1048,6 +1087,8 @@ function renderPrintQuote(){
         <div class="print-row"><span>${t('feeCleaning')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.cleaning)}</b></div>
         <div class="print-row"><span>${t('feeInsurance')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.insurance)}</b></div>
         <div class="print-row"><span>${t('feeTourist')} – ${t('feeTouristNote')}</span><b>${fmtMoney(b.touristTax)}</b></div>
+        ${b.returningDiscount>0 ? `<div class="print-row"><span>${t('discountReturning')}</span><b>−${fmtMoney(b.returningDiscount)}</b></div>` : ''}
+        ${b.manualDiscount>0 ? `<div class="print-row"><span>${t('discountManual')}</span><b>−${fmtMoney(b.manualDiscount)}</b></div>` : ''}
         <div class="print-total"><span>${t('sumTotal')}</span><span>${fmtMoney(b.total)}</span></div>
       </div>
 
@@ -1112,8 +1153,15 @@ function calcBreakdown(){
   const cleaning = FEES.cleaning * selRooms.length;
   const insurance = FEES.insurance * selRooms.length;
   const touristTax = touristTaxTotal(state.checkIn, n, state.guests);
-  const total = roomsTotal + breakfastTotal + dogTotal + cleaning + insurance + touristTax;
-  return { n, roomBreakdowns, roomsTotal, roomCount: selRooms.length, breakfastIncluded, breakfastTotal, dogTotal, cleaning, insurance, touristTax, total };
+  // Discounts apply only to the accommodation total (room nights), not to
+  // mandatory fees, tourist tax, or extras — consistent with how a loyalty
+  // or manual discount would typically be granted on a stay.
+  const returningDiscount = state.discounts.returning ? roomsTotal * 0.05 : 0;
+  const manualDiscount = Math.max(0, Number(state.discounts.manual) || 0);
+  const discountTotal = returningDiscount + manualDiscount;
+  const subtotal = roomsTotal + breakfastTotal + dogTotal + cleaning + insurance + touristTax;
+  const total = Math.max(0, subtotal - discountTotal);
+  return { n, roomBreakdowns, roomsTotal, roomCount: selRooms.length, breakfastIncluded, breakfastTotal, dogTotal, cleaning, insurance, touristTax, returningDiscount, manualDiscount, discountTotal, subtotal, total };
 }
 function calcTotal(){
   const b = calcBreakdown();
@@ -1162,6 +1210,8 @@ function renderSummary(){
     html += `<div class="sum-line"><span>${t('feeCleaning')}${b.roomCount>1?' ×'+b.roomCount:''}</span><span>${fmtMoney(b.cleaning)}</span></div>`;
     html += `<div class="sum-line"><span>${t('feeInsurance')}${b.roomCount>1?' ×'+b.roomCount:''}</span><span>${fmtMoney(b.insurance)}</span></div>`;
     html += `<div class="sum-line"><span>${t('feeTourist')}</span><span>${fmtMoney(b.touristTax)}</span></div>`;
+    if(b.returningDiscount>0) html += `<div class="sum-line" style="color:var(--pine);"><span>${t('discountReturning')}</span><span>−${fmtMoney(b.returningDiscount)}</span></div>`;
+    if(b.manualDiscount>0) html += `<div class="sum-line" style="color:var(--pine);"><span>${t('discountManual')}</span><span>−${fmtMoney(b.manualDiscount)}</span></div>`;
     html += `<div class="sum-line total"><span>${t('sumTotal')}</span><span>${fmtMoney(b.total)}</span></div>`;
     html += `<button class="secondary" id="share-link-btn" style="width:100%;margin-top:14px;font-size:12.5px;" onclick="copyQuoteLink()">${t('copyQuoteLink')}</button>`;
     html += `<button class="secondary" style="width:100%;margin-top:8px;font-size:12.5px;" onclick="previewPdfQuote()">${t('previewPdf')}</button>`;
@@ -1293,6 +1343,32 @@ function renderStep3(){
 
       <p class="rate-note" style="margin-top:16px;">${t('evNote')}</p>
 
+      <div class="info-block" style="margin-top:16px;">
+        <h4>${t('discountsTitle')}</h4>
+        <div class="extra-row">
+          <div>
+            <p class="extra-name">${t('discountReturning')}</p>
+            <p class="extra-desc">${t('discountReturningDesc')}</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" ${state.discounts.returning?'checked':''} onchange="toggleDiscount('returning')">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="extra-row">
+          <div>
+            <p class="extra-name">${t('discountManual')}</p>
+            <p class="extra-desc">${t('discountManualDesc')}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:14px;color:var(--ink-soft);">€</span>
+            <input type="number" min="0" step="1" id="in-discount-manual" value="${state.discounts.manual || ''}" placeholder="0"
+              style="width:80px;padding:8px 10px;border:1px solid var(--stone-line);border-radius:8px;font-family:inherit;font-size:14px;"
+              onchange="onDiscountManualChange(this.value)">
+          </div>
+        </div>
+      </div>
+
       <div class="btn-row">
         <button class="secondary" onclick="goBack()">${t('back')}</button>
         <button class="primary" onclick="goNext()">${t('next')}</button>
@@ -1400,6 +1476,8 @@ function renderSharedView(){
         <div class="cs-row"><span>${t('feeCleaning')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.cleaning)}</b></div>
         <div class="cs-row"><span>${t('feeInsurance')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.insurance)}</b></div>
         <div class="cs-row"><span>${t('feeTourist')}</span><b>${fmtMoney(b.touristTax)}</b></div>
+        ${b.returningDiscount>0 ? `<div class="cs-row" style="color:var(--pine);"><span>${t('discountReturning')}</span><b>−${fmtMoney(b.returningDiscount)}</b></div>` : ''}
+        ${b.manualDiscount>0 ? `<div class="cs-row" style="color:var(--pine);"><span>${t('discountManual')}</span><b>−${fmtMoney(b.manualDiscount)}</b></div>` : ''}
         <div class="cs-total"><span>${t('sumTotal')}</span><span>${fmtMoney(b.total)}</span></div>
       </div>
       <a href="${bookLink}" style="display:inline-block;background:var(--pine);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 26px;border-radius:9px;margin-bottom:8px;">${t('sharedBookCta')}</a>
@@ -1452,6 +1530,12 @@ function changeQty(delta){
   render();
 }
 function toggleExtra(key){ state.extras[key] = !state.extras[key]; renderSummary(); }
+function toggleDiscount(key){ state.discounts[key] = !state.discounts[key]; render(); }
+function onDiscountManualChange(value){
+  const n = Math.max(0, Number(value) || 0);
+  state.discounts.manual = n;
+  render();
+}
 function onFieldChange(key, val){ state[key] = val; }
 
 function goNext(){
@@ -1492,6 +1576,7 @@ function restart(){
   step = 1;
   state = { checkIn:'', checkOut:'', guests:2, roomIds:[],
     extras:{breakfast:0, dog:false},
+    discounts:{returning:false, manual:0},
     firstName:'', lastName:'', email:'', phone:'', message:'', extraInfo:'', quoteLogId:null };
   render();
   window.scrollTo({top:0, behavior:'smooth'});
