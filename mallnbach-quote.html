@@ -306,15 +306,15 @@
   /* One shared style for every info block: same background, same font,
      same size — hierarchy comes from weight/color only, not different
      shades or fonts per section. */
-  .print-story, .print-apartment-info{
+  .print-story, .print-apartment-info, .print-extra-info{
     margin-bottom:6mm;padding:6mm 7mm;background:#F5F3F0;
   }
-  .print-story h3, .print-apartment-info h3{
+  .print-story h3, .print-apartment-info h3, .print-extra-info h3{
     font-size:10.5px;color:var(--pine-dark);margin:3mm 0 3mm;font-weight:800;
   }
-  .print-story h3:first-child{margin-top:0;}
-  .print-story p, .print-apartment-info p{font-size:10.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 3mm;}
-  .print-story p:last-child, .print-apartment-info p:last-child{margin-bottom:0;}
+  .print-story h3:first-child, .print-extra-info h3:first-child{margin-top:0;}
+  .print-story p, .print-apartment-info p, .print-extra-info p{font-size:10.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 3mm;}
+  .print-story p:last-child, .print-apartment-info p:last-child, .print-extra-info p:last-child{margin-bottom:0;}
   .print-welcome-greeting{font-weight:700;color:var(--ink)!important;}
   .print-included-list{font-size:10.5px;color:var(--ink-soft);line-height:1.6;margin:0;}
   .print-included-list b{color:var(--ink);font-weight:700;}
@@ -418,14 +418,14 @@
 // (kept here as the sample/fallback dataset until swapped for a live
 // Lighthouse availability call — see fetchAvailability below).
 const MOCK_ROOMS = [
-  { id:'stappitz',   nameKey:'roomStappitz',   descKey:'roomStappitzDesc',   bookingName:'Apartment Stappitz',   capacity:4, size:55, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_d9f718ac86fb4855bab588ecffa5af55~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Stappitz%20-%20Mallnbach%20Apartments%20.jpeg' },
-  { id:'almblick',   nameKey:'roomAlmblick',   descKey:'roomAlmblickDesc',   bookingName:'Apartment Alm Blick',  capacity:4, size:50, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_750db9d99cdd42c199b044852889c4b6~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnitz%20apartment%20-%20Mallnitz.jpeg' },
-  { id:'ambach',     nameKey:'roomAmbach',     descKey:'roomAmbachDesc',     bookingName:'Apartment Am Bach',    capacity:5, size:55, rates:{low:125, high:170, christmas:185}, photo:'https://static.wixstatic.com/media/e5cc9b_88e776fd2bfa42aeb92386eec153d150~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Living%20room%20Mallnbach.jpg' },
-  { id:'buro',       nameKey:'roomBuro',       descKey:'roomBuroDesc',       bookingName:'Apartment Buro',       capacity:2, size:25, rates:{low:87,  high:103, christmas:125}, breakfastIncluded:true, photo:'https://static.wixstatic.com/media/e5cc9b_3e2a1b5ee7f048cda0a31093cb847ba9~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnbach%20Apartments%20Mallnitz.jpeg' },
-  { id:'sauleck',    nameKey:'roomSauleck',    descKey:'roomSauleckDesc',    bookingName:'Apartment Sauleck',    capacity:2, size:31, rates:{low:72,  high:88,  christmas:110}, photo:'https://static.wixstatic.com/media/e5cc9b_2978fc01dca348339607136ec9a36aa5~mv2.png/v1/fill/w_600,h_600,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnbach%20Apartments_HEIC.png' },
-  { id:'dosen',      nameKey:'roomDosen',      descKey:'roomDosenDesc',      bookingName:'Apartment Dosen',      capacity:4, size:55, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_ac883c0d0fc2405ba1d516bc13d5e799~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Living%20room%20-%20Mallnitz.jpg' },
-  { id:'ankogel',    nameKey:'roomAnkogel',    descKey:'roomAnkogelDesc',    bookingName:'Apartment Ankogel',    capacity:4, size:70, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_c5e54e22805d44ad87621e921d78b28f~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnitz%20wanderurlaub.jpeg' },
-  { id:'hausleralm', nameKey:'roomHausleralm', descKey:'roomHausleralmDesc', bookingName:'Apartment Hausler Alm', capacity:6, size:97, rates:{low:145, high:210, christmas:225}, photo:'https://static.wixstatic.com/media/e5cc9b_c5efd5e19fd04309b4298a68f084f87d~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hausler%20Alm%20-%20Mallnitz.jpeg' },
+  { id:'stappitz',   nameKey:'roomStappitz',   descKey:'roomStappitzDesc',   bookingName:'Apartment Stappitz',   roomEngineId:'43531', capacity:4, size:55, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_b455796aaf694f7395e1bd8c44124446~mv2.jpg/v1/crop/x_229,y_0,w_563,h_750/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Stappitz%20-%20Mallnbach%20Apartments%202_edited.jpg' },
+  { id:'almblick',   nameKey:'roomAlmblick',   descKey:'roomAlmblickDesc',   bookingName:'Apartment Alm Blick',  roomEngineId:'43530', capacity:4, size:50, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_750db9d99cdd42c199b044852889c4b6~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnitz%20apartment%20-%20Mallnitz.jpeg' },
+  { id:'ambach',     nameKey:'roomAmbach',     descKey:'roomAmbachDesc',     bookingName:'Apartment Am Bach',    roomEngineId:'43532', capacity:5, size:55, rates:{low:125, high:170, christmas:185}, photo:'https://static.wixstatic.com/media/e5cc9b_2e6b7075118d4762b8c4f8026c378c54~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnbach%20Am%20Bach.jpeg' },
+  { id:'buro',       nameKey:'roomBuro',       descKey:'roomBuroDesc',       bookingName:'Apartment Buro',       roomEngineId:'43533', capacity:2, size:25, rates:{low:87,  high:103, christmas:125}, breakfastIncluded:true, photo:'https://static.wixstatic.com/media/e5cc9b_3e2a1b5ee7f048cda0a31093cb847ba9~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnbach%20Apartments%20Mallnitz.jpeg' },
+  { id:'sauleck',    nameKey:'roomSauleck',    descKey:'roomSauleckDesc',    bookingName:'Apartment Sauleck',    roomEngineId:'43534', capacity:2, size:31, rates:{low:72,  high:88,  christmas:110}, photo:'https://static.wixstatic.com/media/e5cc9b_2978fc01dca348339607136ec9a36aa5~mv2.png/v1/fill/w_600,h_600,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnbach%20Apartments_HEIC.png' },
+  { id:'dosen',      nameKey:'roomDosen',      descKey:'roomDosenDesc',      bookingName:'Apartment Dosen',      roomEngineId:'43535', capacity:4, size:55, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_ac883c0d0fc2405ba1d516bc13d5e799~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Living%20room%20-%20Mallnitz.jpg' },
+  { id:'ankogel',    nameKey:'roomAnkogel',    descKey:'roomAnkogelDesc',    bookingName:'Apartment Ankogel',    roomEngineId:'43536', capacity:4, size:70, rates:{low:114, high:155, christmas:170}, photo:'https://static.wixstatic.com/media/e5cc9b_c5e54e22805d44ad87621e921d78b28f~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnitz%20wanderurlaub.jpeg' },
+  { id:'hausleralm', nameKey:'roomHausleralm', descKey:'roomHausleralmDesc', bookingName:'Apartment Hausler Alm', roomEngineId:'43537', capacity:6, size:97, rates:{low:145, high:210, christmas:225}, photo:'https://static.wixstatic.com/media/e5cc9b_c5efd5e19fd04309b4298a68f084f87d~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hausler%20Alm%20-%20Mallnitz.jpeg' },
 ];
 // Garden photo — provided directly by the owner (real photo of the
 // Mallnbach garden, courtyard, and picnic/lounge area). Embedded as base64
@@ -477,24 +477,26 @@ async function fetchAvailability(checkIn, checkOut){
 }
 
 // Direct booking engine link — real URL confirmed by the owner (Lighthouse/
-// Stardekk platform). Confirmed working: ?Currency=EUR and ?Language=de-DE
-// (verified live — the page re-renders in that language/currency).
-// TESTED AND NOT WORKING: CheckIn/CheckOut/Room and Arrival/Departure —
-// fetching the live URL with these params returns the exact same empty
-// "CHECK IN"/"CHECK OUT" fields and unfiltered room dropdown as the bare
-// URL, so the engine silently strips them rather than reading them. A
-// support request has been sent to Lighthouse/Stardekk asking for the
-// correct deep-link parameters; update CheckIn/CheckOut/Room below once
-// they reply. Until then this link still gets guests to the right
-// property, just not with dates/room pre-filled — see bookNowNote in the
-// UI, which tells guests to select dates/apartment manually if needed.
-const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/v2/mallnbach-apartments-mallnitz/Rooms/GeneralAvailability';
+// Stardekk platform). CONFIRMED working, verified twice — once by fetching
+// the owner's own live "Direct boeken" buttons on mallnbach.com, once by
+// the owner sending the same links directly: ?language=xx-XX and
+// ?room=NNNNN both correctly set the language and select the specific
+// apartment on the real booking engine.
+// STILL UNCONFIRMED: date pre-fill. Three different param-name guesses
+// (CheckIn/CheckOut, Arrival/Departure, checkin/checkout) have now been
+// tested against the live engine — none visibly pre-fill the "CHECK IN"/
+// "CHECK OUT" fields. They're still appended below since the engine seems
+// to just ignore params it doesn't recognise rather than erroring on them,
+// so there's no downside — but treat dates as unconfirmed until Lighthouse/
+// Stardekk support replies with the correct parameter names.
+const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz';
+const BOOKING_LANGUAGE_CODES = { de:'de-DE', en:'en-GB', nl:'nl-NL' };
 
-function bookingLink(checkIn, checkOut, roomName){
-  // Falls back gracefully to the plain booking page if params turn out
-  // to be unsupported — the guest still lands on the right engine.
-  const params = new URLSearchParams({ CheckIn: checkIn, CheckOut: checkOut });
-  if(roomName) params.set('Room', roomName);
+function bookingLink(checkIn, checkOut, roomEngineId){
+  const params = new URLSearchParams({ language: BOOKING_LANGUAGE_CODES[lang] || 'en-GB' });
+  if(roomEngineId) params.set('room', roomEngineId);
+  if(checkIn) params.set('checkin', checkIn);
+  if(checkOut) params.set('checkout', checkOut);
   return `${BOOKING_ENGINE_URL}?${params.toString()}`;
 }
 
@@ -545,7 +547,7 @@ function logQuoteEvent(finalStatus){
 function buildQuoteEmail(payload){
   const n = nights();
   const b = calcBreakdown();
-  const link = bookingLink(payload.checkIn, payload.checkOut, b && b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.bookingName : undefined);
+  const link = bookingLink(payload.checkIn, payload.checkOut, b && b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.roomEngineId : undefined);
   const extrasLines = [];
   let roomNamesText = '';
   if(b){
@@ -612,7 +614,7 @@ const FEES = {
 
 // Kurtaxe / tourist tax: €2.70 pppn, rising to €4.50 pppn from 1 Nov 2027.
 // Prorated per night so a stay spanning the change is billed correctly.
-const TOURIST_TAX_CHANGE_DATE = '2027-11-01';
+const TOURIST_TAX_CHANGE_DATE = '2026-11-01';
 const TOURIST_TAX_BEFORE = 2.70;
 const TOURIST_TAX_AFTER = 4.50;
 
@@ -739,11 +741,11 @@ const T = {
     seasonLow:'Nebensaison', seasonHigh:'Hauptsaison', seasonChristmas:'Weihnachtsferien',
     rateNote:'* Zeitraum außerhalb der veröffentlichten Saisons — Preis wird von uns bestätigt.',
     s3Title:'Extras & im Preis inbegriffen', s3Hint:'Zusatzleistungen sowie automatisch berechnete Nebenkosten.',
-    includedTitle:'Im Preis inbegriffen', includedItems:'Bettwäsche · WLAN · 1 Set Handtücher p.P. · Parkplatz vor Ort · Küchenbasics (Spültuch, Seife, Spülbürste) · Olivenöl, Pfeffer & Salz',
+    includedTitle:'Im Preis inbegriffen', includedItems:'Bettwäsche · WLAN · 1 Set Handtücher p.P. · Parkplatz vor Ort · Küchenbasics (Spültuch, Seife, Spülbürste) · Olivenöl, Pfeffer & Salz · Alpine Pearl Karte · Nationalpark Hohe Tauern Gästekarte',
     feesTitle:'Zzgl. Nebenkosten (automatisch berechnet)',
     feeCleaning:'Endreinigung', feeCleaningNote:'pro Aufenthalt',
     feeInsurance:'Schadenversicherung', feeInsuranceNote:'pro Aufenthalt',
-    feeTourist:'Kurtaxe', feeTouristNote:'€ 2,70 pro Person/Nacht (ab 1.11.2027 € 4,50)',
+    feeTourist:'Kurtaxe', feeTouristNote:'€ 2,70 pro Person/Nacht (ab 1.11.2026 € 4,50)',
     exBreakfast:'Frühstück', exBreakfastDesc:'Hausgemacht, mit regionalen Produkten',
     exBreakfastIncluded:'Im Preis dieses Apartments inbegriffen',
     exDog:'Hund', exDogDesc:'Mitreisender Hund, pro Nacht',
@@ -764,6 +766,7 @@ const T = {
     s4Title:'Ihre Kontaktdaten', s4Hint:'Wir senden Ihnen die Bestätigung an diese Adresse.',
     firstName:'Vorname', lastName:'Nachname', email:'E-Mail', phone:'Telefon (optional)', message:'Nachricht (optional)',
     messagePh:'Besondere Wünsche, Ankunftszeit, Fragen …',
+    extraInfo:'Zusätzliche Informationen', extraInfoPh:'z.B. Reise mit Kindern, besondere Bedürfnisse …',
     back:'Zurück', next:'Weiter', submit:'Anfrage senden', sending:'Wird gesendet …',
     confirmTitle:'Anfrage gesendet', confirmBody:'Vielen Dank! Sie erhalten in Kürze ein maßgeschneidertes Angebot per E-Mail mit einem Link zur direkten Buchung.',
     confirmNew:'Neue Anfrage starten',
@@ -796,11 +799,11 @@ const T = {
     seasonLow:'Low season', seasonHigh:'High season', seasonChristmas:'Christmas holidays',
     rateNote:'* Dates fall outside the published seasons — we\'ll confirm the exact rate.',
     s3Title:'Extras & what\'s included', s3Hint:'Optional add-ons plus fees calculated automatically.',
-    includedTitle:'Included in your rate', includedItems:'Bed linen · WiFi · 1 towel set p.p. · on-site parking · kitchen basics (dish towel, soap, brush) · olive oil, pepper & salt',
+    includedTitle:'Included in your rate', includedItems:'Bed linen · WiFi · 1 towel set p.p. · on-site parking · kitchen basics (dish towel, soap, brush) · olive oil, pepper & salt · Alpine Pearl Card · Hohe Tauern National Park guest card',
     feesTitle:'Additional fees (calculated automatically)',
     feeCleaning:'Cleaning fee', feeCleaningNote:'per stay',
     feeInsurance:'Damage insurance', feeInsuranceNote:'per stay',
-    feeTourist:'Tourist tax', feeTouristNote:'€2.70 per person/night (€4.50 from 1 Nov 2027)',
+    feeTourist:'Tourist tax', feeTouristNote:'€2.70 per person/night (€4.50 from 1 Nov 2026)',
     exBreakfast:'Breakfast', exBreakfastDesc:'Home-made, with local produce',
     exBreakfastIncluded:'Included in this apartment\'s rate',
     exDog:'Dog', exDogDesc:'Travelling dog, per night',
@@ -821,6 +824,7 @@ const T = {
     s4Title:'Your contact details', s4Hint:"We'll send your confirmation to this address.",
     firstName:'First name', lastName:'Last name', email:'Email', phone:'Phone (optional)', message:'Message (optional)',
     messagePh:'Special requests, arrival time, questions …',
+    extraInfo:'Additional information', extraInfoPh:'e.g. travelling with kids, special needs …',
     back:'Back', next:'Next', submit:'Send request', sending:'Sending …',
     confirmTitle:'Request sent', confirmBody:"Thank you! You'll receive a tailor-made quote by email shortly, with a link to book directly.",
     confirmNew:'Start a new request',
@@ -853,11 +857,11 @@ const T = {
     seasonLow:'Laagseizoen', seasonHigh:'Hoogseizoen', seasonChristmas:'Kerstvakantie',
     rateNote:'* Deze data vallen buiten de gepubliceerde seizoenen — wij bevestigen de exacte prijs.',
     s3Title:'Extra\'s & wat is inbegrepen', s3Hint:'Optionele extra\'s plus kosten die automatisch worden berekend.',
-    includedTitle:'Inbegrepen bij uw tarief', includedItems:'Bedlinnen · WiFi · 1 set handdoeken p.p. · parkeerplaats op locatie · keukenbasics (theedoek, zeep, afwasborstel) · olijfolie, peper & zout',
+    includedTitle:'Inbegrepen bij uw tarief', includedItems:'Bedlinnen · WiFi · 1 set handdoeken p.p. · parkeerplaats op locatie · keukenbasics (theedoek, zeep, afwasborstel) · olijfolie, peper & zout · Alpine Pearl Kaart · Nationalpark Hohe Tauern gastenkaart',
     feesTitle:'Bijkomende kosten (automatisch berekend)',
     feeCleaning:'Eindschoonmaak', feeCleaningNote:'per verblijf',
     feeInsurance:'Schadeverzekering', feeInsuranceNote:'per verblijf',
-    feeTourist:'Toeristenbelasting', feeTouristNote:'€ 2,70 per persoon/nacht (vanaf 1-11-2027 € 4,50)',
+    feeTourist:'Toeristenbelasting', feeTouristNote:'€ 2,70 per persoon/nacht (vanaf 1-11-2026 € 4,50)',
     exBreakfast:'Ontbijt', exBreakfastDesc:'Huisgemaakt, met lokale producten',
     exBreakfastIncluded:'Inbegrepen bij dit appartement',
     exDog:'Hond', exDogDesc:'Meereizende hond, per nacht',
@@ -878,6 +882,7 @@ const T = {
     s4Title:'Uw contactgegevens', s4Hint:'Wij sturen de bevestiging naar dit adres.',
     firstName:'Voornaam', lastName:'Achternaam', email:'E-mail', phone:'Telefoon (optioneel)', message:'Bericht (optioneel)',
     messagePh:'Speciale wensen, aankomsttijd, vragen …',
+    extraInfo:'Aanvullende informatie', extraInfoPh:'bijv. reizen met kinderen, bijzondere behoeften …',
     back:'Terug', next:'Volgende', submit:'Aanvraag versturen', sending:'Bezig met versturen …',
     confirmTitle:'Aanvraag verstuurd', confirmBody:'Hartelijk dank! U ontvangt binnenkort een offerte op maat per e-mail, met een link om direct te boeken.',
     confirmNew:'Nieuwe aanvraag starten',
@@ -897,7 +902,7 @@ let state = {
   checkIn:'', checkOut:'', guests:2,
   roomIds:[],
   extras:{ breakfast:0, dog:false },
-  firstName:'', lastName:'', email:'', phone:'', message:'',
+  firstName:'', lastName:'', email:'', phone:'', message:'', extraInfo:'',
   quoteLogId:null, // ties this session to a row in the local Quotes Dashboard
 };
 
@@ -964,6 +969,9 @@ async function copyQuoteLink(){
 // current quote and hands it to the browser's native print dialog (guest
 // picks "Save as PDF"). No external library needed, works fully offline.
 const MALLNBACH_HERO_PHOTO = 'https://static.wixstatic.com/media/e5cc9b_5a1166b318e440728330ed7527715f86~mv2_d_4000_2830_s_4_2.png/v1/fit/w_1200,h_800,al_c/e5cc9b_5a1166b318e440728330ed7527715f86~mv2_d_4000_2830_s_4_2.png';
+// Real winter photo from mallnbach.com ("winter hiking scene"), used as the
+// secondary photo for winter quotes — same role GARDEN_PHOTO plays in summer.
+const WINTER_PHOTO = 'https://static.wixstatic.com/media/11062b_92655138259d4789b4cb13ed87665295~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Winterwandelsc%C3%A8ne.jpg';
 function renderPrintQuote(){
   const b = calcBreakdown();
   if(!b) return '';
@@ -977,7 +985,7 @@ function renderPrintQuote(){
   // second photo falls back to the garden (summer) or a general shot
   // (winter) only when there's just one apartment in the quote.
   const heroPhoto = b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.photo : MALLNBACH_HERO_PHOTO;
-  const smallPhoto = b.roomBreakdowns[1] ? b.roomBreakdowns[1].room.photo : (season==='summer' ? GARDEN_PHOTO : MALLNBACH_HERO_PHOTO);
+  const smallPhoto = b.roomBreakdowns[1] ? b.roomBreakdowns[1].room.photo : (season==='summer' ? GARDEN_PHOTO : WINTER_PHOTO);
 
   const roomPriceRows = b.roomBreakdowns.map(rb =>
     `<div class="print-row"><span>${t(rb.room.nameKey)} · ${state.guests}p (${b.n} × ${fmtMoney(rb.rate)})</span><b>${fmtMoney(rb.roomTotal)}</b></div>`
@@ -985,7 +993,7 @@ function renderPrintQuote(){
   const bfPrice = EXTRAS.find(e=>e.id==='breakfast').price;
   const breakfastRow = b.breakfastIncluded
     ? `<div class="print-row"><span>${t('exBreakfast')}</span><b>${t('exBreakfastIncluded')}</b></div>`
-    : (state.extras.breakfast>0 ? `<div class="print-row"><span>${t('exBreakfast')} á ${fmtMoney(bfPrice)} × ${state.extras.breakfast}</span><b>${fmtMoney(b.breakfastTotal)}</b></div>` : '');
+    : (state.extras.breakfast>0 ? `<div class="print-row"><span>${t('exBreakfast')} á ${fmtMoney(bfPrice)} × ${state.extras.breakfast} × ${b.n} ${t('nightsLabel')}</span><b>${fmtMoney(b.breakfastTotal)}</b></div>` : '');
   const dogRow = state.extras.dog ? `<div class="print-row"><span>${t('exDog')}</span><b>${fmtMoney(b.dogTotal)}</b></div>` : '';
   const guestName = (state.firstName || state.lastName) ? `${state.firstName} ${state.lastName}`.trim() : '';
   const welcomeGreeting = guestName ? `${t('welcomeGreetingPrefix')} ${guestName},` : t('welcomeGreetingFallback');
@@ -998,7 +1006,7 @@ function renderPrintQuote(){
 
   const highlights = DESTINATION_HIGHLIGHTS[lang] || DESTINATION_HIGHLIGHTS.en;
   const websiteUrl = WEBSITE_URLS[lang] || WEBSITE_URLS.en;
-  const bookNowUrl = bookingLink(state.checkIn, state.checkOut, b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.bookingName : undefined);
+  const bookNowUrl = bookingLink(state.checkIn, state.checkOut, b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.roomEngineId : undefined);
 
   return `
     <div class="print-page">
@@ -1024,6 +1032,12 @@ function renderPrintQuote(){
         ${apartmentInfoBlocks}
         <p class="print-included-list"><b>${t('includedTitle')}:</b> ${t('includedItems')}</p>
       </div>
+
+      ${state.extraInfo ? `
+      <div class="print-extra-info">
+        <h3>${t('extraInfo')}</h3>
+        <p>${state.extraInfo}</p>
+      </div>` : ''}
 
       <div class="print-prices-box">
         <h3>${t('printQuoteTitle')}</h3>
@@ -1142,7 +1156,7 @@ function renderSummary(){
     if(b.breakfastIncluded){
       html += `<div class="sum-line"><span>${t('exBreakfast')}</span><span>${t('exBreakfastIncluded')}</span></div>`;
     } else if(state.extras.breakfast>0){
-      html += `<div class="sum-line"><span>${t('exBreakfast')} ×${state.extras.breakfast}</span><span>${fmtMoney(b.breakfastTotal)}</span></div>`;
+      html += `<div class="sum-line"><span>${t('exBreakfast')} á ${fmtMoney(EXTRAS.find(e=>e.id==='breakfast').price)} × ${state.extras.breakfast} × ${n} ${t('nightsLabel')}</span><span>${fmtMoney(b.breakfastTotal)}</span></div>`;
     }
     if(state.extras.dog) html += `<div class="sum-line"><span>${t('exDog')}</span><span>${fmtMoney(b.dogTotal)}</span></div>`;
     html += `<div class="sum-line"><span>${t('feeCleaning')}${b.roomCount>1?' ×'+b.roomCount:''}</span><span>${fmtMoney(b.cleaning)}</span></div>`;
@@ -1316,6 +1330,10 @@ function renderStep4(){
         <label>${t('message')}</label>
         <textarea id="in-message" placeholder="${t('messagePh')}" onchange="onFieldChange('message',this.value)">${state.message}</textarea>
       </div>
+      <div>
+        <label>${t('extraInfo')}</label>
+        <textarea id="in-extra-info" placeholder="${t('extraInfoPh')}" onchange="onFieldChange('extraInfo',this.value)">${state.extraInfo}</textarea>
+      </div>
       <div class="btn-row">
         <button class="secondary" onclick="goBack()">${t('back')}</button>
         <button class="primary" id="submit-btn" onclick="doSubmit()">${t('submit')}</button>
@@ -1366,7 +1384,7 @@ function renderSharedView(){
   const roomLines = b ? b.roomBreakdowns.map(rb =>
     `<div class="cs-row"><span>${t(rb.room.nameKey)} (${b.n} × ${fmtMoney(rb.rate)})</span><b>${fmtMoney(rb.roomTotal)}</b></div>`
   ).join('') : '';
-  const bookLink = bookingLink(state.checkIn, state.checkOut, b && b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.bookingName : undefined);
+  const bookLink = bookingLink(state.checkIn, state.checkOut, b && b.roomBreakdowns[0] ? b.roomBreakdowns[0].room.roomEngineId : undefined);
   return `
     <div class="card confirm-wrap" style="max-width:560px;margin:0 auto;">
       <div class="confirm-mark">${checkIcon}</div>
@@ -1377,7 +1395,7 @@ function renderSharedView(){
         <div class="cs-row"><span>${t('sumDates')}</span><b>${state.checkIn} → ${state.checkOut}</b></div>
         ${roomLines}
         ${b.breakfastIncluded ? `<div class="cs-row"><span>${t('exBreakfast')}</span><b>${t('exBreakfastIncluded')}</b></div>`
-          : (state.extras.breakfast>0 ? `<div class="cs-row"><span>${t('exBreakfast')} ×${state.extras.breakfast}</span><b>${fmtMoney(b.breakfastTotal)}</b></div>` : '')}
+          : (state.extras.breakfast>0 ? `<div class="cs-row"><span>${t('exBreakfast')} á ${fmtMoney(EXTRAS.find(e=>e.id==='breakfast').price)} × ${state.extras.breakfast} × ${b.n} ${t('nightsLabel')}</span><b>${fmtMoney(b.breakfastTotal)}</b></div>` : '')}
         ${state.extras.dog ? `<div class="cs-row"><span>${t('exDog')}</span><b>${fmtMoney(b.dogTotal)}</b></div>` : ''}
         <div class="cs-row"><span>${t('feeCleaning')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.cleaning)}</b></div>
         <div class="cs-row"><span>${t('feeInsurance')}${b.roomCount>1?' ×'+b.roomCount:''}</span><b>${fmtMoney(b.insurance)}</b></div>
@@ -1474,7 +1492,7 @@ function restart(){
   step = 1;
   state = { checkIn:'', checkOut:'', guests:2, roomIds:[],
     extras:{breakfast:0, dog:false},
-    firstName:'', lastName:'', email:'', phone:'', message:'', quoteLogId:null };
+    firstName:'', lastName:'', email:'', phone:'', message:'', extraInfo:'', quoteLogId:null };
   render();
   window.scrollTo({top:0, behavior:'smooth'});
 }
