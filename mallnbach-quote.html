@@ -603,11 +603,10 @@ const FEES = {
   insurance: 15,   // per stay
 };
 
-// Kurtaxe / tourist tax: €2.70 pppn, rising to €4.50 pppn from 1 Nov 2027.
-// Prorated per night so a stay spanning the change is billed correctly.
-const TOURIST_TAX_CHANGE_DATE = '2026-11-01';
-const TOURIST_TAX_BEFORE = 2.70;
-const TOURIST_TAX_AFTER = 4.50;
+// Kurtaxe / tourist tax: flat €4.50 per person per night. Children under
+// 15 are exempt — handled at the calcBreakdown() call site by passing only
+// the paying (15+) guest count into touristTaxTotal().
+const TOURIST_TAX_RATE = 4.50;
 
 function getGeneralSeason(checkIn){
   if(!checkIn) return null;
@@ -728,14 +727,7 @@ const DESTINATION_HIGHLIGHTS = {
 
 function touristTaxTotal(checkIn, nights, guests){
   if(!checkIn || nights <= 0) return 0;
-  const cutoff = new Date(TOURIST_TAX_CHANGE_DATE);
-  let perGuestTotal = 0;
-  for(let i = 0; i < nights; i++){
-    const night = new Date(checkIn);
-    night.setDate(night.getDate() + i);
-    perGuestTotal += (night >= cutoff) ? TOURIST_TAX_AFTER : TOURIST_TAX_BEFORE;
-  }
-  return perGuestTotal * guests;
+  return TOURIST_TAX_RATE * nights * guests;
 }
 
 const T = {
@@ -745,6 +737,7 @@ const T = {
     step1:'Daten', step2:'Apartment', step3:'Extras', step4:'Kontakt', step5:'Fertig',
     s1Title:'Wann möchten Sie anreisen?', s1Hint:'Wählen Sie An- und Abreisedatum sowie die Anzahl der Gäste.',
     checkIn:'Anreise', checkOut:'Abreise', guests:'Anzahl Gäste',
+    childrenLabel:'Kinder unter 15 Jahren', childrenHint:'Kinder unter 15 Jahren zahlen keine Kurtaxe.',
     dateError:'Die Abreise muss nach der Anreise liegen.',
     s2Title:'Apartment(s) wählen', s2Hint:'Sie können bei Bedarf mehrere Apartments auswählen. Aktuelle Preise 2026/2027 für Ihren Zeitraum.',
     perNight:'/ Nacht', capacity:'Personen', sqm:'m²', nightsLabel:'Nächte',
@@ -766,7 +759,7 @@ const T = {
     feesTitle:'Zzgl. Nebenkosten (automatisch berechnet)',
     feeCleaning:'Endreinigung', feeCleaningNote:'pro Aufenthalt',
     feeInsurance:'Schadenversicherung', feeInsuranceNote:'pro Aufenthalt',
-    feeTourist:'Kurtaxe', feeTouristNote:'€ 2,70 pro Person/Nacht (ab 1.11.2026 € 4,50)',
+    feeTourist:'Kurtaxe', feeTouristNote:'€ 4,50 pro Person/Nacht — kostenlos für Kinder unter 15 Jahren',
     exBreakfast:'Frühstück', exBreakfastDesc:'Hausgemacht, mit regionalen Produkten',
     exBreakfastIncluded:'Im Preis dieses Apartments inbegriffen',
     exDog:'Hund', exDogDesc:'Mitreisender Hund, pro Nacht',
@@ -805,6 +798,7 @@ const T = {
     step1:'Dates', step2:'Apartment', step3:'Extras', step4:'Contact', step5:'Done',
     s1Title:'When would you like to arrive?', s1Hint:'Pick your check-in and check-out dates and number of guests.',
     checkIn:'Check-in', checkOut:'Check-out', guests:'Guests',
+    childrenLabel:'Children under 15', childrenHint:"Children under 15 don't pay tourist tax.",
     dateError:'Check-out must be after check-in.',
     s2Title:'Choose apartment(s)', s2Hint:'You can select more than one apartment if needed. Current 2026/2027 rates for your selected dates.',
     perNight:'/ night', capacity:'guests', sqm:'m²', nightsLabel:'nights',
@@ -826,7 +820,7 @@ const T = {
     feesTitle:'Additional fees (calculated automatically)',
     feeCleaning:'Cleaning fee', feeCleaningNote:'per stay',
     feeInsurance:'Damage insurance', feeInsuranceNote:'per stay',
-    feeTourist:'Tourist tax', feeTouristNote:'€2.70 per person/night (€4.50 from 1 Nov 2026)',
+    feeTourist:'Tourist tax', feeTouristNote:'€4.50 per person/night — free for children under 15',
     exBreakfast:'Breakfast', exBreakfastDesc:'Home-made, with local produce',
     exBreakfastIncluded:'Included in this apartment\'s rate',
     exDog:'Dog', exDogDesc:'Travelling dog, per night',
@@ -865,6 +859,7 @@ const T = {
     step1:'Data', step2:'Appartement', step3:'Extra\'s', step4:'Contact', step5:'Klaar',
     s1Title:'Wanneer wil je aankomen?', s1Hint:'Kies je aankomst- en vertrekdatum en het aantal gasten.',
     checkIn:'Aankomst', checkOut:'Vertrek', guests:'Aantal gasten',
+    childrenLabel:'Kinderen onder 15 jaar', childrenHint:'Kinderen onder 15 jaar betalen geen toeristenbelasting.',
     dateError:'De vertrekdatum moet na de aankomstdatum liggen.',
     s2Title:'Kies appartement(en)', s2Hint:'Je kan indien nodig meerdere appartementen selecteren. Actuele tarieven 2026/2027 voor jouw gekozen periode.',
     perNight:'/ nacht', capacity:'gasten', sqm:'m²', nightsLabel:'nachten',
@@ -886,7 +881,7 @@ const T = {
     feesTitle:'Bijkomende kosten (automatisch berekend)',
     feeCleaning:'Eindschoonmaak', feeCleaningNote:'per verblijf',
     feeInsurance:'Schadeverzekering', feeInsuranceNote:'per verblijf',
-    feeTourist:'Toeristenbelasting', feeTouristNote:'€ 2,70 per persoon/nacht (vanaf 1-11-2026 € 4,50)',
+    feeTourist:'Toeristenbelasting', feeTouristNote:'€ 4,50 per persoon/nacht — gratis voor kinderen onder 15 jaar',
     exBreakfast:'Ontbijt', exBreakfastDesc:'Huisgemaakt, met lokale producten',
     exBreakfastIncluded:'Inbegrepen bij dit appartement',
     exDog:'Hond', exDogDesc:'Meereizende hond, per nacht',
@@ -926,7 +921,7 @@ let step = 1;
 let viewMode = 'wizard'; // 'wizard' (guest fills it in) or 'shared' (read-only quote opened from a link)
 let rooms = [];
 let state = {
-  checkIn:'', checkOut:'', guests:2,
+  checkIn:'', checkOut:'', guests:2, childrenUnder15:0,
   roomIds:[],
   extras:{ breakfast:0, dog:false },
   discounts:{ returning:false, manual:0 },
@@ -948,7 +943,7 @@ function selectedRooms(){ return rooms.filter(r => state.roomIds.includes(r.id))
 // database — it just re-runs the same pricing logic in the guest's browser.
 function encodeQuoteState(){
   const payload = {
-    checkIn: state.checkIn, checkOut: state.checkOut, guests: state.guests,
+    checkIn: state.checkIn, checkOut: state.checkOut, guests: state.guests, childrenUnder15: state.childrenUnder15,
     roomIds: state.roomIds, extras: state.extras, lang,
   };
   const json = JSON.stringify(payload);
@@ -1132,7 +1127,8 @@ function calcBreakdown(){
   const dogTotal = state.extras.dog ? EXTRAS.find(e=>e.id==='dog').price * n : 0;
   const cleaning = FEES.cleaning * selRooms.length;
   const insurance = FEES.insurance * selRooms.length;
-  const touristTax = touristTaxTotal(state.checkIn, n, state.guests);
+  const payingGuests = Math.max(0, state.guests - (state.childrenUnder15 || 0));
+  const touristTax = touristTaxTotal(state.checkIn, n, payingGuests);
   // Discounts apply only to the accommodation total (room nights), not to
   // mandatory fees, tourist tax, or extras — consistent with how a loyalty
   // or manual discount would typically be granted on a stay.
@@ -1141,7 +1137,7 @@ function calcBreakdown(){
   const discountTotal = returningDiscount + manualDiscount;
   const subtotal = roomsTotal + breakfastTotal + dogTotal + cleaning + insurance + touristTax;
   const total = Math.max(0, subtotal - discountTotal);
-  return { n, roomBreakdowns, roomsTotal, roomCount: selRooms.length, breakfastIncluded, breakfastTotal, dogTotal, cleaning, insurance, touristTax, returningDiscount, manualDiscount, discountTotal, subtotal, total };
+  return { n, roomBreakdowns, roomsTotal, roomCount: selRooms.length, breakfastIncluded, breakfastTotal, dogTotal, cleaning, insurance, touristTax, payingGuests, returningDiscount, manualDiscount, discountTotal, subtotal, total };
 }
 function calcTotal(){
   const b = calcBreakdown();
@@ -1219,6 +1215,11 @@ function renderStep1(){
         <label>${t('guests')}</label>
         <input type="number" min="1" max="8" id="in-guests" value="${state.guests}" onchange="onGuestsChange()">
       </div>
+      <div style="max-width:200px;margin-top:16px;">
+        <label>${t('childrenLabel')}</label>
+        <input type="number" min="0" max="${state.guests}" id="in-children" value="${state.childrenUnder15}" onchange="onChildrenChange()">
+      </div>
+      <p class="rate-note" style="margin-top:6px;">${t('childrenHint')}</p>
       <div class="btn-row">
         <span></span>
         <button class="primary" id="next-btn" onclick="goNext()">${t('next')}</button>
@@ -1498,6 +1499,14 @@ function onDateChange(){
 }
 function onGuestsChange(){
   state.guests = parseInt(document.getElementById('in-guests').value) || 1;
+  if(state.childrenUnder15 > state.guests) state.childrenUnder15 = state.guests;
+  renderSummary();
+}
+function onChildrenChange(){
+  let val = parseInt(document.getElementById('in-children').value) || 0;
+  val = Math.max(0, Math.min(val, state.guests));
+  state.childrenUnder15 = val;
+  renderSummary();
 }
 function toggleRoom(id){
   const idx = state.roomIds.indexOf(id);
@@ -1540,7 +1549,7 @@ async function doSubmit(){
   const btn = document.getElementById('submit-btn');
   btn.disabled = true; btn.textContent = t('sending');
   const result = await submitRequest({
-    checkIn: state.checkIn, checkOut: state.checkOut, guests: state.guests,
+    checkIn: state.checkIn, checkOut: state.checkOut, guests: state.guests, childrenUnder15: state.childrenUnder15,
     rooms: state.roomIds.slice(), extras: state.extras,
     total: calcTotal(), contact: {
       firstName: state.firstName, lastName: state.lastName,
@@ -1554,7 +1563,7 @@ async function doSubmit(){
 
 function restart(){
   step = 1;
-  state = { checkIn:'', checkOut:'', guests:2, roomIds:[],
+  state = { checkIn:'', checkOut:'', guests:2, childrenUnder15:0, roomIds:[],
     extras:{breakfast:0, dog:false},
     discounts:{returning:false, manual:0},
     firstName:'', lastName:'', email:'', phone:'', message:'', extraInfo:'', quoteLogId:null };
@@ -1570,6 +1579,7 @@ async function init(){
     state.checkIn = shared.checkIn || '';
     state.checkOut = shared.checkOut || '';
     state.guests = shared.guests || 2;
+    state.childrenUnder15 = shared.childrenUnder15 || 0;
     state.roomIds = shared.roomIds || [];
     state.extras = shared.extras || { breakfast:0, dog:false };
     document.getElementById('btn-de').classList.toggle('active', lang==='de');
