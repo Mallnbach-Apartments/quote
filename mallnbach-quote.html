@@ -354,7 +354,23 @@
   @media print{
     body *{visibility:hidden;}
     #print-quote, #print-quote *{visibility:visible;}
-    #print-quote{display:block;position:absolute;top:0;left:0;width:100%;padding:10mm;background:#fff;}
+    /* Override .preview-open's fixed/overflow:auto positioning here too —
+       it has no media qualifier of its own, so without this the on-screen
+       preview's fixed viewport wins (same specificity/higher). A *fixed*
+       element gets redrawn on every printed page by Chrome's print engine,
+       which is why the old rule produced several identical, cut-off pages.
+       position:absolute (not fixed, not static) is what we actually want:
+       it takes the element out of the hidden document flow — so it isn't
+       pushed down below the invisible wizard UI — without being reprinted
+       per page. inset must be reset too, since .preview-open's inset:0
+       would otherwise stretch this to one page-height box and clip it. */
+    #print-quote, #print-quote.preview-open{
+      display:block;position:absolute;inset:auto;top:0;left:0;width:100%;
+      padding:0;background:#fff;overflow:visible;z-index:auto;
+    }
+    #print-quote .print-page, #print-quote.preview-open .print-page{
+      box-shadow:none;padding:10mm;
+    }
     .no-print{display:none !important;}
   }
 </style>
@@ -916,7 +932,7 @@ const T = {
   }
 };
 
-let lang = 'de';
+let lang = 'nl';
 let step = 1;
 let viewMode = 'wizard'; // 'wizard' (guest fills it in) or 'shared' (read-only quote opened from a link)
 let rooms = [];
@@ -1575,7 +1591,7 @@ async function init(){
   const shared = decodeQuoteStateFromHash();
   if(shared){
     viewMode = 'shared';
-    lang = shared.lang || 'de';
+    lang = shared.lang || 'nl';
     state.checkIn = shared.checkIn || '';
     state.checkOut = shared.checkOut || '';
     state.guests = shared.guests || 2;
@@ -1591,7 +1607,7 @@ async function init(){
     rooms = await fetchAvailability(state.checkIn, state.checkOut);
     render();
   } else {
-    setLang('de');
+    setLang('nl');
   }
 }
 init();
