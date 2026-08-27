@@ -304,6 +304,17 @@
   .print-story, .print-apartment-info, .print-extra-info{
     margin-bottom:6mm;padding:6mm 7mm;background:#F5F3F0;
   }
+  /* "Jouw appartement" always starts on a fresh page — otherwise it tends
+     to fall right at the page 1/2 boundary and gets split mid-paragraph,
+     which looks messy. break-inside:avoid is a defensive backstop so none
+     of these three blocks split awkwardly across a page either, should a
+     longer description ever push one right up against a page edge again. */
+  .print-apartment-info{
+    break-before:page;page-break-before:always;
+  }
+  .print-story, .print-apartment-info, .print-extra-info{
+    break-inside:avoid;page-break-inside:avoid;
+  }
   .print-story h3, .print-apartment-info h3, .print-extra-info h3{
     font-size:10.5px;color:var(--pine-dark);margin:3mm 0 3mm;font-weight:800;
   }
@@ -370,6 +381,19 @@
     }
     #print-quote .print-page, #print-quote.preview-open .print-page{
       box-shadow:none;padding:10mm;
+    }
+    /* Without this, most browsers silently drop every background-color
+       and background-image when printing/"Save as PDF" (their "print
+       background graphics" option defaults to OFF) — which is exactly why
+       the saved PDF looked different from the on-screen preview: the
+       price box, story/apartment-info panels and the solid-red "Nu direct
+       boeken" button all lost their fill and came out blank/washed-out.
+       This forces those colors to print exactly as shown on screen,
+       regardless of the viewer's print settings. */
+    #print-quote, #print-quote *{
+      -webkit-print-color-adjust:exact !important;
+      print-color-adjust:exact !important;
+      color-adjust:exact !important;
     }
     .no-print{display:none !important;}
   }
@@ -484,38 +508,31 @@ async function fetchAvailability(checkIn, checkOut){
 }
 
 // Direct booking engine link.
-// DATES + LANGUAGE: now CONFIRMED. The owner sent Lighthouse's own
-// "fastbooker" widget snippet (their generated embed code for this
-// property, id 9219) — it submits its date search as:
-//   https://bookingengine.mylighthouse.com/9219/Rooms/Select
-//     ?lang=<2-letter code>&Arrival=<y-M-d>&Departure=<y-M-d>
-// Note the date format: unpadded "yyyy-M-d" (e.g. 2027-7-5, not
-// 2027-07-05) — that's exactly what Lighthouse's own widget code builds
-// from a JS Date object, so we match it precisely via lighthouseDate()
-// below rather than passing the zero-padded ISO value straight through.
-// This replaces the three earlier param-name guesses (CheckIn/CheckOut,
-// Arrival/Departure, checkin/checkout) tried against the *old* slug URL
-// below, none of which pre-filled the date fields there.
-//
-// ROOM PRESELECTION: STILL UNCONFIRMED on this URL. The previous slug URL
-// (bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz) was
-// confirmed by the owner to correctly select a specific apartment via
-// ?room=NNNNN (and set the language via ?language=xx-XX) — but that URL
-// never pre-filled dates. The fastbooker widget above is a plain
-// multi-apartment date search with no per-room field, so we don't know
-// yet whether /Rooms/Select also honours a room-selecting parameter.
-// ?room=NNNNN is still appended as a harmless guess (Lighthouse's engine
-// appears to ignore params it doesn't recognise rather than erroring on
-// them) — but please click a "direct boeken" link from a real quote once
-// to confirm whether the right apartment actually comes preselected, or
-// whether guests land on the full room list for those dates instead.
-const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/9219/Rooms/Select';
-const BOOKING_LANGUAGE_CODES = { de:'de', en:'en', nl:'nl' };
+// ROOM + LANGUAGE: CONFIRMED on this slug URL — the owner verified that
+// ?language=xx-XX and ?room=NNNNN both correctly set the language and
+// select the specific apartment here.
+// DATES: tried switching to Lighthouse's own fastbooker URL instead
+// (bookingengine.mylighthouse.com/9219/Rooms/Select, ?lang=xx&Arrival=
+// ...&Departure=...) since that's confirmed-correct in Lighthouse's own
+// widget code — dates DID prefill there, but the owner confirmed that
+// page is a plain multi-apartment availability search: guests landed on
+// ALL apartments for the period, not the specific one from the quote. So
+// we're back on the room-confirmed slug URL below, now ALSO carrying
+// Arrival/Departure in Lighthouse's exact unpadded y-M-d format (this
+// param name was tried here before too, but possibly with a zero-padded
+// date, which may be why it didn't visibly work) — worth one more real
+// test with the corrected format before ruling it out entirely. If dates
+// still don't prefill here, room-preselect and date-prefill may simply
+// live on two different pages of the Lighthouse engine, and it's worth
+// asking Lighthouse/Stardekk support directly at that point.
+const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz';
+const BOOKING_LANGUAGE_CODES = { de:'de-DE', en:'en-GB', nl:'nl-NL' };
 
-// Formats an ISO "YYYY-MM-DD" date the way Lighthouse's own widget code
-// does: unpadded year-month-day, built with plain string splitting (not
-// `new Date(iso)`, whose UTC-midnight parsing can shift a day depending on
-// the browser's timezone — not a risk worth taking for a booking date).
+// Formats an ISO "YYYY-MM-DD" date the way Lighthouse's own fastbooker
+// widget code does: unpadded year-month-day, built with plain string
+// splitting (not `new Date(iso)`, whose UTC-midnight parsing can shift a
+// day depending on the browser's timezone — not a risk worth taking for
+// a booking date).
 function lighthouseDate(isoDate){
   if(!isoDate) return '';
   const [y, m, d] = isoDate.split('-').map(Number);
@@ -523,7 +540,7 @@ function lighthouseDate(isoDate){
 }
 
 function bookingLink(checkIn, checkOut, roomEngineId){
-  const params = new URLSearchParams({ lang: BOOKING_LANGUAGE_CODES[lang] || 'en' });
+  const params = new URLSearchParams({ language: BOOKING_LANGUAGE_CODES[lang] || 'en-GB' });
   if(roomEngineId) params.set('room', roomEngineId);
   if(checkIn) params.set('Arrival', lighthouseDate(checkIn));
   if(checkOut) params.set('Departure', lighthouseDate(checkOut));
