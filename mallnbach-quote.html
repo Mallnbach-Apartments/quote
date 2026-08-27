@@ -483,27 +483,50 @@ async function fetchAvailability(checkIn, checkOut){
   return MOCK_ROOMS;
 }
 
-// Direct booking engine link — real URL confirmed by the owner (Lighthouse/
-// Stardekk platform). CONFIRMED working, verified twice — once by fetching
-// the owner's own live "Direct boeken" buttons on mallnbach.com, once by
-// the owner sending the same links directly: ?language=xx-XX and
-// ?room=NNNNN both correctly set the language and select the specific
-// apartment on the real booking engine.
-// STILL UNCONFIRMED: date pre-fill. Three different param-name guesses
-// (CheckIn/CheckOut, Arrival/Departure, checkin/checkout) have now been
-// tested against the live engine — none visibly pre-fill the "CHECK IN"/
-// "CHECK OUT" fields. They're still appended below since the engine seems
-// to just ignore params it doesn't recognise rather than erroring on them,
-// so there's no downside — but treat dates as unconfirmed until Lighthouse/
-// Stardekk support replies with the correct parameter names.
-const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz';
-const BOOKING_LANGUAGE_CODES = { de:'de-DE', en:'en-GB', nl:'nl-NL' };
+// Direct booking engine link.
+// DATES + LANGUAGE: now CONFIRMED. The owner sent Lighthouse's own
+// "fastbooker" widget snippet (their generated embed code for this
+// property, id 9219) — it submits its date search as:
+//   https://bookingengine.mylighthouse.com/9219/Rooms/Select
+//     ?lang=<2-letter code>&Arrival=<y-M-d>&Departure=<y-M-d>
+// Note the date format: unpadded "yyyy-M-d" (e.g. 2027-7-5, not
+// 2027-07-05) — that's exactly what Lighthouse's own widget code builds
+// from a JS Date object, so we match it precisely via lighthouseDate()
+// below rather than passing the zero-padded ISO value straight through.
+// This replaces the three earlier param-name guesses (CheckIn/CheckOut,
+// Arrival/Departure, checkin/checkout) tried against the *old* slug URL
+// below, none of which pre-filled the date fields there.
+//
+// ROOM PRESELECTION: STILL UNCONFIRMED on this URL. The previous slug URL
+// (bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz) was
+// confirmed by the owner to correctly select a specific apartment via
+// ?room=NNNNN (and set the language via ?language=xx-XX) — but that URL
+// never pre-filled dates. The fastbooker widget above is a plain
+// multi-apartment date search with no per-room field, so we don't know
+// yet whether /Rooms/Select also honours a room-selecting parameter.
+// ?room=NNNNN is still appended as a harmless guess (Lighthouse's engine
+// appears to ignore params it doesn't recognise rather than erroring on
+// them) — but please click a "direct boeken" link from a real quote once
+// to confirm whether the right apartment actually comes preselected, or
+// whether guests land on the full room list for those dates instead.
+const BOOKING_ENGINE_URL = 'https://bookingengine.mylighthouse.com/9219/Rooms/Select';
+const BOOKING_LANGUAGE_CODES = { de:'de', en:'en', nl:'nl' };
+
+// Formats an ISO "YYYY-MM-DD" date the way Lighthouse's own widget code
+// does: unpadded year-month-day, built with plain string splitting (not
+// `new Date(iso)`, whose UTC-midnight parsing can shift a day depending on
+// the browser's timezone — not a risk worth taking for a booking date).
+function lighthouseDate(isoDate){
+  if(!isoDate) return '';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return `${y}-${m}-${d}`;
+}
 
 function bookingLink(checkIn, checkOut, roomEngineId){
-  const params = new URLSearchParams({ language: BOOKING_LANGUAGE_CODES[lang] || 'en-GB' });
+  const params = new URLSearchParams({ lang: BOOKING_LANGUAGE_CODES[lang] || 'en' });
   if(roomEngineId) params.set('room', roomEngineId);
-  if(checkIn) params.set('checkin', checkIn);
-  if(checkOut) params.set('checkout', checkOut);
+  if(checkIn) params.set('Arrival', lighthouseDate(checkIn));
+  if(checkOut) params.set('Departure', lighthouseDate(checkOut));
   return `${BOOKING_ENGINE_URL}?${params.toString()}`;
 }
 
