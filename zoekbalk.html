@@ -8,7 +8,7 @@
   MALLNBACH – compacte zoekbalk (vervangt de huidige zoekfunctie)
   ===================================================
   Plaatsen op Wix: Toevoegen › Insluiten (Embed) › "Embed HTML" / "Insluitcode",
-  kies "Code" en plak dit hele bestand. Breedte: zo breed als de zoekbalk nu is (bijv. 980 px). Hoogte desktop ca. 360 px, mobiel ca. 640 px.
+  kies "Code" en plak dit hele bestand. Breedte: zo breed als de zoekbalk nu is (bijv. 980 px). Hoogte desktop ca. 720 px, mobiel ca. 900 px.
   Het blok is doorzichtig: zet het onderin de hero-foto, dan vallen de resultaten over de foto.
 
   INSTELLINGEN: zie CONFIG onderaan in het <script>-blok.
@@ -89,9 +89,9 @@
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   #view-plan .actions:empty, #view-plan #result:empty { display: none; }
   @container (min-width: 700px) {
-    .card .apt-list { flex-direction: row; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0; }
+    .card .apt-list { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 0; }
     .card .apt-list li {
-      flex: 0 0 200px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px;
+      flex: 1 1 170px; max-width: 240px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px;
       margin: 0; padding: 8px; background: #FFFFFF; border: none; border-radius: 10px;
     }
     .card .apt-list li .thumb { grid-column: 1 / -1; width: 100%; height: 72px; }
@@ -171,13 +171,14 @@
   .apt-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .apt-info strong { font-size: 14px; font-weight: 600; }
   .apt-info span { font-size: 12px; color: var(--muted); }
+  .apt-info .apt-dates { color: var(--ink); font-weight: 600; margin-top: 2px; }
   .apt-price { font-size: 14px; font-weight: 600; white-space: nowrap; }
   .apt-book {
     min-height: 36px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: #FFFFFF;
     font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center;
   }
   .apt-book:hover { background: var(--accent-dark); }
-  @media (max-width: 420px) { .apt-price { display: none; } }
+
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     flex: 1 1 160px; min-height: 46px; border-radius: 10px; padding: 10px 14px;
@@ -463,31 +464,29 @@ async function fetchAvailability(arrival, departure, guests) {
     .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, guests) }));
   if (available.length) return { available, alternatives: [], combination: null };
 
-  // Alternatieven, maximaal 3, minstens 3 dagen uit elkaar. Kortere verblijven: minimaal de helft, minstens 2 nachten.
-  const alternatives = [];
+  // Alternatieven: per appartement dat groot genoeg is, de beste vrije periode rond de gewenste data.
+  // Volgorde: zelfde aantal nachten dichtbij (±14 dagen), dan korter verblijf (minimaal de helft,
+  // minstens 2 nachten, ±28 dagen), dan zelfde aantal nachten later (tot 4 maanden).
   const today = todayIso();
-  const tryStay = (a, n) => {
-    if (a < today || alternatives.length >= 3) return;
-    if (alternatives.some((x) => Math.abs(nightsBetween(x.arrival, a)) < 3)) return;
-    const d = addDays(a, n);
-    const fit = freeOn(a, d).filter((x) => x.max >= guests);
-    if (!fit.length) return;
-    const totals = fit.map((x) => stayTotal(x, a, n, guests)).filter((t) => t !== null);
-    alternatives.push({ arrival: a, departure: d, nights: n, from: totals.length ? Math.min(...totals) : null });
-  };
-  // 1) Zelfde aantal nachten, dichtbij.
-  for (let i = 1; i <= 14; i++) { tryStay(addDays(arrival, i), nights); tryStay(addDays(arrival, -i), nights); }
-  // 2) Korter verblijf rond de gewenste data.
   const minNights = Math.max(2, Math.ceil(nights / 2));
-  for (let n = nights - 1; n >= minNights && alternatives.length < 3; n--) {
-    for (let i = 0; i <= 28 && alternatives.length < 3; i++) {
-      tryStay(addDays(arrival, i), n);
-      if (i) tryStay(addDays(arrival, -i), n);
+  const bestWindow = (apt) => {
+    const ok = (a, n) => a >= today && isFree(occ, apt, a, addDays(a, n));
+    const hit = (a, n) => ({ arrival: a, departure: addDays(a, n), nights: n });
+    for (let i = 1; i <= 14; i++) {
+      for (const a of [addDays(arrival, -i), addDays(arrival, i)]) if (ok(a, nights)) return hit(a, nights);
     }
-  }
-  // 3) Zelfde aantal nachten, later (tot 4 maanden).
-  for (let i = 15; i <= 120; i++) tryStay(addDays(arrival, i), nights);
-  alternatives.sort((x, y) => x.arrival.localeCompare(y.arrival));
+    for (let n = nights - 1; n >= minNights; n--) {
+      for (let i = 0; i <= 28; i++) {
+        for (const a of i ? [addDays(arrival, -i), addDays(arrival, i)] : [arrival]) if (ok(a, n)) return hit(a, n);
+      }
+    }
+    for (let i = 15; i <= 120; i++) { const a = addDays(arrival, i); if (ok(a, nights)) return hit(a, nights); }
+    return null;
+  };
+  const alternatives = APARTMENTS.filter((apt) => apt.max >= guests).map((apt) => {
+    const w = bestWindow(apt);
+    return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, guests) };
+  }).filter(Boolean).sort((x, y) => x.arrival.localeCompare(y.arrival) || x.name.localeCompare(y.name));
 
   // Combinatie van twee vrije appartementen: zo min mogelijk lege bedden, dan de laagste prijs.
   let combination = null, bestCap = Infinity, bestTotal = Infinity;
@@ -560,6 +559,53 @@ function showMessage(text, mode) {
   renderActions(mode || 'neutral');
 }
 
+// Lijst met appartementen. Elk item: { name, room, max, total } en optioneel eigen data (arrival, departure, nights).
+function aptList(items, arrival, departure, guests, showDates) {
+  const wrap = document.createDocumentFragment();
+  const ul = document.createElement('ul');
+  ul.className = 'apt-list';
+  const LIMIT = $('widget').clientWidth >= 700 ? 99 : 3;
+  items.forEach((a, i) => {
+    const arr = a.arrival || arrival, dep = a.departure || departure;
+    const li = document.createElement('li');
+    if (i >= LIMIT) li.hidden = true;
+    const th = document.createElement('div'); th.className = 'thumb';
+    if (CONFIG.photos[a.name]) {
+      const img = document.createElement('img');
+      img.src = CONFIG.photos[a.name]; img.alt = 'Appartement ' + a.name;
+      img.onerror = () => img.remove();
+      th.appendChild(img);
+    }
+    const info = document.createElement('div'); info.className = 'apt-info';
+    const n = document.createElement('strong'); n.textContent = 'Appartement ' + a.name;
+    const g = document.createElement('span'); g.textContent = a.max ? 'tot ' + a.max + ' personen' : '';
+    info.append(n, g);
+    if (showDates) {
+      const d = document.createElement('span'); d.className = 'apt-dates';
+      d.textContent = rangeLabel(arr, dep) + ' · ' + a.nights + (a.nights === 1 ? ' nacht' : ' nachten');
+      info.appendChild(d);
+    }
+    const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(a.total);
+    const b = document.createElement('a');
+    b.className = 'apt-book';
+    b.href = buildBookingUrl(arr, dep, guests, a.room);
+    b.target = '_blank'; b.rel = 'noopener';
+    b.textContent = 'Boek';
+    b.setAttribute('aria-label', 'Boek appartement ' + a.name + ', ' + rangeLabel(arr, dep) + ', ' + price(a.total));
+    li.append(th, info, p, b);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  if (items.length > LIMIT) {
+    const more = button('Toon alle ' + items.length + ' appartementen', 'more-btn', () => {
+      ul.querySelectorAll('li').forEach((li) => { li.hidden = false; });
+      more.remove();
+    });
+    wrap.appendChild(more);
+  }
+  return wrap;
+}
+
 async function search() {
   state.searched = true;
   $('footnote').hidden = false;
@@ -598,41 +644,7 @@ async function search() {
       (sorted[0].total == null ? 'prijs op aanvraag' : 'vanaf ' + eur(sorted[0].total) + ' totaal'));
     box.appendChild(title);
 
-    const ul = document.createElement('ul');
-    ul.className = 'apt-list';
-    const LIMIT = $('widget').clientWidth >= 700 ? 99 : 3;
-    sorted.forEach((a, i) => {
-      const li = document.createElement('li');
-      if (i >= LIMIT) li.hidden = true;
-      const th = document.createElement('div'); th.className = 'thumb';
-      if (CONFIG.photos[a.name]) {
-        const img = document.createElement('img');
-        img.src = CONFIG.photos[a.name]; img.alt = 'Appartement ' + a.name;
-        img.onerror = () => img.remove();
-        th.appendChild(img);
-      }
-      const info = document.createElement('div'); info.className = 'apt-info';
-      const n = document.createElement('strong'); n.textContent = 'Appartement ' + a.name;
-      const g = document.createElement('span'); g.textContent = a.max ? 'tot ' + a.max + ' personen' : '';
-      info.append(n, g);
-      const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(a.total);
-      const b = document.createElement('a');
-      b.className = 'apt-book';
-      b.href = buildBookingUrl(arrival, departure, guests, a.room);
-      b.target = '_blank'; b.rel = 'noopener';
-      b.textContent = 'Boek';
-      b.setAttribute('aria-label', 'Boek appartement ' + a.name + ', ' + price(a.total));
-      li.append(th, info, p, b);
-      ul.appendChild(li);
-    });
-    box.append(ul);
-    if (sorted.length > LIMIT) {
-      const more = button('Toon alle ' + sorted.length + ' appartementen', 'more-btn', () => {
-        ul.querySelectorAll('li').forEach((li) => { li.hidden = false; });
-        more.remove();
-      });
-      box.appendChild(more);
-    }
+    box.appendChild(aptList(sorted, arrival, departure, guests, false));
     r.appendChild(box);
     renderActions('free');
   } else {
@@ -642,16 +654,9 @@ async function search() {
     t.textContent = 'Op ' + rangeLabel(arrival, departure) + ' is niets vrij voor ' + guests + (guests === 1 ? ' persoon' : ' personen');
     box.appendChild(t);
     if (data.alternatives.length) {
-      const l = document.createElement('p'); l.className = 'small'; l.textContent = 'Wel vrij op deze data:';
-      const chips = document.createElement('div'); chips.className = 'chips';
-      data.alternatives.forEach((alt) => {
-        chips.appendChild(button(rangeLabel(alt.arrival, alt.departure), 'chip', () => {
-          state.arrival = alt.arrival; state.departure = alt.departure;
-          $('arrival').value = alt.arrival; $('departure').value = alt.departure;
-          syncMin(); search();
-        }, (alt.nights && alt.nights !== nights ? alt.nights + ' nachten · ' : '') + (alt.from == null ? 'prijs op aanvraag' : 'vanaf ' + eur(alt.from))));
-      });
-      box.append(l, chips);
+      const l = document.createElement('p'); l.className = 'small';
+      l.textContent = 'Wel vrij rond jouw data:';
+      box.append(l, aptList(data.alternatives, arrival, departure, guests, true));
     }
     if (data.combination) {
       const c = document.createElement('p'); c.className = 'small';
