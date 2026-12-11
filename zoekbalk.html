@@ -21,23 +21,9 @@
      Zolang occupancyUrl leeg is, draait de widget in DEMO-modus met voorbeelddata.
 
   2) Offerte-aanvragen
-     - quoteEndpoint leeg  → de widget opent een vooraf ingevulde e-mail naar contactEmail.
-     - quoteEndpoint gevuld → de aanvraag wordt als JSON gepost (POST).
-       Voor Supabase: quoteEndpoint = "https://<project>.supabase.co/rest/v1/quote_requests"
-       en vul supabaseAnonKey in. Tabel aanmaken (SQL editor in Supabase):
-
-         create table quote_requests (
-           id uuid primary key default gen_random_uuid(),
-           created_at timestamptz default now(),
-           kind text, apartment text,
-           arrival date, departure date, guests int,
-           flexible boolean, combine boolean, waitlist boolean,
-           name text, email text, phone text, message text,
-           status text default 'nieuw'
-         );
-         alter table quote_requests enable row level security;
-         create policy "website mag aanvragen toevoegen" on quote_requests
-           for insert to anon with check (true);
+     De aanvraag wordt via FormSubmit (formsubmit.co) als e-mail naar contactEmail gestuurd.
+     De gast hoeft zelf niets te versturen. De allereerste aanvraag levert een bevestigingsmail
+     van FormSubmit op in die inbox: klik daarin op "Activate Form", daarna komt elke aanvraag binnen.
 
   3) Boeken met ingevulde data
      "Direct boeken" opent de zoekpagina van Lighthouse met de data ingevuld.
@@ -261,7 +247,7 @@
       <div id="result" aria-live="polite"></div>
 
       <div class="actions" id="plan-actions"></div>
-      <p class="tiny" id="footnote" hidden>Prijzen incl. schoonmaak en schadeverzekering, excl. toeristenbelasting.</p>
+      <p class="tiny" id="footnote" hidden>Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
     </div>
   </section>
 
@@ -357,9 +343,7 @@ const CONFIG = {
     'Häusler Alm': 'https://static.wixstatic.com/media/e5cc9b_c5efd5e19fd04309b4298a68f084f87d~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hausler%20Alm%20-%20Mallnitz.jpeg'
   },
   occupancyUrl: 'https://raw.githubusercontent.com/Mallnbach-Apartments/quote/main/data/bezet.json', // leeg = demo-modus
-  quoteEndpoint: '',          // leeg = vooraf ingevulde e-mail naar contactEmail
-  supabaseAnonKey: '',        // alleen invullen bij Supabase
-  contactEmail: 'info@mallnbach.com',
+  contactEmail: 'info@mallnbach.com',  // hier komen de offerte-aanvragen binnen (via FormSubmit)
   maxGuests: 12,
   replyWithinDays: 1,         // "je ontvangt uiterlijk ... een voorstel"
   defaultNights: 7
@@ -428,16 +412,18 @@ const SEASONS = [
 ];
 const PRICES_VALID_UNTIL = '2027-10-31';   // daarna: "prijs op aanvraag"
 const FEES = 70 + 15;                       // schoonmaak + schadeverzekering per verblijf
+const TOURIST_TAX = 4.5;                    // toeristenbelasting per persoon per nacht
 
 function seasonOf(iso) {
   for (const s of SEASONS) if (iso >= s.from && iso < s.to) return s.season;
   return 'laag';
 }
-function stayTotal(apt, arrival, nights) {
+// Totaalprijs van het verblijf. guests = aantal personen voor de toeristenbelasting (0 = zonder).
+function stayTotal(apt, arrival, nights, guests) {
   if (addDays(arrival, nights - 1) > PRICES_VALID_UNTIL) return null;
   let t = 0;
   for (let i = 0; i < nights; i++) t += apt.p[seasonOf(addDays(arrival, i))];
-  return t + FEES;
+  return t + FEES + TOURIST_TAX * (guests || 0) * nights;
 }
 
 /* ---------- bezetting ---------- */
@@ -474,26 +460,33 @@ async function fetchAvailability(arrival, departure, guests) {
 
   const available = freeOn(arrival, departure)
     .filter((a) => a.max >= guests)
-    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights) }));
+    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, guests) }));
   if (available.length) return { available, alternatives: [], combination: null };
 
-  // Alternatieve data: eerst ±1..7 dagen, dan tot 5 weken later; minstens 3 dagen uit elkaar.
+  // Alternatieven, maximaal 3, minstens 3 dagen uit elkaar. Kortere verblijven: minimaal de helft, minstens 2 nachten.
   const alternatives = [];
-  const offsets = [];
-  for (let i = 1; i <= 7; i++) offsets.push(i, -i);
-  for (let i = 8; i <= 35; i++) offsets.push(i);
   const today = todayIso();
-  for (const off of offsets) {
-    const a = addDays(arrival, off);
-    if (a < today) continue;
-    if (alternatives.some((x) => Math.abs(nightsBetween(x.arrival, a)) < 3)) continue;
-    const d = addDays(a, nights);
-    const free = freeOn(a, d).filter((x) => x.max >= guests);
-    if (!free.length) continue;
-    const totals = free.map((x) => stayTotal(x, a, nights)).filter((t) => t !== null);
-    alternatives.push({ arrival: a, departure: d, from: totals.length ? Math.min(...totals) : null });
-    if (alternatives.length === 3) break;
+  const tryStay = (a, n) => {
+    if (a < today || alternatives.length >= 3) return;
+    if (alternatives.some((x) => Math.abs(nightsBetween(x.arrival, a)) < 3)) return;
+    const d = addDays(a, n);
+    const fit = freeOn(a, d).filter((x) => x.max >= guests);
+    if (!fit.length) return;
+    const totals = fit.map((x) => stayTotal(x, a, n, guests)).filter((t) => t !== null);
+    alternatives.push({ arrival: a, departure: d, nights: n, from: totals.length ? Math.min(...totals) : null });
+  };
+  // 1) Zelfde aantal nachten, dichtbij.
+  for (let i = 1; i <= 14; i++) { tryStay(addDays(arrival, i), nights); tryStay(addDays(arrival, -i), nights); }
+  // 2) Korter verblijf rond de gewenste data.
+  const minNights = Math.max(2, Math.ceil(nights / 2));
+  for (let n = nights - 1; n >= minNights && alternatives.length < 3; n--) {
+    for (let i = 0; i <= 28 && alternatives.length < 3; i++) {
+      tryStay(addDays(arrival, i), n);
+      if (i) tryStay(addDays(arrival, -i), n);
+    }
   }
+  // 3) Zelfde aantal nachten, later (tot 4 maanden).
+  for (let i = 15; i <= 120; i++) tryStay(addDays(arrival, i), nights);
   alternatives.sort((x, y) => x.arrival.localeCompare(y.arrival));
 
   // Combinatie van twee vrije appartementen: zo min mogelijk lege bedden, dan de laagste prijs.
@@ -503,8 +496,8 @@ async function fetchAvailability(arrival, departure, guests) {
     for (let j = i + 1; j < free.length; j++) {
       const cap = free[i].max + free[j].max;
       if (cap < guests) continue;
-      const t1 = stayTotal(free[i], arrival, nights), t2 = stayTotal(free[j], arrival, nights);
-      const total = t1 !== null && t2 !== null ? t1 + t2 : null;
+      const t1 = stayTotal(free[i], arrival, nights, 0), t2 = stayTotal(free[j], arrival, nights, 0);
+      const total = t1 !== null && t2 !== null ? t1 + t2 + TOURIST_TAX * guests * nights : null;
       const tv = total === null ? Infinity : total;
       if (cap < bestCap || (cap === bestCap && tv < bestTotal)) {
         bestCap = cap; bestTotal = tv;
@@ -656,7 +649,7 @@ async function search() {
           state.arrival = alt.arrival; state.departure = alt.departure;
           $('arrival').value = alt.arrival; $('departure').value = alt.departure;
           syncMin(); search();
-        }, alt.from == null ? 'prijs op aanvraag' : 'vanaf ' + eur(alt.from)));
+        }, (alt.nights && alt.nights !== nights ? alt.nights + ' nachten · ' : '') + (alt.from == null ? 'prijs op aanvraag' : 'vanaf ' + eur(alt.from))));
       });
       box.append(l, chips);
     }
@@ -757,37 +750,34 @@ async function sendQuote() {
   btn.textContent = 'Bezig met versturen…';
 
   try {
-    if (CONFIG.quoteEndpoint) {
-      const headers = { 'Content-Type': 'application/json' };
-      if (CONFIG.supabaseAnonKey) {
-        headers.apikey = CONFIG.supabaseAnonKey;
-        headers.Authorization = 'Bearer ' + CONFIG.supabaseAnonKey;
-        headers.Prefer = 'return=minimal';
-      }
-      const r = await fetch(CONFIG.quoteEndpoint, { method: 'POST', headers, body: JSON.stringify(q) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      $('sent-text').textContent = 'Bedankt, ' + q.name.split(' ')[0] + '. Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel op ' + q.email + '.';
-    } else {
-      const n = nightsBetween(q.arrival, q.departure);
-      const body = [
-        (q.kind === 'wachtlijst' ? 'Wachtlijst-aanvraag' : 'Offerte-aanvraag') + ' via de website',
-        '',
-        'Periode: ' + q.arrival + ' t/m ' + q.departure + ' (' + n + ' nachten)',
-        'Personen: ' + q.guests,
-        'Data flexibel: ' + (q.flexible ? 'ja' : 'nee'),
-        'Combinatie van appartementen: ' + (q.combine ? 'ja' + (q.apartment ? ' (voorstel: ' + q.apartment + ')' : '') : 'nee'),
-        'Wachtlijst: ' + (q.waitlist ? 'ja' : 'nee'),
-        '',
-        'Naam: ' + q.name,
-        'E-mail: ' + q.email,
-        'Telefoon: ' + (q.phone || '-'),
-        '',
-        'Wensen: ' + (q.message || '-')
-      ].join('\n');
-      const subject = (q.kind === 'wachtlijst' ? 'Wachtlijst ' : 'Offerte-aanvraag ') + rangeLabel(q.arrival, q.departure) + ', ' + q.guests + ' pers.';
-      window.open('mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank');
-      $('sent-text').textContent = 'Je e-mailprogramma is geopend met je aanvraag. Verstuur de e-mail, dan ontvang je uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel.';
-    }
+    const n = nightsBetween(q.arrival, q.departure);
+    const yes = (v) => (v ? 'ja' : 'nee');
+    const payload = {
+      _subject: (q.kind === 'wachtlijst' ? 'Wachtlijst: ' : 'Offerte-aanvraag: ') + rangeLabel(q.arrival, q.departure) + ' ' + toD(q.departure).getUTCFullYear() + ', ' + q.guests + ' pers.',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: q.email,
+      'Soort aanvraag': q.kind === 'wachtlijst' ? 'Wachtlijst' : 'Offerte',
+      'Aankomst': q.arrival,
+      'Vertrek': q.departure,
+      'Nachten': n,
+      'Personen': q.guests,
+      'Data flexibel': yes(q.flexible),
+      'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (vrij: ' + q.apartment + ')' : ''),
+      'Wachtlijst': yes(q.waitlist),
+      'Naam': q.name,
+      'E-mail': q.email,
+      'Telefoon / WhatsApp': q.phone || '-',
+      'Wensen': q.message || '-'
+    };
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONFIG.contactEmail), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || ('HTTP ' + r.status));
+    $('sent-text').textContent = 'Bedankt, ' + q.name.split(' ')[0] + '. Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel op ' + q.email + '.';
     show('sent');
   } catch (e) {
     quoteError('Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar ' + CONFIG.contactEmail + '.');
