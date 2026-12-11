@@ -14,18 +14,11 @@
   INSTELLINGEN: zie CONFIG onderaan in het <script>-blok.
 
   1) Beschikbaarheid
-     Zolang availabilityEndpoint leeg is, draait de widget in DEMO-modus met voorbeelddata.
-     Voor live data: vul de URL in van de Supabase-functie "beschikbaarheid" (zie LEESMIJ.md).
-     Die leest de iCal-kalenders van Lighthouse. De iCal-links staan NOOIT in dit bestand.
-     De widget roept aan:
-       GET {availabilityEndpoint}?arrival=2026-12-26&departure=2027-01-02&guests=4
-     en verwacht JSON in dit formaat:
-       {
-         "available": [ { "name": "Dosen", "room": "43535", "max": 4, "total": 883 } ],  // vrije appartementen + totaalprijs verblijf
-         "alternatives": [ { "arrival": "2027-01-02", "departure": "2027-01-09", "from": 883 } ],  // als niets vrij is
-         "combination": { "names": ["Büro", "Säuleck"], "total": 1900 }                            // als niets vrij is
-       }
-     "total" of "from" mag null zijn: dan toont de widget "prijs op aanvraag".
+     De bezetting komt uit data/bezet.json in deze repository. Dat bestand wordt elk kwartier
+     bijgewerkt door GitHub Actions (.github/workflows/beschikbaarheid.yml), dat de iCal-kalenders
+     van Lighthouse leest. De iCal-links staan als GitHub-secrets, NOOIT in dit bestand.
+     De widget rekent zelf uit wat vrij is en wat het kost (APARTMENTS, SEASONS hieronder).
+     Zolang occupancyUrl leeg is, draait de widget in DEMO-modus met voorbeelddata.
 
   2) Offerte-aanvragen
      - quoteEndpoint leeg  → de widget opent een vooraf ingevulde e-mail naar contactEmail.
@@ -363,7 +356,7 @@ const CONFIG = {
     'Ankogel': 'https://static.wixstatic.com/media/e5cc9b_c5e54e22805d44ad87621e921d78b28f~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Mallnitz%20wanderurlaub.jpeg',
     'Häusler Alm': 'https://static.wixstatic.com/media/e5cc9b_c5efd5e19fd04309b4298a68f084f87d~mv2.jpeg/v1/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hausler%20Alm%20-%20Mallnitz.jpeg'
   },
-  availabilityEndpoint: '',   // leeg = demo-modus, bijv. 'https://<project>.supabase.co/functions/v1/beschikbaarheid'
+  occupancyUrl: 'https://raw.githubusercontent.com/Mallnbach-Apartments/quote/main/data/bezet.json', // leeg = demo-modus
   quoteEndpoint: '',          // leeg = vooraf ingevulde e-mail naar contactEmail
   supabaseAnonKey: '',        // alleen invullen bij Supabase
   contactEmail: 'info@mallnbach.com',
@@ -395,7 +388,7 @@ function buildBookingUrl(arrival, departure, guests, room) {
 }
 /* ============================================================ */
 
-const DEMO = !CONFIG.availabilityEndpoint;
+const DEMO = !CONFIG.occupancyUrl;
 const DAY = 86400000;
 const $ = (id) => document.getElementById(id);
 
@@ -416,60 +409,110 @@ function todayIso() {
 }
 const rangeLabel = (a, b) => fmtShort(a) + ' – ' + fmtShort(b);
 
-/* ---------- demo-beschikbaarheid ---------- */
-const DEMO_APTS = [
-  { name: 'Stappitz', room: '43531', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
-  { name: 'Alm Blick', room: '43530', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
-  { name: 'Am Bach', room: '43532', max: 5, p: { laag: 125, hoog: 170, kerst: 185 } },
-  { name: 'Büro', room: '43533', max: 2, p: { laag: 87, hoog: 103, kerst: 125 } },
-  { name: 'Säuleck', room: '43534', max: 2, p: { laag: 72, hoog: 88, kerst: 110 } },
-  { name: 'Dosen', room: '43535', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
-  { name: 'Ankogel', room: '43536', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+/* ---------- appartementen, prijzen en seizoenen ---------- */
+const APARTMENTS = [
+  { name: 'Alm Blick',   room: '43530', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Stappitz',    room: '43531', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Am Bach',     room: '43532', max: 5, p: { laag: 125, hoog: 170, kerst: 185 } },
+  { name: 'Büro',        room: '43533', max: 2, p: { laag: 87,  hoog: 103, kerst: 125 } },
+  { name: 'Säuleck',     room: '43534', max: 2, p: { laag: 72,  hoog: 88,  kerst: 110 } },
+  { name: 'Dosen',       room: '43535', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Ankogel',     room: '43536', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
   { name: 'Häusler Alm', room: '43537', max: 6, p: { laag: 145, hoog: 210, kerst: 225 } }
 ];
-function demoSeason(iso) {
-  if (iso >= '2026-12-19' && iso < '2027-01-02') return 'kerst';
-  if ((iso >= '2027-01-30' && iso < '2027-03-07') || (iso >= '2027-07-03' && iso < '2027-09-05')) return 'hoog';
+// Begindatum t/m de dag vóór de einddatum. Overige data = laagseizoen.
+const SEASONS = [
+  { from: '2026-12-19', to: '2027-01-02', season: 'kerst' },
+  { from: '2027-01-30', to: '2027-03-07', season: 'hoog' },
+  { from: '2027-07-03', to: '2027-09-05', season: 'hoog' }
+];
+const PRICES_VALID_UNTIL = '2027-10-31';   // daarna: "prijs op aanvraag"
+const FEES = 70 + 15;                       // schoonmaak + schadeverzekering per verblijf
+
+function seasonOf(iso) {
+  for (const s of SEASONS) if (iso >= s.from && iso < s.to) return s.season;
   return 'laag';
 }
-function demoTotal(apt, arrival, nights) {
+function stayTotal(apt, arrival, nights) {
+  if (addDays(arrival, nights - 1) > PRICES_VALID_UNTIL) return null;
   let t = 0;
-  for (let i = 0; i < nights; i++) t += apt.p[demoSeason(addDays(arrival, i))];
-  return t + 85;
-}
-function demoAvailability(arrival, departure, guests) {
-  const nights = nightsBetween(arrival, departure);
-  const fitting = DEMO_APTS.filter((a) => a.max >= guests);
-  const peak = arrival < '2027-01-02' && departure > '2026-12-26';
-  const full = peak || guests > 6;
-  const available = full ? [] : fitting
-    .filter((a) => a.name !== 'Alm Blick' && a.name !== 'Am Bach')
-    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: demoTotal(a, arrival, nights) }));
-  let alternatives = [];
-  if (!available.length && fitting.length) {
-    const starts = peak ? ['2027-01-02', '2027-01-09', addDays('2026-12-19', -nights)] : [addDays(arrival, -3), addDays(arrival, 3), addDays(arrival, 7)];
-    alternatives = starts.map((s) => ({
-      arrival: s, departure: addDays(s, nights),
-      from: Math.min(...fitting.map((a) => demoTotal(a, s, nights)))
-    }));
-  }
-  let combination = null;
-  if (!available.length && guests > 6) combination = { names: ['Am Bach', 'Dosen'], total: demoTotal(DEMO_APTS[2], arrival, nights) + demoTotal(DEMO_APTS[5], arrival, nights) };
-  if (!available.length && guests <= 4) combination = { names: ['Büro', 'Säuleck'], total: demoTotal(DEMO_APTS[3], arrival, nights) + demoTotal(DEMO_APTS[4], arrival, nights) };
-  return new Promise((res) => setTimeout(() => res({ available, alternatives, combination }), 250));
+  for (let i = 0; i < nights; i++) t += apt.p[seasonOf(addDays(arrival, i))];
+  return t + FEES;
 }
 
-/* ---------- beschikbaarheid ophalen ---------- */
-async function fetchAvailability(arrival, departure, guests) {
-  if (DEMO) return demoAvailability(arrival, departure, guests);
-  const url = new URL(CONFIG.availabilityEndpoint);
-  url.searchParams.set('arrival', arrival);
-  url.searchParams.set('departure', departure);
-  url.searchParams.set('guests', String(guests));
-  const r = await fetch(url.toString());
+/* ---------- bezetting ---------- */
+const DEMO_OCCUPANCY = {
+  rooms: {
+    '43530': [['2026-12-19', '2027-01-02']], '43531': [['2026-12-19', '2027-01-02']],
+    '43532': [['2026-12-19', '2027-01-02']], '43533': [],
+    '43534': [['2026-12-30', '2027-01-03']], '43535': [['2026-12-19', '2027-01-02']],
+    '43536': [['2026-12-26', '2027-01-02']], '43537': [['2026-12-19', '2027-01-02']]
+  }
+};
+let occupancy = null, occupancyAt = 0;
+async function loadOccupancy() {
+  if (DEMO) return DEMO_OCCUPANCY;
+  if (occupancy && Date.now() - occupancyAt < 5 * 60000) return occupancy;
+  const r = await fetch(CONFIG.occupancyUrl + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const data = await r.json();
-  return { available: data.available || [], alternatives: data.alternatives || [], combination: data.combination || null };
+  if (!data || !data.rooms) throw new Error('Ongeldige bezetting');
+  occupancy = data; occupancyAt = Date.now();
+  return data;
+}
+function isFree(occ, apt, arrival, departure) {
+  const ranges = occ.rooms[apt.room];
+  if (!ranges) return false;                         // onbekend = niet als vrij tonen
+  return !ranges.some(([s, e]) => s < departure && e > arrival);
+}
+
+/* ---------- beschikbaarheid berekenen ---------- */
+async function fetchAvailability(arrival, departure, guests) {
+  const occ = await loadOccupancy();
+  const nights = nightsBetween(arrival, departure);
+  const freeOn = (a, d) => APARTMENTS.filter((apt) => isFree(occ, apt, a, d));
+
+  const available = freeOn(arrival, departure)
+    .filter((a) => a.max >= guests)
+    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights) }));
+  if (available.length) return { available, alternatives: [], combination: null };
+
+  // Alternatieve data: eerst ±1..7 dagen, dan tot 5 weken later; minstens 3 dagen uit elkaar.
+  const alternatives = [];
+  const offsets = [];
+  for (let i = 1; i <= 7; i++) offsets.push(i, -i);
+  for (let i = 8; i <= 35; i++) offsets.push(i);
+  const today = todayIso();
+  for (const off of offsets) {
+    const a = addDays(arrival, off);
+    if (a < today) continue;
+    if (alternatives.some((x) => Math.abs(nightsBetween(x.arrival, a)) < 3)) continue;
+    const d = addDays(a, nights);
+    const free = freeOn(a, d).filter((x) => x.max >= guests);
+    if (!free.length) continue;
+    const totals = free.map((x) => stayTotal(x, a, nights)).filter((t) => t !== null);
+    alternatives.push({ arrival: a, departure: d, from: totals.length ? Math.min(...totals) : null });
+    if (alternatives.length === 3) break;
+  }
+  alternatives.sort((x, y) => x.arrival.localeCompare(y.arrival));
+
+  // Combinatie van twee vrije appartementen: zo min mogelijk lege bedden, dan de laagste prijs.
+  let combination = null, bestCap = Infinity, bestTotal = Infinity;
+  const free = freeOn(arrival, departure);
+  for (let i = 0; i < free.length; i++) {
+    for (let j = i + 1; j < free.length; j++) {
+      const cap = free[i].max + free[j].max;
+      if (cap < guests) continue;
+      const t1 = stayTotal(free[i], arrival, nights), t2 = stayTotal(free[j], arrival, nights);
+      const total = t1 !== null && t2 !== null ? t1 + t2 : null;
+      const tv = total === null ? Infinity : total;
+      if (cap < bestCap || (cap === bestCap && tv < bestTotal)) {
+        bestCap = cap; bestTotal = tv;
+        combination = { names: [free[i].name, free[j].name], total };
+      }
+    }
+  }
+  return { available: [], alternatives, combination };
 }
 
 /* ---------- weergave stap 1 ---------- */
@@ -797,7 +840,7 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
   $('departure').value = state.departure;
   syncMin();
   if (DEMO) {
-    $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Koppel availabilityEndpoint voor live data uit Lighthouse.';
+    $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Vul occupancyUrl in voor live data uit Lighthouse.';
     $('footnote').className = 'demo';
   }
   if (params.get('arrival')) search();

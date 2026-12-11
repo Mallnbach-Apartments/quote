@@ -1,0 +1,51 @@
+name: Beschikbaarheid bijwerken
+
+# Haalt elk kwartier de iCal-kalenders op en werkt data/bezet.json bij.
+# De iCal-links staan als secrets in: Settings › Secrets and variables › Actions.
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beschikbaarheid
+  cancel-in-progress: false
+
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Kalenders ophalen
+        run: node scripts/beschikbaarheid.mjs
+        env:
+          ICAL_43530: ${{ secrets.ICAL_43530 }}
+          ICAL_43531: ${{ secrets.ICAL_43531 }}
+          ICAL_43532: ${{ secrets.ICAL_43532 }}
+          ICAL_43533: ${{ secrets.ICAL_43533 }}
+          ICAL_43534: ${{ secrets.ICAL_43534 }}
+          ICAL_43535: ${{ secrets.ICAL_43535 }}
+          ICAL_43536: ${{ secrets.ICAL_43536 }}
+          ICAL_43537: ${{ secrets.ICAL_43537 }}
+
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git add data/bezet.json
+          if git diff --cached --quiet; then
+            echo "Niets te bewaren."
+          else
+            git config user.name "beschikbaarheid-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Bezetting bijgewerkt"
+            git push
+          fi
