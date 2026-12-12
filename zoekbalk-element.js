@@ -47,6 +47,8 @@
       if (this._frame) return;
       this.style.display = 'block';
       this.style.width = '100%';
+      this.style.minWidth = '100%';
+      this.style.boxSizing = 'border-box';
       var frame = document.createElement('iframe');
       // Taal: attribuut lang="de" op het element, anders de taal van de Wix-pagina (<html lang>), anders Nederlands.
       var lang = (this.getAttribute('lang') || SCRIPT_LANG || pageLanguage() || 'nl').slice(0, 2).toLowerCase();
