@@ -296,6 +296,34 @@
     .card #view-plan .actions .btn { min-height: 36px; font-size: 12.5px; }
     .card #footnote { font-size: 10.5px; line-height: 1.4; }
   }
+  /* Offerte, wachtlijst en bevestiging op mobiel: zelfde compacte stijl als zoekveld en resultaten. */
+  @container (max-width: 480px) {
+    .card #view-quote > div { gap: 10px !important; }
+    .card #back-btn { font-size: 12.5px; min-height: 28px; padding: 0; }
+    .card #view-quote h2, .card #view-sent h2 { font-size: 17px; }
+    .card #quote-lead, .card #sent-text { display: block; font-size: 12.5px; margin-top: 2px; }
+    .card #view-quote .summary { padding: 8px 12px; border-radius: 12px; gap: 1px; }
+    .card #view-quote .summary .label { font-size: 11px; }
+    .card #view-quote .summary strong { font-size: 13px; }
+    .card #view-quote .summary .small { font-size: 11.5px; }
+    .card #view-quote .grid2 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .card #view-quote .field { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; border-radius: 12px; }
+    .card #view-quote .field label { font-size: 11px; flex: 0 0 auto; }
+    .card #view-quote .field input { font-size: 13px; min-height: 30px; text-align: right; flex: 1 1 auto; min-width: 0; }
+    .card #view-quote .field:has(textarea) { flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 10px; }
+    .card #view-quote .field textarea { font-size: 13px; min-height: 40px; padding: 0; }
+    .card #view-quote .checks { gap: 0; }
+    .card #view-quote .checks legend { font-size: 11px; margin-bottom: 2px; }
+    .card #view-quote .check { font-size: 12.5px; min-height: 30px; padding: 3px 0; gap: 8px; }
+    .card #view-quote .check input { width: 16px; height: 16px; }
+    .card #view-quote .check.consent { font-size: 11px; line-height: 1.4; }
+    .card #view-quote .error { font-size: 12px; }
+    .card #send-btn { min-height: 38px; font-size: 13px; border-radius: 10px; width: 100%; }
+    .card #view-sent .sent { padding: 10px 0 4px; gap: 8px; }
+    .card #view-sent .sent-icon { width: 44px; height: 44px; }
+    .card #view-sent .sent-icon svg { width: 22px; height: 22px; }
+    .card #again-btn { min-height: 36px; font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
