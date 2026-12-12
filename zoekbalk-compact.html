@@ -123,17 +123,17 @@
     .card .rt-price { font-weight: 500; color: var(--muted); }
     .card .result .small { font-size: 12px; }
     .card .apt-list li:not([hidden]) {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto;
-      column-gap: 10px; row-gap: 2px; align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1fr) 64px; grid-template-rows: auto auto;
+      column-gap: 12px; row-gap: 3px; align-items: center;
       padding: 8px 0; margin: 0; border-radius: 0;
     }
     .card .apt-pre { display: none; }
     .card .apt-list li .apt-info { grid-column: 1; grid-row: 1 / span 2; }
-    .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: end; display: block; }
-    .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: end; }
+    .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; display: block; text-align: center; }
+    .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: start; justify-content: center; padding: 3px 0; }
     .card .apt-info strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card .apt-meta { font-size: 11.5px; }
-    .card .apt-meta b { display: block; white-space: nowrap; font-weight: 500; }
+    .card .apt-meta b { display: block; white-space: normal; font-weight: 500; }
     .card .apt-meta .sep { display: none; }
     .card .apt-price { font-size: 13px; }
     .card .apt-book { min-height: 28px; padding: 3px 14px; font-size: 12.5px; border-radius: 7px; }
@@ -735,7 +735,7 @@ function aptList(items, arrival, departure, guests, showDates) {
     g.textContent = a.max ? t('upto', { n: a.max }) : '';
     if (showDates) {
       const d = document.createElement('b');
-      d.textContent = rangeLabel(arr, dep) + ' · ' + plural(a.nights, 'night', 'nights');
+      d.textContent = rangeLabel(arr, dep).replace(/ /g, '\u00a0') + ' · ' + plural(a.nights, 'night', 'nights').replace(/ /g, '\u00a0');
       const sep = document.createElement('i'); sep.className = 'sep'; sep.textContent = ' · ';
       g.append(sep, d);
     }
