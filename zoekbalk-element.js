@@ -63,6 +63,17 @@
       this._frame = frame;
       this.appendChild(frame);
 
+      // Wix kan het element in een smallere houder zetten: neem dan de breedte van het Wix-blok zelf over.
+      var host = this.parentElement;
+      if (host && window.ResizeObserver) {
+        var self = this;
+        this._ro = new ResizeObserver(function () {
+          var w = host.getBoundingClientRect().width;
+          if (w > 0) self.style.width = Math.round(w) + 'px';
+        });
+        this._ro.observe(host);
+      }
+
       this._onMessage = (e) => {
         if (e.source !== frame.contentWindow) return;
         var d = e.data;
@@ -76,6 +87,7 @@
     }
     disconnectedCallback() {
       if (this._onMessage) window.removeEventListener('message', this._onMessage);
+      if (this._ro) this._ro.disconnect();
     }
   }
   customElements.define('mallnbach-zoekbalk', MallnbachZoekbalk);
