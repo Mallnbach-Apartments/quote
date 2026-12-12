@@ -50,7 +50,7 @@
     --card: #FFFFFF;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: transparent; }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
   body { padding: 4px 10px 20px; }
   body {
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -709,7 +709,7 @@ function show(view) {
   $('view-plan').hidden = view !== 'plan';
   $('view-quote').hidden = view !== 'quote';
   $('view-sent').hidden = view !== 'sent';
-  window.scrollTo({ top: 0 });
+  if (window.parent === window) window.scrollTo({ top: 0 });
 }
 
 function quoteError(msg, focusId) {
@@ -815,6 +815,21 @@ $('q-arrival').addEventListener('change', () => {
   updateQuoteSummary();
 });
 $('q-departure').addEventListener('change', updateQuoteSummary);
+
+/* ---------- hoogte doorgeven aan de pagina (Wix Custom Element) ---------- */
+(function reportHeight() {
+  if (window.parent === window) return;
+  let last = 0;
+  const send = () => {
+    const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    window.parent.postMessage({ type: 'mallnbach-height', height: h }, '*');
+  };
+  new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  send();
+})();
 
 /* ---------- start ---------- */
 (function init() {

@@ -9,3 +9,6 @@
 - Prijzen en seizoenen: `APARTMENTS` en `SEASONS` in `zoekbalk.html`.
 - `zoekbalk-compact.html` – dezelfde zoekbalk zonder foto's, extra strak voor de homepage
   (`https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html`).
+- `zoekbalk-element.js` – Wix Custom Element `mallnbach-zoekbalk` dat `zoekbalk-compact.html` laadt en
+  automatisch meegroeit (geen schuifbalk). Wix › Insluitcode › Custom Element › Server-URL:
+  `https://mallnbach-apartments.github.io/quote/zoekbalk-element.js`, tagnaam `mallnbach-zoekbalk`.
