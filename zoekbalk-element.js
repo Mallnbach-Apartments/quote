@@ -6,7 +6,8 @@
 //
 // Het element laadt zoekbalk-compact.html en past zijn hoogte aan zodra de inhoud
 // groter of kleiner wordt (zoekresultaten, offerteformulier), zodat er geen schuifbalk is.
-// Taal: ?lang=de|en achter de script-link, anders automatisch de taal van de Wix-pagina, anders Nederlands.
+// Taal: automatisch uit de link van de Wix-pagina (/de/, /en/, de.…, ?lang=de); Nederlands als hoofdtaal.
+// Vast instellen kan met ?lang=de|en achter de script-link.
 // Optioneel attribuut: src="..." om een andere pagina te laden.
 
 (function () {
@@ -19,6 +20,23 @@
     if (cs) SCRIPT_LANG = new URL(cs).searchParams.get('lang') || '';
   } catch (e) {}
 
+  // Taal van de Wix-pagina. Wix Multilingual zet de taal in de link van de pagina:
+  // mallnbach.com/de/..., de.mallnbach.com of ?lang=de. De hoofdtaal (Nederlands) heeft geen toevoeging.
+  // <html lang> gebruiken we bewust niet: Wix zet daar vaak "en", ook op een Nederlandse site.
+  var LANGS = ['nl', 'de', 'en'];
+  function pageLanguage() {
+    try {
+      var loc = window.location;
+      var q = new URLSearchParams(loc.search).get('lang');
+      if (q && LANGS.indexOf(q.slice(0, 2).toLowerCase()) >= 0) return q.slice(0, 2).toLowerCase();
+      var seg = (loc.pathname.split('/')[1] || '').toLowerCase();
+      if (LANGS.indexOf(seg) >= 0) return seg;
+      var sub = loc.hostname.split('.')[0].toLowerCase();
+      if (LANGS.indexOf(sub) >= 0) return sub;
+    } catch (e) {}
+    return 'nl';
+  }
+
   class MallnbachZoekbalk extends HTMLElement {
     connectedCallback() {
       if (this._frame) return;
@@ -26,7 +44,7 @@
       this.style.width = '100%';
       var frame = document.createElement('iframe');
       // Taal: attribuut lang="de" op het element, anders de taal van de Wix-pagina (<html lang>), anders Nederlands.
-      var lang = (this.getAttribute('lang') || SCRIPT_LANG || document.documentElement.lang || 'nl').slice(0, 2).toLowerCase();
+      var lang = (this.getAttribute('lang') || SCRIPT_LANG || pageLanguage() || 'nl').slice(0, 2).toLowerCase();
       if (['nl', 'de', 'en'].indexOf(lang) < 0) lang = 'nl';
       var src = this.getAttribute('src') || DEFAULT_SRC;
       frame.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang;
