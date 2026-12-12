@@ -113,6 +113,13 @@
   .grid3 .count { font-size: 18px; min-width: 18px; }
   @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid3 .stepper-row, .grid3 .search-btn { grid-column: 1 / -1; } }
   .grid3 > * { min-width: 0; }
+  /* Smal blok (bijv. mobiel in Wix): aankomst en vertrek onder elkaar, zodat de datum altijd leesbaar is. */
+  @container (max-width: 400px) {
+    .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .grid3 .field { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; }
+    .grid3 .field label { flex: 0 0 auto; }
+    .grid3 .field input[type="date"] { width: auto; flex: 1 1 auto; text-align: right; font-size: 16px; }
+  }
   .grid3 .field input[type="date"] { width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }
   @media (max-width: 600px) {
     .grid3 .search-btn { min-height: 46px; }
