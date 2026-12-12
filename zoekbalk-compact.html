@@ -33,7 +33,18 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  /* Lettertype van mallnbach.com. Aanpassen kan hier, of met ?font=Naam in de link (Google Fonts-naam). */
+  (function () {
+    var f = new URLSearchParams(location.search).get('font') || 'Poppins';
+    f = f.replace(/[^A-Za-z0-9 ]/g, '').slice(0, 40) || 'Poppins';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+    document.documentElement.style.setProperty('--font', '"' + f + '", system-ui, -apple-system, "Segoe UI", sans-serif');
+  })();
+</script>
 <style>
   :root {
     --ink: #221E20;
@@ -53,7 +64,7 @@
   html, body { margin: 0; background: transparent; overflow: hidden; }
   body { padding: 4px 10px 20px; }
   body {
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--font, system-ui, sans-serif);
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -72,8 +83,8 @@
   }
   h2 {
     margin: 0;
-    font-family: Manrope, system-ui, sans-serif;
-    font-weight: 800;
+    font-family: var(--font, system-ui, sans-serif);
+    font-weight: 700;
     font-size: 20px;
     letter-spacing: -0.01em;
     line-height: 1.2;
@@ -115,6 +126,21 @@
   .grid3 > * { min-width: 0; }
   /* Smal blok (mobiel): kleiner en rustiger, tekst netjes onder elkaar. */
   @container (max-width: 480px) {
+    .card { padding: 10px; gap: 8px; }
+    .card .grid3 { gap: 6px; }
+    .card .grid3 .field { padding: 4px 10px; min-height: 0; }
+    .card .grid3 .field label { font-size: 11px; }
+    .card .grid3 .field input[type="date"] { font-size: 13px; min-height: 26px; }
+    .card .grid3 .stepper-row { padding: 2px 4px 2px 10px; }
+    .card .grid3 .stepper-row .label { font-size: 11px; }
+    .card .grid3 .round { width: 32px; height: 32px; font-size: 15px; }
+    .card .grid3 .count { font-size: 15px; }
+    .card .grid3 .search-btn { min-height: 38px; font-size: 13px; border-radius: 10px; }
+    .card .apt-info strong { font-size: 12.5px; }
+    .card .apt-meta { font-size: 11px; }
+    .card .apt-price { font-size: 12.5px; }
+    .card .result-title { font-size: 12.5px; }
+    .card .result .small { font-size: 11.5px; }
     .card .result { padding: 10px 12px; gap: 4px; }
     .card .result-title { font-size: 13px; align-items: flex-start; }
     .card .result-title .dot { width: 7px; height: 7px; margin-top: 6px; }
@@ -182,13 +208,13 @@
     font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer;
   }
   .round:disabled { opacity: 0.4; cursor: default; }
-  .count { font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; min-width: 26px; text-align: center; }
+  .count { font-family: var(--font, system-ui, sans-serif); font-size: 22px; font-weight: 700; min-width: 26px; text-align: center; }
   .result { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; position: relative; }
   .result.free { background: var(--tint); }
   .result.full, .result.neutral { background: var(--ground); }
   .result-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
   .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--ok); flex-shrink: 0; }
-  .price { font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .price { font-family: var(--font, system-ui, sans-serif); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
   .small { font-size: 13px; color: var(--muted); margin: 0; }
   .tiny { font-size: 12px; color: var(--muted); margin: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -260,6 +286,16 @@
     .grid2 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Poppins oogt zwaarder dan Inter: alles een gewicht lichter. */
+  .btn, .search-btn, .apt-book, .more-btn, .link-btn, .chip { font-weight: 500 !important; }
+  .apt-info strong, .result-title, .apt-price, .count, .summary strong, h2 { font-weight: 500 !important; }
+  .field label, .label, .checks legend, .apt-meta b { font-weight: 400 !important; }
+  .field input { font-weight: 400 !important; }
+  @container (max-width: 480px) {
+    .card .apt-list li:not([hidden]) { padding: 6px 0; row-gap: 2px; }
+    .card #view-plan .actions .btn { min-height: 36px; font-size: 12.5px; }
+    .card #footnote { font-size: 10.5px; line-height: 1.4; }
+  }
 </style>
 </head>
 <body>

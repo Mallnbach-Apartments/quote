@@ -13,4 +13,5 @@
   automatisch meegroeit (geen schuifbalk). Wix › Insluitcode › Custom Element › Server-URL:
   `https://mallnbach-apartments.github.io/quote/zoekbalk-element.js`, tagnaam `mallnbach-zoekbalk`.
 - Talen: `?lang=nl|de|en` achter de link van `zoekbalk-compact.html` of `zoekbalk-element.js`.
+  Lettertype: Poppins (zoals mallnbach.com); ander lettertype met `&font=Naam` (Google Fonts-naam).
   Zonder taal volgt het Custom Element de link van de Wix-pagina (/de/, /en/, de.…, ?lang=); hoofdtaal = Nederlands.
