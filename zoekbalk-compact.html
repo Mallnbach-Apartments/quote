@@ -440,6 +440,7 @@ const CONFIG = {
   // Zelfde links als in de offertetool (Mallnbach-Apartments/quote):
   searchUrl: 'https://bookingengine.mylighthouse.com/9219/Rooms/Select',   // alle appartementen, data ingevuld
   roomUrl: 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz', // één appartement
+  selectUrl: 'https://bookingengine.mylighthouse.com/v2/mallnbach-apartments-mallnitz/Rooms/Select', // appartement + data
   bookingLanguage: 'nl',
   occupancyUrl: 'https://raw.githubusercontent.com/Mallnbach-Apartments/quote/main/data/bezet.json', // leeg = demo-modus
   contactEmail: 'info@mallnbach.com',  // hier komen de offerte-aanvragen binnen (via FormSubmit)
@@ -575,18 +576,14 @@ function lighthouseDate(iso) {
 }
 const LANG_CODES = { nl: 'nl-NL', de: 'de-DE', en: 'en-GB' };
 function buildBookingUrl(arrival, departure, guests, room) {
-  if (room) {
-    // Eén appartement: zelfde link als de offertetool (taal + kamer + data).
-    const q = new URLSearchParams({ language: LANG_CODES[CONFIG.bookingLanguage] || 'nl-NL', room: room });
-    if (arrival) q.set('Arrival', lighthouseDate(arrival));
-    if (departure) q.set('Departure', lighthouseDate(departure));
-    return CONFIG.roomUrl + '?' + q.toString();
-  }
-  // Algemeen zoeken: de zoekpagina van Lighthouse vult de data in.
-  const q = new URLSearchParams({ lang: CONFIG.bookingLanguage });
+  // Lighthouse v2-pagina: met Room= opent het gekozen appartement, met de data al ingevuld.
+  // Zonder Room= toont dezelfde pagina alle vrije appartementen voor die data.
+  const q = new URLSearchParams();
   if (arrival) q.set('Arrival', lighthouseDate(arrival));
   if (departure) q.set('Departure', lighthouseDate(departure));
-  return CONFIG.searchUrl + '?' + q.toString();
+  if (room) q.set('Room', room);
+  q.set('language', LANG_CODES[CONFIG.bookingLanguage] || 'nl-NL');
+  return CONFIG.selectUrl + '?' + q.toString();
 }
 /* ============================================================ */
 
