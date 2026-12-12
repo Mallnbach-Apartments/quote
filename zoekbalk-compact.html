@@ -238,89 +238,89 @@
   <!-- STAP 1: ZOEKEN -->
   <section id="view-plan" aria-labelledby="plan-title">
     <div style="display:flex;flex-direction:column;gap:12px">
-      <h2 id="plan-title" class="sr-only">Beschikbaarheid zoeken</h2>
+      <h2 id="plan-title" class="sr-only" data-i18n="title_sr">Beschikbaarheid zoeken</h2>
       <div class="grid3">
         <div class="field">
-          <label for="arrival">Aankomst</label>
+          <label for="arrival" data-i18n="arrival">Aankomst</label>
           <input id="arrival" type="date">
         </div>
         <div class="field">
-          <label for="departure">Vertrek</label>
+          <label for="departure" data-i18n="departure">Vertrek</label>
           <input id="departure" type="date">
         </div>
       <div class="stepper-row">
-        <span class="label" id="guests-label">Pers.</span>
+        <span class="label" id="guests-label" data-i18n="guests_short">Pers.</span>
         <div class="stepper" role="group" aria-labelledby="guests-label">
-          <button type="button" class="round" id="guests-minus" aria-label="Minder personen">−</button>
+          <button type="button" class="round" id="guests-minus" data-i18n-aria="guests_less" aria-label="Minder personen">−</button>
           <span class="count" id="guests-count" aria-live="polite">2</span>
-          <button type="button" class="round" id="guests-plus" aria-label="Meer personen">+</button>
+          <button type="button" class="round" id="guests-plus" data-i18n-aria="guests_more" aria-label="Meer personen">+</button>
         </div>
       </div>
-      <button type="button" class="search-btn" id="search-btn">Zoeken</button>
+      <button type="button" class="search-btn" id="search-btn" data-i18n="search">Zoeken</button>
       </div>
 
       <div id="result" aria-live="polite"></div>
 
       <div class="actions" id="plan-actions"></div>
-      <p class="tiny" id="footnote" hidden>Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
+      <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
     </div>
   </section>
 
   <!-- STAP 2: OFFERTE -->
   <section id="view-quote" aria-labelledby="quote-title" hidden>
     <div style="display:flex;flex-direction:column;gap:16px">
-      <button type="button" class="link-btn" id="back-btn"><span aria-hidden="true">‹</span> Terug naar beschikbaarheid</button>
+      <button type="button" class="link-btn" id="back-btn"><span aria-hidden="true">‹</span> <span data-i18n="back">Terug naar beschikbaarheid</span></button>
       <div>
         <h2 id="quote-title">Vrijblijvende offerte</h2>
         <p class="lead" id="quote-lead">Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.</p>
       </div>
 
       <div class="summary">
-        <span class="label">Jouw gewenste periode</span>
+        <span class="label" data-i18n="period">Jouw gewenste periode</span>
         <strong id="quote-summary"></strong>
         <span class="small" id="quote-deadline"></span>
       </div>
 
       <div class="grid2">
         <div class="field">
-          <label for="q-arrival">Aankomst</label>
+          <label for="q-arrival" data-i18n="arrival">Aankomst</label>
           <input id="q-arrival" type="date">
         </div>
         <div class="field">
-          <label for="q-departure">Vertrek</label>
+          <label for="q-departure" data-i18n="departure">Vertrek</label>
           <input id="q-departure" type="date">
         </div>
       </div>
 
       <fieldset class="checks">
-        <legend>Wat is voor jou mogelijk?</legend>
-        <label class="check"><input type="checkbox" id="q-flexible" checked> Mijn data zijn flexibel (± een paar dagen)</label>
-        <label class="check"><input type="checkbox" id="q-combine"> Twee appartementen combineren is prima</label>
-        <label class="check"><input type="checkbox" id="q-waitlist"> Zet me op de wachtlijst als er iets vrijkomt</label>
+        <legend data-i18n="possible">Wat is voor jou mogelijk?</legend>
+        <label class="check"><input type="checkbox" id="q-flexible" checked> <span data-i18n="flex">Mijn data zijn flexibel (± een paar dagen)</span></label>
+        <label class="check"><input type="checkbox" id="q-combine"> <span data-i18n="combine">Twee appartementen combineren is prima</span></label>
+        <label class="check"><input type="checkbox" id="q-waitlist"> <span data-i18n="waitlist_check">Zet me op de wachtlijst als er iets vrijkomt</span></label>
       </fieldset>
 
       <div class="grid2">
         <div class="field">
-          <label for="q-name">Naam</label>
+          <label for="q-name" data-i18n="name">Naam</label>
           <input id="q-name" type="text" autocomplete="name">
         </div>
         <div class="field">
-          <label for="q-email">E-mail</label>
+          <label for="q-email" data-i18n="email">E-mail</label>
           <input id="q-email" type="email" autocomplete="email">
         </div>
       </div>
       <div class="grid2">
       <div class="field">
-        <label for="q-phone">Telefoon of WhatsApp (optioneel)</label>
+        <label for="q-phone" data-i18n="phone">Telefoon of WhatsApp (optioneel)</label>
         <input id="q-phone" type="tel" autocomplete="tel">
       </div>
       <div class="field">
-        <label for="q-message">Wensen of vragen (optioneel)</label>
-        <textarea id="q-message" rows="1" placeholder="Bijv. kinderbedje, aankomst per trein, voorkeur appartement"></textarea>
+        <label for="q-message" data-i18n="message">Wensen of vragen (optioneel)</label>
+        <textarea id="q-message" rows="1" data-i18n-ph="message_ph" placeholder="Bijv. kinderbedje, aankomst per trein, voorkeur appartement"></textarea>
       </div>
       </div>
 
-      <label class="check consent"><input type="checkbox" id="q-consent"> <span>Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden. <a href="https://www.mallnbach.com/datenschutz-impressum" target="_blank" rel="noopener" style="color:var(--accent)">Datenschutz</a></span></label>
+      <label class="check consent"><input type="checkbox" id="q-consent"> <span><span data-i18n="consent">Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden.</span> <a data-i18n="privacy" href="https://www.mallnbach.com/datenschutz-impressum" target="_blank" rel="noopener" style="color:var(--accent)">Datenschutz</a></span></label>
 
       <p class="error" id="quote-error" role="alert" hidden></p>
       <button type="button" class="btn primary" id="send-btn" style="flex: 0 0 auto">Offerte aanvragen</button>
@@ -331,9 +331,9 @@
   <section id="view-sent" hidden>
     <div class="sent">
       <div class="sent-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9E060E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h2>Offerte aangevraagd</h2>
+      <h2 data-i18n="sent_title">Offerte aangevraagd</h2>
       <p class="lead" id="sent-text" style="max-width:400px"></p>
-      <button type="button" class="btn secondary" id="again-btn" style="flex:0 0 auto">Terug naar beschikbaarheid</button>
+      <button type="button" class="btn secondary" id="again-btn" style="flex:0 0 auto" data-i18n="back">Terug naar beschikbaarheid</button>
     </div>
   </section>
 
@@ -353,6 +353,125 @@ const CONFIG = {
   replyWithinDays: 1,         // "je ontvangt uiterlijk ... een voorstel"
   defaultNights: 7
 };
+
+/* ======================= TALEN ======================= */
+// Taal via ?lang=nl|de|en in de link (Custom Element: neemt de taal van de Wix-pagina over).
+const LANG = (() => {
+  const l = (new URLSearchParams(location.search).get('lang') || 'nl').slice(0, 2).toLowerCase();
+  return ['nl', 'de', 'en'].includes(l) ? l : 'nl';
+})();
+const LOCALE = { nl: 'nl-NL', de: 'de-DE', en: 'en-GB' }[LANG];
+CONFIG.bookingLanguage = LANG;
+
+const I18N = {
+  nl: {
+    title_sr: 'Beschikbaarheid zoeken', arrival: 'Aankomst', departure: 'Vertrek', guests_short: 'Pers.',
+    guests_less: 'Minder personen', guests_more: 'Meer personen', search: 'Zoeken',
+    footnote: 'Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).',
+    back: 'Terug naar beschikbaarheid', period: 'Jouw gewenste periode', possible: 'Wat is voor jou mogelijk?',
+    flex: 'Mijn data zijn flexibel (± een paar dagen)', combine: 'Twee appartementen combineren is prima',
+    waitlist_check: 'Zet me op de wachtlijst als er iets vrijkomt', name: 'Naam', email: 'E-mail',
+    phone: 'Telefoon of WhatsApp (optioneel)', message: 'Wensen of vragen (optioneel)',
+    message_ph: 'Bijv. kinderbedje, aankomst per trein, voorkeur appartement',
+    consent: 'Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden.',
+    privacy: 'Privacyverklaring', sent_title: 'Aanvraag verstuurd',
+    quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
+    wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
+    send_quote: 'Offerte aanvragen', send_wait: 'Op de wachtlijst zetten',
+    book_now: 'Direct boeken', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
+    apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
+    book: 'Boek', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
+    on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
+    err_dates: 'Kies je aankomst- en vertrekdatum.', err_order: 'Kies een vertrekdatum na de aankomstdatum.',
+    err_past: 'Kies een aankomstdatum vanaf vandaag.',
+    err_load: 'De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.',
+    nothing: 'Op {r} is niets vrij voor {g}', alt_intro: 'Wel vrij rond jouw data:',
+    combo: 'Wel vrij op jouw data: {names} samen, {p}. Vraag hiervoor een offerte aan.',
+    group: 'Voor groepen vanaf 7 personen combineren we appartementen. Vraag een offerte aan.',
+    pick_dates: 'Kies je data hieronder', deadline: 'Je ontvangt uiterlijk {d} een persoonlijk voorstel.',
+    q_err_dates: 'Kies een aankomst- en vertrekdatum, met vertrek na aankomst.', q_err_name: 'Vul je naam in.',
+    q_err_email: 'Vul een geldig e-mailadres in.', q_err_consent: 'Geef toestemming om je gegevens te gebruiken voor deze aanvraag.',
+    sending: 'Bezig met versturen…', sent_text: 'Bedankt, {n}. Je ontvangt uiterlijk {d} een persoonlijk voorstel op {e}.',
+    sent_text_wait: 'Bedankt, {n}. Je staat op de wachtlijst. Komt er iets vrij, dan sturen we je een bericht op {e}.',
+    send_fail: 'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar {e}.'
+  },
+  de: {
+    title_sr: 'Verfügbarkeit suchen', arrival: 'Anreise', departure: 'Abreise', guests_short: 'Pers.',
+    guests_less: 'Weniger Personen', guests_more: 'Mehr Personen', search: 'Suchen',
+    footnote: 'Preise inkl. Endreinigung, Schadensversicherung und Ortstaxe (€ 4,50 pro Person und Nacht).',
+    back: 'Zurück zur Verfügbarkeit', period: 'Ihr Wunschzeitraum', possible: 'Was ist für Sie möglich?',
+    flex: 'Meine Reisedaten sind flexibel (± ein paar Tage)', combine: 'Zwei Apartments zu kombinieren ist in Ordnung',
+    waitlist_check: 'Auf die Warteliste setzen, falls etwas frei wird', name: 'Name', email: 'E-Mail',
+    phone: 'Telefon oder WhatsApp (optional)', message: 'Wünsche oder Fragen (optional)',
+    message_ph: 'z. B. Babybett, Anreise mit dem Zug, Wunschapartment',
+    consent: 'Ich bin einverstanden, dass Mallnbach Apartments meine Daten zur Beantwortung dieser Anfrage verwendet.',
+    privacy: 'Datenschutz', sent_title: 'Anfrage gesendet',
+    quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für Sie und senden Ihnen ein persönliches Angebot mit Buchungslink.',
+    wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu Ihren Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfahren Sie es als Erste.',
+    send_quote: 'Angebot anfragen', send_wait: 'Auf die Warteliste setzen',
+    book_now: 'Direkt buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
+    apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
+    book: 'Buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
+    on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
+    err_dates: 'Bitte wählen Sie An- und Abreisedatum.', err_order: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
+    err_past: 'Bitte wählen Sie ein Anreisedatum ab heute.',
+    err_load: 'Die Verfügbarkeit konnte nicht geladen werden. Fragen Sie ein unverbindliches Angebot an, wir prüfen es gerne für Sie.',
+    nothing: 'Im Zeitraum {r} ist für {g} leider nichts frei', alt_intro: 'Frei rund um Ihre Reisedaten:',
+    combo: 'Zu Ihren Reisedaten frei: {names} zusammen, {p}. Fragen Sie dafür ein Angebot an.',
+    group: 'Für Gruppen ab 7 Personen kombinieren wir Apartments. Fragen Sie ein Angebot an.',
+    pick_dates: 'Wählen Sie unten Ihre Reisedaten', deadline: 'Sie erhalten spätestens am {d} ein persönliches Angebot.',
+    q_err_dates: 'Bitte wählen Sie An- und Abreisedatum, mit Abreise nach Anreise.', q_err_name: 'Bitte geben Sie Ihren Namen ein.',
+    q_err_email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', q_err_consent: 'Bitte stimmen Sie der Verwendung Ihrer Daten für diese Anfrage zu.',
+    sending: 'Wird gesendet…', sent_text: 'Vielen Dank, {n}. Sie erhalten spätestens am {d} ein persönliches Angebot an {e}.',
+    sent_text_wait: 'Vielen Dank, {n}. Sie stehen auf der Warteliste. Wird etwas frei, schreiben wir Ihnen an {e}.',
+    send_fail: 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an {e}.'
+  },
+  en: {
+    title_sr: 'Check availability', arrival: 'Arrival', departure: 'Departure', guests_short: 'Guests',
+    guests_less: 'Fewer guests', guests_more: 'More guests', search: 'Search',
+    footnote: 'Prices include cleaning, damage insurance and tourist tax (€4.50 per person per night).',
+    back: 'Back to availability', period: 'Your preferred dates', possible: 'What works for you?',
+    flex: 'My dates are flexible (± a few days)', combine: 'Two apartments combined is fine',
+    waitlist_check: 'Add me to the waiting list if something becomes available', name: 'Name', email: 'Email',
+    phone: 'Phone or WhatsApp (optional)', message: 'Requests or questions (optional)',
+    message_ph: 'E.g. cot, arriving by train, preferred apartment',
+    consent: 'I agree that Mallnbach Apartments may use my details to respond to this request.',
+    privacy: 'Privacy policy', sent_title: 'Request sent',
+    quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
+    wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
+    send_quote: 'Request a quote', send_wait: 'Join the waiting list',
+    book_now: 'Book now', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
+    apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
+    book: 'Book', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
+    on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
+    err_dates: 'Please choose your arrival and departure dates.', err_order: 'Please choose a departure date after your arrival date.',
+    err_past: 'Please choose an arrival date from today onwards.',
+    err_load: 'Availability could not be loaded. Request a free quote and we will check it for you.',
+    nothing: 'Nothing is available on {r} for {g}', alt_intro: 'Available around your dates:',
+    combo: 'Available on your dates: {names} together, {p}. Request a quote for this option.',
+    group: 'For groups of 7 or more we combine apartments. Please request a quote.',
+    pick_dates: 'Choose your dates below', deadline: 'You will receive a personal offer by {d} at the latest.',
+    q_err_dates: 'Please choose arrival and departure dates, with departure after arrival.', q_err_name: 'Please enter your name.',
+    q_err_email: 'Please enter a valid email address.', q_err_consent: 'Please agree to the use of your details for this request.',
+    sending: 'Sending…', sent_text: 'Thank you, {n}. You will receive a personal offer at {e} by {d} at the latest.',
+    sent_text_wait: 'Thank you, {n}. You are on the waiting list. If something becomes available, we will email you at {e}.',
+    send_fail: 'Your request could not be sent. Please try again or email {e}.'
+  }
+};
+function t(key, vars) {
+  let s = (I18N[LANG] && I18N[LANG][key]) || I18N.nl[key] || key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+const plural = (n, one, many) => n + ' ' + t(n === 1 ? one : many);
+function applyStaticTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t('title_sr') + ' – Mallnbach Apartments';
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+}
+/* ===================================================== */
 
 /* Pas aan zodra Lighthouse bevestigt hoe data/personen in de link mee kunnen. */
 /* Datum zoals Lighthouse hem verwacht: jaar-maand-dag zonder voorloopnullen (2027-1-9). */
@@ -388,10 +507,15 @@ const toD = (iso) => new Date(iso + 'T00:00:00Z');
 const toIso = (d) => d.toISOString().slice(0, 10);
 const addDays = (iso, n) => toIso(new Date(toD(iso).getTime() + n * DAY));
 const nightsBetween = (a, b) => Math.round((toD(b) - toD(a)) / DAY);
-const fmtShort = (iso) => toD(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', '');
-const fmtLong = (iso) => toD(iso).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const eur = (n) => '€ ' + Math.round(n).toLocaleString('nl-NL');
-const price = (n) => (n === null || n === undefined) ? 'prijs op aanvraag' : eur(n);
+const fmtShort = (iso) => {
+  const parts = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatToParts(toD(iso));
+  const day = parts.find((x) => x.type === 'day').value;
+  const month = parts.find((x) => x.type === 'month').value.replace(/\.$/, '');
+  return LANG === 'de' ? day + '. ' + month : day + ' ' + month;
+};
+const fmtLong = (iso) => toD(iso).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const eur = (n) => LANG === 'en' ? '€' + Math.round(n).toLocaleString('en-GB') : '€ ' + Math.round(n).toLocaleString(LOCALE);
+const price = (n) => (n === null || n === undefined) ? t('on_request') : eur(n);
 function todayIso() {
   const now = new Date();
   return toIso(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
@@ -538,14 +662,14 @@ function renderActions(mode) {
     a.href = buildBookingUrl(state.arrival, state.departure, state.guests, null);
     a.target = '_blank';
     a.rel = 'noopener';
-    a.textContent = 'Direct boeken';
+    a.textContent = t('book_now');
     box.appendChild(a);
-    box.appendChild(button('Vrijblijvende offerte', 'btn secondary', () => openQuote('algemeen')));
+    box.appendChild(button(t('quote_btn'), 'btn secondary', () => openQuote('algemeen')));
   } else if (mode === 'full') {
-    box.appendChild(button('Vrijblijvende offerte', 'btn primary', () => openQuote('algemeen')));
-    box.appendChild(button('Wachtlijst', 'btn secondary', () => openQuote('wachtlijst')));
+    box.appendChild(button(t('quote_btn'), 'btn primary', () => openQuote('algemeen')));
+    box.appendChild(button(t('wait_btn'), 'btn secondary', () => openQuote('wachtlijst')));
   } else {
-    box.appendChild(button('Vrijblijvende offerte', 'btn primary', () => openQuote('algemeen')));
+    box.appendChild(button(t('quote_btn'), 'btn primary', () => openQuote('algemeen')));
   }
 }
 
@@ -574,12 +698,12 @@ function aptList(items, arrival, departure, guests, showDates) {
     const li = document.createElement('li');
     if (i >= LIMIT) li.hidden = true;
     const info = document.createElement('div'); info.className = 'apt-info';
-    const n = document.createElement('strong'); n.textContent = 'Appartement ' + a.name;
+    const n = document.createElement('strong'); n.textContent = t('apt', { n: a.name });
     const g = document.createElement('span'); g.className = 'apt-meta';
-    g.textContent = a.max ? 'tot ' + a.max + ' pers.' : '';
+    g.textContent = a.max ? t('upto', { n: a.max }) : '';
     if (showDates) {
       const d = document.createElement('b');
-      d.textContent = rangeLabel(arr, dep) + ' · ' + a.nights + (a.nights === 1 ? ' nacht' : ' nachten');
+      d.textContent = rangeLabel(arr, dep) + ' · ' + plural(a.nights, 'night', 'nights');
       const sep = document.createElement('i'); sep.className = 'sep'; sep.textContent = ' · ';
       g.append(sep, d);
     }
@@ -589,14 +713,14 @@ function aptList(items, arrival, departure, guests, showDates) {
     b.className = 'apt-book';
     b.href = buildBookingUrl(arr, dep, guests, a.room);
     b.target = '_blank'; b.rel = 'noopener';
-    b.textContent = 'Boek';
-    b.setAttribute('aria-label', 'Boek appartement ' + a.name + ', ' + rangeLabel(arr, dep) + ', ' + price(a.total));
+    b.textContent = t('book');
+    b.setAttribute('aria-label', t('book_aria', { n: a.name, r: rangeLabel(arr, dep), p: price(a.total) }));
     li.append(info, p, b);
     ul.appendChild(li);
   });
   wrap.appendChild(ul);
   if (items.length > LIMIT) {
-    const more = button('Toon alle ' + items.length + ' appartementen', 'more-btn', () => {
+    const more = button(t('show_all', { n: items.length }), 'more-btn', () => {
       ul.querySelectorAll('li').forEach((li) => { li.hidden = false; });
       more.remove();
     });
@@ -609,9 +733,9 @@ async function search() {
   state.searched = true;
   $('footnote').hidden = false;
   const { arrival, departure, guests } = state;
-  if (!arrival || !departure) { showMessage('Kies je aankomst- en vertrekdatum.'); return; }
-  if (nightsBetween(arrival, departure) < 1) { showMessage('Kies een vertrekdatum na de aankomstdatum.'); return; }
-  if (arrival < todayIso()) { showMessage('Kies een aankomstdatum vanaf vandaag.'); return; }
+  if (!arrival || !departure) { showMessage(t('err_dates')); return; }
+  if (nightsBetween(arrival, departure) < 1) { showMessage(t('err_order')); return; }
+  if (arrival < todayIso()) { showMessage(t('err_past')); return; }
 
   const id = ++state.reqId;
   $('result').classList.add('loading');
@@ -621,7 +745,7 @@ async function search() {
   } catch (e) {
     if (id !== state.reqId) return;
     $('result').classList.remove('loading');
-    showMessage('De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.');
+    showMessage(t('err_load'));
     return;
   }
   if (id !== state.reqId) return;
@@ -639,8 +763,8 @@ async function search() {
     const title = document.createElement('span');
     title.className = 'result-title';
     title.innerHTML = '<span class="dot" aria-hidden="true"></span>';
-    title.append(sorted.length + ' vrij · ' + nights + (nights === 1 ? ' nacht' : ' nachten') + ' · ' +
-      (sorted[0].total == null ? 'prijs op aanvraag' : 'vanaf ' + eur(sorted[0].total) + ' totaal'));
+    title.append(t('free', { c: sorted.length }) + ' · ' + plural(nights, 'night', 'nights') + ' · ' +
+      (sorted[0].total == null ? t('on_request') : t('from_total', { p: eur(sorted[0].total) })));
     box.appendChild(title);
 
     box.appendChild(aptList(sorted, arrival, departure, guests, false));
@@ -648,23 +772,23 @@ async function search() {
     renderActions('free');
   } else {
     box.className = 'result full';
-    const t = document.createElement('span');
-    t.className = 'result-title';
-    t.textContent = 'Op ' + rangeLabel(arrival, departure) + ' is niets vrij voor ' + guests + (guests === 1 ? ' persoon' : ' personen');
-    box.appendChild(t);
+    const head = document.createElement('span');
+    head.className = 'result-title';
+    head.textContent = t('nothing', { r: rangeLabel(arrival, departure), g: plural(guests, 'person', 'persons') });
+    box.appendChild(head);
     if (data.alternatives.length) {
       const l = document.createElement('p'); l.className = 'small';
-      l.textContent = 'Wel vrij rond jouw data:';
+      l.textContent = t('alt_intro');
       box.append(l, aptList(data.alternatives, arrival, departure, guests, true));
     }
     if (data.combination) {
       const c = document.createElement('p'); c.className = 'small';
-      c.textContent = 'Wel vrij op jouw data: ' + data.combination.names.join(' + ') + ' samen, ' + (data.combination.total == null ? 'prijs op aanvraag' : eur(data.combination.total) + ' totaal') + '. Vraag hiervoor een offerte aan.';
+      c.textContent = t('combo', { names: data.combination.names.join(' + '), p: data.combination.total == null ? t('on_request') : t('total', { p: eur(data.combination.total) }) });
       box.appendChild(c);
       state.combination = data.combination;
     } else if (!data.alternatives.length && guests > 6) {
       const l = document.createElement('p'); l.className = 'small';
-      l.textContent = 'Voor groepen vanaf 7 personen combineren we appartementen. Vraag een offerte aan.';
+      l.textContent = t('group');
       box.appendChild(l);
     }
     r.appendChild(box);
@@ -688,24 +812,22 @@ function updateQuoteSummary() {
   const a = $('q-arrival').value, b = $('q-departure').value;
   const n = a && b ? nightsBetween(a, b) : 0;
   $('quote-summary').textContent = n > 0
-    ? rangeLabel(a, b) + ' ' + toD(b).getUTCFullYear() + ' · ' + n + (n === 1 ? ' nacht' : ' nachten') + ' · ' + state.guests + (state.guests === 1 ? ' persoon' : ' personen')
-    : 'Kies je data hieronder';
+    ? rangeLabel(a, b) + ' ' + toD(b).getUTCFullYear() + ' · ' + plural(n, 'night', 'nights') + ' · ' + plural(state.guests, 'person', 'persons')
+    : t('pick_dates');
 }
 
 function openQuote(kind) {
   state.kind = kind;
-  $('quote-title').textContent = kind === 'wachtlijst' ? 'Op de wachtlijst' : 'Vrijblijvende offerte';
-  $('quote-lead').textContent = kind === 'wachtlijst'
-    ? 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.'
-    : 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.';
+  $('quote-title').textContent = kind === 'wachtlijst' ? t('wait_title') : t('quote_title');
+  $('quote-lead').textContent = kind === 'wachtlijst' ? t('wait_lead') : t('quote_lead');
   $('q-waitlist').checked = kind === 'wachtlijst';
   $('q-combine').checked = state.guests > 6 || !!(state.lastResult && !state.lastResult.available.length && state.lastResult.combination);
   $('q-arrival').value = state.arrival;
   $('q-departure').value = state.departure;
   $('q-arrival').min = todayIso();
   $('q-departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
-  $('quote-deadline').textContent = 'Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel.';
-  $('send-btn').textContent = kind === 'wachtlijst' ? 'Op de wachtlijst zetten' : 'Offerte aanvragen';
+  $('quote-deadline').textContent = kind === 'wachtlijst' ? '' : t('deadline', { d: replyDeadline() });
+  $('send-btn').textContent = kind === 'wachtlijst' ? t('send_wait') : t('send_quote');
   $('quote-error').hidden = true;
   updateQuoteSummary();
   show('quote');
@@ -742,26 +864,27 @@ async function sendQuote() {
     message: $('q-message').value.trim()
   };
   if (q.combine && state.lastResult && state.lastResult.combination) q.apartment = state.lastResult.combination.names.join(' + ');
-  if (!q.arrival || !q.departure || nightsBetween(q.arrival, q.departure) < 1) return quoteError('Kies een aankomst- en vertrekdatum, met vertrek na aankomst.', 'q-arrival');
-  if (!q.name) return quoteError('Vul je naam in.', 'q-name');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return quoteError('Vul een geldig e-mailadres in.', 'q-email');
-  if (!$('q-consent').checked) return quoteError('Geef toestemming om je gegevens te gebruiken voor deze aanvraag.', 'q-consent');
+  if (!q.arrival || !q.departure || nightsBetween(q.arrival, q.departure) < 1) return quoteError(t('q_err_dates'), 'q-arrival');
+  if (!q.name) return quoteError(t('q_err_name'), 'q-name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return quoteError(t('q_err_email'), 'q-email');
+  if (!$('q-consent').checked) return quoteError(t('q_err_consent'), 'q-consent');
   $('quote-error').hidden = true;
 
   const btn = $('send-btn');
   btn.disabled = true;
   const label = btn.textContent;
-  btn.textContent = 'Bezig met versturen…';
+  btn.textContent = t('sending');
 
   try {
     const n = nightsBetween(q.arrival, q.departure);
     const yes = (v) => (v ? 'ja' : 'nee');
     const payload = {
-      _subject: (q.kind === 'wachtlijst' ? 'Wachtlijst: ' : 'Offerte-aanvraag: ') + rangeLabel(q.arrival, q.departure) + ' ' + toD(q.departure).getUTCFullYear() + ', ' + q.guests + ' pers.',
+      _subject: (q.kind === 'wachtlijst' ? 'Wachtlijst: ' : 'Offerte-aanvraag: ') + q.arrival + ' t/m ' + q.departure + ', ' + q.guests + ' pers. [' + LANG.toUpperCase() + ']',
       _template: 'table',
       _captcha: 'false',
       _replyto: q.email,
       'Soort aanvraag': q.kind === 'wachtlijst' ? 'Wachtlijst' : 'Offerte',
+      'Taal gast': { nl: 'Nederlands', de: 'Duits', en: 'Engels' }[LANG],
       'Aankomst': q.arrival,
       'Vertrek': q.departure,
       'Nachten': n,
@@ -781,10 +904,10 @@ async function sendQuote() {
     });
     const res = await r.json().catch(() => ({}));
     if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || ('HTTP ' + r.status));
-    $('sent-text').textContent = 'Bedankt, ' + q.name.split(' ')[0] + '. Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel op ' + q.email + '.';
+    $('sent-text').textContent = t(q.kind === 'wachtlijst' ? 'sent_text_wait' : 'sent_text', { n: q.name.split(' ')[0], d: replyDeadline(), e: q.email });
     show('sent');
   } catch (e) {
-    quoteError('Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar ' + CONFIG.contactEmail + '.');
+    quoteError(t('send_fail', { e: CONFIG.contactEmail }));
   } finally {
     btn.disabled = false;
     btn.textContent = label;
@@ -840,9 +963,10 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
 
 /* ---------- start ---------- */
 (function init() {
+  applyStaticTexts();
   const params = new URLSearchParams(location.search);
-  const t = todayIso();
-  state.arrival = params.get('arrival') || addDays(t, 14);
+  const today = todayIso();
+  state.arrival = params.get('arrival') || addDays(today, 14);
   state.departure = params.get('departure') || addDays(state.arrival, CONFIG.defaultNights);
   setGuests(parseInt(params.get('guests'), 10) || 2);
   $('arrival').value = state.arrival;
