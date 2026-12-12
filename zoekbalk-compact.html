@@ -371,6 +371,11 @@
   .apt-quote { background: #FFFFFF !important; color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
   .apt-quote:hover { background: var(--tint) !important; }
   .combo-intro { margin: 8px 0 0; }
+  /* Appartementpagina (?apt=…): alleen data + knop, direct naar dat appartement in Lighthouse. */
+  .apt-mode .grid3 .stepper-row { display: none; }
+  .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  @media (max-width: 600px) { .apt-mode .grid3 { grid-template-columns: 1fr 1fr; } }
+  @container (max-width: 400px) { .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -521,7 +526,7 @@ const I18N = {
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     send_quote: 'Offerte aanvragen', send_wait: 'Op de wachtlijst zetten',
-    book_now: 'Direct boeken', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
+    book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Boek', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
@@ -553,7 +558,7 @@ const I18N = {
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für Sie und senden Ihnen ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu Ihren Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfahren Sie es als Erste.',
     send_quote: 'Angebot anfragen', send_wait: 'Auf die Warteliste setzen',
-    book_now: 'Direkt buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
+    book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
@@ -585,7 +590,7 @@ const I18N = {
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     send_quote: 'Request a quote', send_wait: 'Join the waiting list',
-    book_now: 'Book now', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
+    book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
@@ -1226,8 +1231,24 @@ function syncMin() {
 const PICKERS = {};
 const refreshPickers = () => { for (const k in PICKERS) PICKERS[k].refresh(); };
 let searchTimer;
-function scheduleSearch() { if (!state.searched) return; clearTimeout(searchTimer); searchTimer = setTimeout(search, 200); }
-$('search-btn').addEventListener('click', search);
+function scheduleSearch() { if (!state.searched || APT_MODE) return; clearTimeout(searchTimer); searchTimer = setTimeout(search, 200); }
+// Appartementpagina: ?apt=43535 of ?apt=dosen → geen personen, geen resultaten, direct naar dat appartement.
+const APT_MODE = (() => {
+  const v = (new URLSearchParams(location.search).get('apt') || '').toLowerCase().trim();
+  if (!v) return null;
+  const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  return APARTMENTS.find((a) => a.room === v || norm(a.name) === norm(v)) || null;
+})();
+function goToApartment() {
+  const { arrival, departure } = state;
+  if (!arrival || !departure || nightsBetween(arrival, departure) < 1) { showMessage(t(!arrival || !departure ? 'err_dates' : 'err_order')); return; }
+  if (arrival < todayIso()) { showMessage(t('err_past')); return; }
+  $('result').innerHTML = ''; $('plan-actions').innerHTML = '';
+  const url = buildBookingUrl(arrival, departure, state.guests, APT_MODE.room);
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
+}
+$('search-btn').addEventListener('click', () => (APT_MODE ? goToApartment() : search()));
 
 $('arrival').addEventListener('change', (e) => {
   state.arrival = e.target.value;
@@ -1270,6 +1291,11 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
 /* ---------- start ---------- */
 (function init() {
   applyStaticTexts();
+  if (APT_MODE) {
+    document.body.classList.add('apt-mode');
+    $('search-btn').textContent = t('check_apt');
+    $('search-btn').setAttribute('aria-label', t('check_apt') + ' – ' + t('apt', { n: APT_MODE.name }));
+  }
   const params = new URLSearchParams(location.search);
   const today = todayIso();
   state.arrival = params.get('arrival') || addDays(today, 14);

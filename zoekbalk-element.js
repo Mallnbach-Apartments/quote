@@ -15,9 +15,14 @@
   var DEFAULT_SRC = 'https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html';
   // Taal uit de script-link zelf, bijv. .../zoekbalk-element.js?lang=de (voor aparte Duitse/Engelse pagina's).
   var SCRIPT_LANG = '';
+  var SCRIPT_EXTRA = '';   // ?apt=dosen (appartementpagina) en ?font=… worden doorgegeven
   try {
     var cs = document.currentScript && document.currentScript.src;
-    if (cs) SCRIPT_LANG = new URL(cs).searchParams.get('lang') || '';
+    if (cs) {
+      var sp = new URL(cs).searchParams;
+      SCRIPT_LANG = sp.get('lang') || '';
+      ['apt', 'font'].forEach(function (k) { if (sp.get(k)) SCRIPT_EXTRA += '&' + k + '=' + encodeURIComponent(sp.get(k)); });
+    }
   } catch (e) {}
 
   // Taal van de Wix-pagina. Wix Multilingual zet de taal in de link van de pagina:
@@ -47,7 +52,8 @@
       var lang = (this.getAttribute('lang') || SCRIPT_LANG || pageLanguage() || 'nl').slice(0, 2).toLowerCase();
       if (['nl', 'de', 'en'].indexOf(lang) < 0) lang = 'nl';
       var src = this.getAttribute('src') || DEFAULT_SRC;
-      frame.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang;
+      var apt = this.getAttribute('apt');
+      frame.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + SCRIPT_EXTRA + (apt ? '&apt=' + encodeURIComponent(apt) : '');
       frame.title = 'Beschikbaarheid zoeken – Mallnbach Apartments';
       frame.setAttribute('scrolling', 'no');
       frame.style.cssText = 'display:block;width:100%;height:120px;border:0;overflow:hidden;background:transparent;';
