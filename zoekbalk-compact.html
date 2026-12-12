@@ -367,6 +367,10 @@
     .card .cal-day, .card .cal-empty { height: 32px; font-size: 12.5px; }
     .card .cal-title { font-size: 13px; }
   }
+  button.apt-book { border: none; cursor: pointer; font-family: inherit; }
+  .apt-quote { background: #FFFFFF !important; color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+  .apt-quote:hover { background: var(--tint) !important; }
+  .combo-intro { margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -525,6 +529,7 @@ const I18N = {
     err_load: 'De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.',
     nothing: 'Op {r} is niets vrij voor {g}', alt_intro: 'Wel vrij rond jouw data:',
     combo: 'Wel vrij op jouw data: {names} samen, {p}. Vraag hiervoor een offerte aan.',
+    combo_intro: 'Of combineer twee appartementen:', combo_btn: 'Offerte',
     group: 'Voor groepen vanaf 7 personen combineren we appartementen. Vraag een offerte aan.',
     pick_dates: 'Kies je data hieronder', deadline: 'Je ontvangt uiterlijk {d} een persoonlijk voorstel.',
     q_err_dates: 'Kies een aankomst- en vertrekdatum, met vertrek na aankomst.', q_err_name: 'Vul je naam in.',
@@ -556,6 +561,7 @@ const I18N = {
     err_load: 'Die Verfügbarkeit konnte nicht geladen werden. Fragen Sie ein unverbindliches Angebot an, wir prüfen es gerne für Sie.',
     nothing: 'Im Zeitraum {r} ist für {g} leider nichts frei', alt_intro: 'Frei rund um Ihre Reisedaten:',
     combo: 'Zu Ihren Reisedaten frei: {names} zusammen, {p}. Fragen Sie dafür ein Angebot an.',
+    combo_intro: 'Oder kombinieren Sie zwei Apartments:', combo_btn: 'Anfragen',
     group: 'Für Gruppen ab 7 Personen kombinieren wir Apartments. Fragen Sie ein Angebot an.',
     pick_dates: 'Wählen Sie unten Ihre Reisedaten', deadline: 'Sie erhalten spätestens am {d} ein persönliches Angebot.',
     q_err_dates: 'Bitte wählen Sie An- und Abreisedatum, mit Abreise nach Anreise.', q_err_name: 'Bitte geben Sie Ihren Namen ein.',
@@ -587,6 +593,7 @@ const I18N = {
     err_load: 'Availability could not be loaded. Request a free quote and we will check it for you.',
     nothing: 'Nothing is available on {r} for {g}', alt_intro: 'Available around your dates:',
     combo: 'Available on your dates: {names} together, {p}. Request a quote for this option.',
+    combo_intro: 'Or combine two apartments:', combo_btn: 'Quote',
     group: 'For groups of 7 or more we combine apartments. Please request a quote.',
     pick_dates: 'Choose your dates below', deadline: 'You will receive a personal offer by {d} at the latest.',
     q_err_dates: 'Please choose arrival and departure dates, with departure after arrival.', q_err_name: 'Please enter your name.',
@@ -724,7 +731,26 @@ async function fetchAvailability(arrival, departure, guests) {
   const available = freeOn(arrival, departure)
     .filter((a) => a.max >= guests)
     .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, guests) }));
-  if (available.length) return { available, alternatives: [], combination: null };
+
+  // Combinaties van twee vrije appartementen (bijv. 2p + 4p voor 6 personen).
+  // Getoond bij groepen vanaf 5 personen, en altijd als er geen enkel appartement groot genoeg vrij is.
+  const free = freeOn(arrival, departure);
+  const combos = [];
+  if (guests >= 5 || !available.length) {
+    for (let i = 0; i < free.length; i++) {
+      for (let j = i + 1; j < free.length; j++) {
+        const [x, y] = free[i].max <= free[j].max ? [free[i], free[j]] : [free[j], free[i]];
+        const cap = x.max + y.max;
+        if (cap < guests) continue;
+        const t1 = stayTotal(x, arrival, nights, 0), t2 = stayTotal(y, arrival, nights, 0);
+        combos.push({ names: [x.name, y.name], maxes: [x.max, y.max], cap,
+          total: t1 !== null && t2 !== null ? t1 + t2 + TOURIST_TAX * guests * nights : null });
+      }
+    }
+    combos.sort((a, b) => (a.cap - b.cap) || ((a.total ?? Infinity) - (b.total ?? Infinity)));
+    combos.splice(4);
+  }
+  if (available.length) return { available, alternatives: [], combos, combination: combos[0] || null };
 
   // Alternatieven: per appartement dat groot genoeg is, de beste vrije periode rond de gewenste data.
   // Volgorde: zelfde aantal nachten dichtbij (±14 dagen), dan korter verblijf (minimaal de helft,
@@ -750,23 +776,7 @@ async function fetchAvailability(arrival, departure, guests) {
     return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, guests) };
   }).filter(Boolean).sort((x, y) => x.arrival.localeCompare(y.arrival) || x.name.localeCompare(y.name));
 
-  // Combinatie van twee vrije appartementen: zo min mogelijk lege bedden, dan de laagste prijs.
-  let combination = null, bestCap = Infinity, bestTotal = Infinity;
-  const free = freeOn(arrival, departure);
-  for (let i = 0; i < free.length; i++) {
-    for (let j = i + 1; j < free.length; j++) {
-      const cap = free[i].max + free[j].max;
-      if (cap < guests) continue;
-      const t1 = stayTotal(free[i], arrival, nights, 0), t2 = stayTotal(free[j], arrival, nights, 0);
-      const total = t1 !== null && t2 !== null ? t1 + t2 + TOURIST_TAX * guests * nights : null;
-      const tv = total === null ? Infinity : total;
-      if (cap < bestCap || (cap === bestCap && tv < bestTotal)) {
-        bestCap = cap; bestTotal = tv;
-        combination = { names: [free[i].name, free[j].name], total };
-      }
-    }
-  }
-  return { available: [], alternatives, combination };
+  return { available: [], alternatives, combos, combination: combos[0] || null };
 }
 
 /* ---------- weergave stap 1 ---------- */
@@ -865,6 +875,29 @@ function aptList(items, arrival, departure, guests, showDates) {
   return wrap;
 }
 
+// Lijst met combinaties van twee appartementen, met knop voor een offerte.
+function comboList(combos) {
+  const wrap = document.createDocumentFragment();
+  const intro = document.createElement('p'); intro.className = 'small combo-intro';
+  intro.textContent = t('combo_intro');
+  const ul = document.createElement('ul'); ul.className = 'apt-list';
+  combos.forEach((c) => {
+    const li = document.createElement('li');
+    const info = document.createElement('div'); info.className = 'apt-info';
+    const n = document.createElement('strong'); n.textContent = c.names.join(' + ');
+    const g = document.createElement('span'); g.className = 'apt-meta';
+    g.textContent = t('upto', { n: c.maxes.join(' + ') });
+    info.append(n, g);
+    const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(c.total);
+    const b = button(t('combo_btn'), 'apt-book apt-quote', () => openQuote('algemeen', c.names.join(' + ')));
+    b.setAttribute('aria-label', t('combo_btn') + ': ' + c.names.join(' + ') + ', ' + price(c.total));
+    li.append(info, p, b);
+    ul.appendChild(li);
+  });
+  wrap.append(intro, ul);
+  return wrap;
+}
+
 async function search() {
   state.searched = true;
   $('footnote').hidden = false;
@@ -910,6 +943,7 @@ async function search() {
     box.appendChild(title);
 
     box.appendChild(aptList(sorted, arrival, departure, guests, false));
+    if (data.combos && data.combos.length) box.appendChild(comboList(data.combos));
     r.appendChild(box);
     renderActions('free');
   } else {
@@ -923,11 +957,8 @@ async function search() {
       l.textContent = t('alt_intro');
       box.append(l, aptList(data.alternatives, arrival, departure, guests, true));
     }
-    if (data.combination) {
-      const c = document.createElement('p'); c.className = 'small';
-      c.textContent = t('combo', { names: data.combination.names.join(' + '), p: data.combination.total == null ? t('on_request') : t('total', { p: eur(data.combination.total) }) });
-      box.appendChild(c);
-      state.combination = data.combination;
+    if (data.combos && data.combos.length) {
+      box.appendChild(comboList(data.combos));
     } else if (!data.alternatives.length && guests > 6) {
       const l = document.createElement('p'); l.className = 'small';
       l.textContent = t('group');
@@ -958,12 +989,13 @@ function updateQuoteSummary() {
     : t('pick_dates');
 }
 
-function openQuote(kind) {
+function openQuote(kind, apartment) {
   state.kind = kind;
+  state.quoteApartment = apartment || null;
   $('quote-title').textContent = kind === 'wachtlijst' ? t('wait_title') : t('quote_title');
   $('quote-lead').textContent = kind === 'wachtlijst' ? t('wait_lead') : t('quote_lead');
   $('q-waitlist').checked = kind === 'wachtlijst';
-  $('q-combine').checked = state.guests > 6 || !!(state.lastResult && !state.lastResult.available.length && state.lastResult.combination);
+  $('q-combine').checked = !!apartment || state.guests > 6 || !!(state.lastResult && !state.lastResult.available.length && state.lastResult.combination);
   $('q-arrival').value = state.arrival;
   $('q-departure').value = state.departure;
   $('q-arrival').min = todayIso();
@@ -1006,7 +1038,8 @@ async function sendQuote() {
     phone: $('q-phone').value.trim(),
     message: $('q-message').value.trim()
   };
-  if (q.combine && state.lastResult && state.lastResult.combination) q.apartment = state.lastResult.combination.names.join(' + ');
+  if (state.quoteApartment) q.apartment = state.quoteApartment;
+  else if (q.combine && state.lastResult && state.lastResult.combination) q.apartment = state.lastResult.combination.names.join(' + ');
   if (!q.arrival || !q.departure || nightsBetween(q.arrival, q.departure) < 1) return quoteError(t('q_err_dates'), 'q-arrival');
   if (!q.name) return quoteError(t('q_err_name'), 'q-name');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return quoteError(t('q_err_email'), 'q-email');
@@ -1033,7 +1066,7 @@ async function sendQuote() {
       'Nachten': n,
       'Personen': q.guests,
       'Data flexibel': yes(q.flexible),
-      'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (vrij: ' + q.apartment + ')' : ''),
+      'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (gekozen/vrij: ' + q.apartment + ')' : ''),
       'Wachtlijst': yes(q.waitlist),
       'Naam': q.name,
       'E-mail': q.email,
