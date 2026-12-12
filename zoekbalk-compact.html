@@ -373,6 +373,9 @@
   .combo-intro { margin: 8px 0 0; }
   /* Appartementpagina (?apt=…): alleen data + knop, direct naar dat appartement in Lighthouse. */
   .apt-mode .grid3 .stepper-row { display: none; }
+  /* Op een appartementpagina vlak in de tekst: geen kaart, schaduw of witruimte eromheen. */
+  body.apt-mode { padding: 0; }
+  .apt-mode .card { box-shadow: none; padding: 0; border-radius: 0; background: transparent; max-width: none; }
   .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
   @media (max-width: 600px) { .apt-mode .grid3 { grid-template-columns: 1fr 1fr; } }
   @container (max-width: 400px) { .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr); } }
