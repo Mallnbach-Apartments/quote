@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoekbalk compact – Mallnbach Apartments</title>
+<!--
+  MALLNBACH – compacte zoekbalk ZONDER foto's (strakke variant voor de homepage)
+  ===================================================
+  Plaatsen op Wix: Toevoegen › Insluiten (Embed) › "Embed HTML" / "Insluitcode",
+  kies "Code" en plak dit hele bestand. Breedte: zo breed als de zoekbalk nu is (bijv. 980 px). Hoogte desktop ca. 720 px, mobiel ca. 900 px.
+  Het blok is doorzichtig: zet het onderin de hero-foto, dan vallen de resultaten over de foto.
+
+  INSTELLINGEN: zie CONFIG onderaan in het <script>-blok.
+
+  1) Beschikbaarheid
+     De bezetting komt uit data/bezet.json in deze repository. Dat bestand wordt elk kwartier
+     bijgewerkt door GitHub Actions (.github/workflows/beschikbaarheid.yml), dat de iCal-kalenders
+     van Lighthouse leest. De iCal-links staan als GitHub-secrets, NOOIT in dit bestand.
+     De widget rekent zelf uit wat vrij is en wat het kost (APARTMENTS, SEASONS hieronder).
+     Zolang occupancyUrl leeg is, draait de widget in DEMO-modus met voorbeelddata.
+
+  2) Offerte-aanvragen
+     De aanvraag wordt via FormSubmit (formsubmit.co) als e-mail naar contactEmail gestuurd.
+     De gast hoeft zelf niets te versturen. De allereerste aanvraag levert een bevestigingsmail
+     van FormSubmit op in die inbox: klik daarin op "Activate Form", daarna komt elke aanvraag binnen.
+
+  3) Boeken met ingevulde data
+     "Direct boeken" opent de zoekpagina van Lighthouse met de data ingevuld.
+     "Boek" bij een appartement opent dat appartement, met dezelfde link als de offertetool.
+
+  4) Deze variant toont geen foto's.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #221E20;
+    --muted: #5A5456;
+    --soft: #45403F;
+    --line: #DCD8D6;
+    --line-strong: #C8C3C1;
+    --ground: #F5F4F3;
+    --tint: #EFECEB;
+    --accent: #9E060E;
+    --accent-dark: #7A0409;
+    --ok: #2F8A55;
+    --error: #A3341F;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { padding: 4px 10px 20px; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 12px;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    container-type: inline-size;
+    box-shadow: 0 10px 30px rgba(34, 30, 32, 0.18);
+  }
+  h2 {
+    margin: 0;
+    font-family: Manrope, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .lead { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 8px; }
+  .search-btn {
+    min-height: 54px; padding: 0 26px; border: none; border-radius: 12px; background: var(--accent); color: #FFFFFF;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--accent-dark); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  #view-plan .actions:empty, #view-plan #result:empty { display: none; }
+  @container (min-width: 700px) {
+    .card .apt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin: 0; }
+    .card .apt-list li { margin: 0; padding: 7px 0; border-radius: 0; border-top: 1px solid rgba(34, 30, 32, 0.1); }
+    .card .apt-list li:nth-child(-n+2) { border-top-color: transparent; }
+    .card .apt-list li:hover { background: transparent; }
+    .card .checks { flex-direction: row; flex-wrap: wrap; column-gap: 20px; }
+    .card .checks .check { min-height: 32px; padding: 4px 0; }
+    .card #quote-lead { display: none; }
+    .card #view-quote .field { padding: 7px 12px; border-radius: 12px; gap: 2px; }
+    .card #view-quote .field input { font-size: 15px; min-height: 26px; }
+    .card #view-quote .field textarea { min-height: 26px; padding: 2px 0; }
+    .card #view-quote .summary { padding: 10px 14px; }
+    .card #view-quote > div { gap: 10px !important; }
+    .card #back-btn { min-height: 32px; padding: 2px 0; }
+    #view-plan .actions .btn { flex: 0 0 auto; min-height: 42px; }
+  }
+  .grid3 .field { padding: 7px 12px; border-radius: 12px; gap: 2px; }
+  .grid3 .field label { font-size: 12px; }
+  .grid3 .field input { font-size: 15px; min-height: 28px; }
+  .grid3 .stepper-row { padding: 4px 6px 4px 12px; border-radius: 12px; gap: 6px; }
+  .grid3 .stepper { gap: 6px; }
+  .grid3 .round { width: 40px; height: 40px; font-size: 18px; }
+  .grid3 .count { font-size: 18px; min-width: 18px; }
+  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid3 .stepper-row, .grid3 .search-btn { grid-column: 1 / -1; } }
+  .grid3 > * { min-width: 0; }
+  .grid3 .field input[type="date"] { width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }
+  @media (max-width: 600px) {
+    .grid3 .search-btn { min-height: 46px; }
+    .apt-meta b { display: block; }
+    .apt-meta .sep { display: none; }
+    .grid3 .field input { font-size: 14px; }
+  }
+  .field {
+    display: flex; flex-direction: column; gap: 4px;
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px;
+    background: var(--card);
+  }
+  .field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(158, 6, 14, 0.15); }
+  .field label, .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field input, .field textarea {
+    border: none; outline: none; padding: 4px 0; background: transparent;
+    font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+    min-height: 32px; min-width: 0; width: 100%;
+  }
+  .field textarea { font-weight: 400; resize: vertical; min-height: 64px; }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"] { font-weight: 500; }
+  .stepper-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px;
+  }
+  .stepper { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--card);
+    font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer;
+  }
+  .round:disabled { opacity: 0.4; cursor: default; }
+  .count { font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; min-width: 26px; text-align: center; }
+  .result { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .result.free { background: var(--tint); }
+  .result.full, .result.neutral { background: var(--ground); }
+  .result-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--ok); flex-shrink: 0; }
+  .price { font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .small { font-size: 13px; color: var(--muted); margin: 0; }
+  .tiny { font-size: 12px; color: var(--muted); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 44px; padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .chip span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .chip:hover { border-color: var(--accent); }
+  .thumb { width: 56px; height: 42px; border-radius: 8px; background: #E4E0DE; flex-shrink: 0; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .more-btn { align-self: flex-start; background: none; border: none; padding: 6px 0; min-height: 36px; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .apt-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .apt-list li {
+    display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px;
+    border-top: 1px solid rgba(34, 30, 32, 0.1); border-radius: 10px; cursor: pointer;
+  }
+  .apt-list li:first-child { border-top-color: transparent; }
+  .apt-list li.active, .apt-list li:hover { background: rgba(255, 255, 255, 0.6); }
+  .apt-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .apt-meta { font-size: 12px; color: var(--muted); }
+  .apt-meta b { color: var(--ink); font-weight: 600; }
+  .apt-meta i { font-style: normal; }
+  .apt-info strong { font-size: 14px; font-weight: 600; }
+  .apt-info span { font-size: 12px; color: var(--muted); }
+  .apt-info .apt-dates { color: var(--ink); font-weight: 600; margin-top: 2px; }
+  .apt-price { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .apt-book {
+    min-height: 36px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center;
+  }
+  .apt-book:hover { background: var(--accent-dark); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    flex: 1 1 160px; min-height: 46px; border-radius: 10px; padding: 10px 14px;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.primary { background: var(--accent); color: #FFFFFF; border: none; }
+  .btn.primary:hover { background: var(--accent-dark); }
+  .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+  .btn.secondary:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .link-btn {
+    background: none; border: none; padding: 8px 0; min-height: 44px;
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--accent);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  }
+  .summary { background: var(--ground); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .summary strong { font-size: 16px; }
+  .checks { display: flex; flex-direction: column; gap: 2px; border: none; margin: 0; padding: 0; }
+  .checks legend { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; padding: 0; }
+  .check { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; padding: 8px 0; font-size: 15px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+  .check.consent { font-size: 13px; color: var(--muted); min-height: 0; }
+  .check.consent input { width: 18px; height: 18px; }
+  .error { color: var(--error); font-size: 14px; margin: 0; }
+  .sent { text-align: center; align-items: center; padding: 20px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+  .sent-icon { width: 64px; height: 64px; border-radius: 999px; background: var(--tint); display: flex; align-items: center; justify-content: center; }
+  .demo { font-size: 12px; color: var(--muted); background: var(--ground); border-radius: 8px; padding: 6px 10px; margin: 0; }
+  .loading { opacity: 0.55; transition: opacity 0.2s; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 420px) {
+    .card { padding: 20px; border-radius: 16px; }
+    h2 { font-size: 22px; }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="card" id="widget">
+
+  <!-- STAP 1: ZOEKEN -->
+  <section id="view-plan" aria-labelledby="plan-title">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 id="plan-title" class="sr-only">Beschikbaarheid zoeken</h2>
+      <div class="grid3">
+        <div class="field">
+          <label for="arrival">Aankomst</label>
+          <input id="arrival" type="date">
+        </div>
+        <div class="field">
+          <label for="departure">Vertrek</label>
+          <input id="departure" type="date">
+        </div>
+      <div class="stepper-row">
+        <span class="label" id="guests-label">Pers.</span>
+        <div class="stepper" role="group" aria-labelledby="guests-label">
+          <button type="button" class="round" id="guests-minus" aria-label="Minder personen">−</button>
+          <span class="count" id="guests-count" aria-live="polite">2</span>
+          <button type="button" class="round" id="guests-plus" aria-label="Meer personen">+</button>
+        </div>
+      </div>
+      <button type="button" class="search-btn" id="search-btn">Zoeken</button>
+      </div>
+
+      <div id="result" aria-live="polite"></div>
+
+      <div class="actions" id="plan-actions"></div>
+      <p class="tiny" id="footnote" hidden>Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
+    </div>
+  </section>
+
+  <!-- STAP 2: OFFERTE -->
+  <section id="view-quote" aria-labelledby="quote-title" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <button type="button" class="link-btn" id="back-btn"><span aria-hidden="true">‹</span> Terug naar beschikbaarheid</button>
+      <div>
+        <h2 id="quote-title">Vrijblijvende offerte</h2>
+        <p class="lead" id="quote-lead">Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.</p>
+      </div>
+
+      <div class="summary">
+        <span class="label">Jouw gewenste periode</span>
+        <strong id="quote-summary"></strong>
+        <span class="small" id="quote-deadline"></span>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="q-arrival">Aankomst</label>
+          <input id="q-arrival" type="date">
+        </div>
+        <div class="field">
+          <label for="q-departure">Vertrek</label>
+          <input id="q-departure" type="date">
+        </div>
+      </div>
+
+      <fieldset class="checks">
+        <legend>Wat is voor jou mogelijk?</legend>
+        <label class="check"><input type="checkbox" id="q-flexible" checked> Mijn data zijn flexibel (± een paar dagen)</label>
+        <label class="check"><input type="checkbox" id="q-combine"> Twee appartementen combineren is prima</label>
+        <label class="check"><input type="checkbox" id="q-waitlist"> Zet me op de wachtlijst als er iets vrijkomt</label>
+      </fieldset>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="q-name">Naam</label>
+          <input id="q-name" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="q-email">E-mail</label>
+          <input id="q-email" type="email" autocomplete="email">
+        </div>
+      </div>
+      <div class="grid2">
+      <div class="field">
+        <label for="q-phone">Telefoon of WhatsApp (optioneel)</label>
+        <input id="q-phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="q-message">Wensen of vragen (optioneel)</label>
+        <textarea id="q-message" rows="1" placeholder="Bijv. kinderbedje, aankomst per trein, voorkeur appartement"></textarea>
+      </div>
+      </div>
+
+      <label class="check consent"><input type="checkbox" id="q-consent"> <span>Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden. <a href="https://www.mallnbach.com/datenschutz-impressum" target="_blank" rel="noopener" style="color:var(--accent)">Datenschutz</a></span></label>
+
+      <p class="error" id="quote-error" role="alert" hidden></p>
+      <button type="button" class="btn primary" id="send-btn" style="flex: 0 0 auto">Offerte aanvragen</button>
+    </div>
+  </section>
+
+  <!-- STAP 3: VERSTUURD -->
+  <section id="view-sent" hidden>
+    <div class="sent">
+      <div class="sent-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9E060E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Offerte aangevraagd</h2>
+      <p class="lead" id="sent-text" style="max-width:400px"></p>
+      <button type="button" class="btn secondary" id="again-btn" style="flex:0 0 auto">Terug naar beschikbaarheid</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ======================= INSTELLINGEN ======================= */
+const CONFIG = {
+  bookingUrl: 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz',
+  // Zelfde links als in de offertetool (Mallnbach-Apartments/quote):
+  searchUrl: 'https://bookingengine.mylighthouse.com/9219/Rooms/Select',   // alle appartementen, data ingevuld
+  roomUrl: 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz', // één appartement
+  bookingLanguage: 'nl',
+  occupancyUrl: 'https://raw.githubusercontent.com/Mallnbach-Apartments/quote/main/data/bezet.json', // leeg = demo-modus
+  contactEmail: 'info@mallnbach.com',  // hier komen de offerte-aanvragen binnen (via FormSubmit)
+  maxGuests: 12,
+  replyWithinDays: 1,         // "je ontvangt uiterlijk ... een voorstel"
+  defaultNights: 7
+};
+
+/* Pas aan zodra Lighthouse bevestigt hoe data/personen in de link mee kunnen. */
+/* Datum zoals Lighthouse hem verwacht: jaar-maand-dag zonder voorloopnullen (2027-1-9). */
+function lighthouseDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return y + '-' + m + '-' + d;
+}
+const LANG_CODES = { nl: 'nl-NL', de: 'de-DE', en: 'en-GB' };
+function buildBookingUrl(arrival, departure, guests, room) {
+  if (room) {
+    // Eén appartement: zelfde link als de offertetool (taal + kamer + data).
+    const q = new URLSearchParams({ language: LANG_CODES[CONFIG.bookingLanguage] || 'nl-NL', room: room });
+    if (arrival) q.set('Arrival', lighthouseDate(arrival));
+    if (departure) q.set('Departure', lighthouseDate(departure));
+    return CONFIG.roomUrl + '?' + q.toString();
+  }
+  // Algemeen zoeken: de zoekpagina van Lighthouse vult de data in.
+  const q = new URLSearchParams({ lang: CONFIG.bookingLanguage });
+  if (arrival) q.set('Arrival', lighthouseDate(arrival));
+  if (departure) q.set('Departure', lighthouseDate(departure));
+  return CONFIG.searchUrl + '?' + q.toString();
+}
+/* ============================================================ */
+
+const DEMO = !CONFIG.occupancyUrl;
+const DAY = 86400000;
+const $ = (id) => document.getElementById(id);
+
+const state = { arrival: '', departure: '', guests: 2, kind: 'algemeen', lastResult: null, reqId: 0 };
+
+/* ---------- datumhulpjes ---------- */
+const toD = (iso) => new Date(iso + 'T00:00:00Z');
+const toIso = (d) => d.toISOString().slice(0, 10);
+const addDays = (iso, n) => toIso(new Date(toD(iso).getTime() + n * DAY));
+const nightsBetween = (a, b) => Math.round((toD(b) - toD(a)) / DAY);
+const fmtShort = (iso) => toD(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', '');
+const fmtLong = (iso) => toD(iso).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const eur = (n) => '€ ' + Math.round(n).toLocaleString('nl-NL');
+const price = (n) => (n === null || n === undefined) ? 'prijs op aanvraag' : eur(n);
+function todayIso() {
+  const now = new Date();
+  return toIso(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+}
+const rangeLabel = (a, b) => fmtShort(a) + ' – ' + fmtShort(b);
+
+/* ---------- appartementen, prijzen en seizoenen ---------- */
+const APARTMENTS = [
+  { name: 'Alm Blick',   room: '43530', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Stappitz',    room: '43531', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Am Bach',     room: '43532', max: 5, p: { laag: 125, hoog: 170, kerst: 185 } },
+  { name: 'Büro',        room: '43533', max: 2, p: { laag: 87,  hoog: 103, kerst: 125 } },
+  { name: 'Säuleck',     room: '43534', max: 2, p: { laag: 72,  hoog: 88,  kerst: 110 } },
+  { name: 'Dosen',       room: '43535', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Ankogel',     room: '43536', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Häusler Alm', room: '43537', max: 6, p: { laag: 145, hoog: 210, kerst: 225 } }
+];
+// Begindatum t/m de dag vóór de einddatum. Overige data = laagseizoen.
+const SEASONS = [
+  { from: '2026-12-19', to: '2027-01-02', season: 'kerst' },
+  { from: '2027-01-30', to: '2027-03-07', season: 'hoog' },
+  { from: '2027-07-03', to: '2027-09-05', season: 'hoog' }
+];
+const PRICES_VALID_UNTIL = '2027-10-31';   // daarna: "prijs op aanvraag"
+const FEES = 70 + 15;                       // schoonmaak + schadeverzekering per verblijf
+const TOURIST_TAX = 4.5;                    // toeristenbelasting per persoon per nacht
+
+function seasonOf(iso) {
+  for (const s of SEASONS) if (iso >= s.from && iso < s.to) return s.season;
+  return 'laag';
+}
+// Totaalprijs van het verblijf. guests = aantal personen voor de toeristenbelasting (0 = zonder).
+function stayTotal(apt, arrival, nights, guests) {
+  if (addDays(arrival, nights - 1) > PRICES_VALID_UNTIL) return null;
+  let t = 0;
+  for (let i = 0; i < nights; i++) t += apt.p[seasonOf(addDays(arrival, i))];
+  return t + FEES + TOURIST_TAX * (guests || 0) * nights;
+}
+
+/* ---------- bezetting ---------- */
+const DEMO_OCCUPANCY = {
+  rooms: {
+    '43530': [['2026-12-19', '2027-01-02']], '43531': [['2026-12-19', '2027-01-02']],
+    '43532': [['2026-12-19', '2027-01-02']], '43533': [],
+    '43534': [['2026-12-30', '2027-01-03']], '43535': [['2026-12-19', '2027-01-02']],
+    '43536': [['2026-12-26', '2027-01-02']], '43537': [['2026-12-19', '2027-01-02']]
+  }
+};
+let occupancy = null, occupancyAt = 0;
+async function loadOccupancy() {
+  if (DEMO) return DEMO_OCCUPANCY;
+  if (occupancy && Date.now() - occupancyAt < 5 * 60000) return occupancy;
+  const r = await fetch(CONFIG.occupancyUrl + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
+  if (!data || !data.rooms) throw new Error('Ongeldige bezetting');
+  occupancy = data; occupancyAt = Date.now();
+  return data;
+}
+function isFree(occ, apt, arrival, departure) {
+  const ranges = occ.rooms[apt.room];
+  if (!ranges) return false;                         // onbekend = niet als vrij tonen
+  return !ranges.some(([s, e]) => s < departure && e > arrival);
+}
+
+/* ---------- beschikbaarheid berekenen ---------- */
+async function fetchAvailability(arrival, departure, guests) {
+  const occ = await loadOccupancy();
+  const nights = nightsBetween(arrival, departure);
+  const freeOn = (a, d) => APARTMENTS.filter((apt) => isFree(occ, apt, a, d));
+
+  const available = freeOn(arrival, departure)
+    .filter((a) => a.max >= guests)
+    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, guests) }));
+  if (available.length) return { available, alternatives: [], combination: null };
+
+  // Alternatieven: per appartement dat groot genoeg is, de beste vrije periode rond de gewenste data.
+  // Volgorde: zelfde aantal nachten dichtbij (±14 dagen), dan korter verblijf (minimaal de helft,
+  // minstens 2 nachten, ±28 dagen), dan zelfde aantal nachten later (tot 4 maanden).
+  const today = todayIso();
+  const minNights = Math.max(2, Math.ceil(nights / 2));
+  const bestWindow = (apt) => {
+    const ok = (a, n) => a >= today && isFree(occ, apt, a, addDays(a, n));
+    const hit = (a, n) => ({ arrival: a, departure: addDays(a, n), nights: n });
+    for (let i = 1; i <= 14; i++) {
+      for (const a of [addDays(arrival, -i), addDays(arrival, i)]) if (ok(a, nights)) return hit(a, nights);
+    }
+    for (let n = nights - 1; n >= minNights; n--) {
+      for (let i = 0; i <= 28; i++) {
+        for (const a of i ? [addDays(arrival, -i), addDays(arrival, i)] : [arrival]) if (ok(a, n)) return hit(a, n);
+      }
+    }
+    for (let i = 15; i <= 120; i++) { const a = addDays(arrival, i); if (ok(a, nights)) return hit(a, nights); }
+    return null;
+  };
+  const alternatives = APARTMENTS.filter((apt) => apt.max >= guests).map((apt) => {
+    const w = bestWindow(apt);
+    return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, guests) };
+  }).filter(Boolean).sort((x, y) => x.arrival.localeCompare(y.arrival) || x.name.localeCompare(y.name));
+
+  // Combinatie van twee vrije appartementen: zo min mogelijk lege bedden, dan de laagste prijs.
+  let combination = null, bestCap = Infinity, bestTotal = Infinity;
+  const free = freeOn(arrival, departure);
+  for (let i = 0; i < free.length; i++) {
+    for (let j = i + 1; j < free.length; j++) {
+      const cap = free[i].max + free[j].max;
+      if (cap < guests) continue;
+      const t1 = stayTotal(free[i], arrival, nights, 0), t2 = stayTotal(free[j], arrival, nights, 0);
+      const total = t1 !== null && t2 !== null ? t1 + t2 + TOURIST_TAX * guests * nights : null;
+      const tv = total === null ? Infinity : total;
+      if (cap < bestCap || (cap === bestCap && tv < bestTotal)) {
+        bestCap = cap; bestTotal = tv;
+        combination = { names: [free[i].name, free[j].name], total };
+      }
+    }
+  }
+  return { available: [], alternatives, combination };
+}
+
+/* ---------- weergave stap 1 ---------- */
+function setGuests(n) {
+  state.guests = Math.max(1, Math.min(CONFIG.maxGuests, n));
+  $('guests-count').textContent = state.guests;
+  $('guests-minus').disabled = state.guests <= 1;
+  $('guests-plus').disabled = state.guests >= CONFIG.maxGuests;
+}
+
+function button(label, cls, onClick, sub) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = cls;
+  b.textContent = label;
+  if (sub) { const s = document.createElement('span'); s.textContent = sub; b.appendChild(s); }
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function renderActions(mode) {
+  const box = $('plan-actions');
+  box.innerHTML = '';
+  if (mode === 'free') {
+    const a = document.createElement('a');
+    a.className = 'btn primary';
+    a.href = buildBookingUrl(state.arrival, state.departure, state.guests, null);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Direct boeken';
+    box.appendChild(a);
+    box.appendChild(button('Vrijblijvende offerte', 'btn secondary', () => openQuote('algemeen')));
+  } else if (mode === 'full') {
+    box.appendChild(button('Vrijblijvende offerte', 'btn primary', () => openQuote('algemeen')));
+    box.appendChild(button('Wachtlijst', 'btn secondary', () => openQuote('wachtlijst')));
+  } else {
+    box.appendChild(button('Vrijblijvende offerte', 'btn primary', () => openQuote('algemeen')));
+  }
+}
+
+function showMessage(text, mode) {
+  const r = $('result');
+  r.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'result neutral';
+  const p = document.createElement('p');
+  p.style.margin = '0';
+  p.style.fontSize = '15px';
+  p.textContent = text;
+  div.appendChild(p);
+  r.appendChild(div);
+  renderActions(mode || 'neutral');
+}
+
+// Lijst met appartementen. Elk item: { name, room, max, total } en optioneel eigen data (arrival, departure, nights).
+function aptList(items, arrival, departure, guests, showDates) {
+  const wrap = document.createDocumentFragment();
+  const ul = document.createElement('ul');
+  ul.className = 'apt-list';
+  const LIMIT = $('widget').clientWidth >= 700 ? 99 : 4;
+  items.forEach((a, i) => {
+    const arr = a.arrival || arrival, dep = a.departure || departure;
+    const li = document.createElement('li');
+    if (i >= LIMIT) li.hidden = true;
+    const info = document.createElement('div'); info.className = 'apt-info';
+    const n = document.createElement('strong'); n.textContent = 'Appartement ' + a.name;
+    const g = document.createElement('span'); g.className = 'apt-meta';
+    g.textContent = a.max ? 'tot ' + a.max + ' pers.' : '';
+    if (showDates) {
+      const d = document.createElement('b');
+      d.textContent = rangeLabel(arr, dep) + ' · ' + a.nights + (a.nights === 1 ? ' nacht' : ' nachten');
+      const sep = document.createElement('i'); sep.className = 'sep'; sep.textContent = ' · ';
+      g.append(sep, d);
+    }
+    info.append(n, g);
+    const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(a.total);
+    const b = document.createElement('a');
+    b.className = 'apt-book';
+    b.href = buildBookingUrl(arr, dep, guests, a.room);
+    b.target = '_blank'; b.rel = 'noopener';
+    b.textContent = 'Boek';
+    b.setAttribute('aria-label', 'Boek appartement ' + a.name + ', ' + rangeLabel(arr, dep) + ', ' + price(a.total));
+    li.append(info, p, b);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  if (items.length > LIMIT) {
+    const more = button('Toon alle ' + items.length + ' appartementen', 'more-btn', () => {
+      ul.querySelectorAll('li').forEach((li) => { li.hidden = false; });
+      more.remove();
+    });
+    wrap.appendChild(more);
+  }
+  return wrap;
+}
+
+async function search() {
+  state.searched = true;
+  $('footnote').hidden = false;
+  const { arrival, departure, guests } = state;
+  if (!arrival || !departure) { showMessage('Kies je aankomst- en vertrekdatum.'); return; }
+  if (nightsBetween(arrival, departure) < 1) { showMessage('Kies een vertrekdatum na de aankomstdatum.'); return; }
+  if (arrival < todayIso()) { showMessage('Kies een aankomstdatum vanaf vandaag.'); return; }
+
+  const id = ++state.reqId;
+  $('result').classList.add('loading');
+  let data;
+  try {
+    data = await fetchAvailability(arrival, departure, guests);
+  } catch (e) {
+    if (id !== state.reqId) return;
+    $('result').classList.remove('loading');
+    showMessage('De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.');
+    return;
+  }
+  if (id !== state.reqId) return;
+  $('result').classList.remove('loading');
+  state.lastResult = data;
+
+  const nights = nightsBetween(arrival, departure);
+  const r = $('result');
+  r.innerHTML = '';
+  const box = document.createElement('div');
+
+  if (data.available.length) {
+    box.className = 'result free';
+    const sorted = [...data.available].sort((a, b) => (a.total ?? Infinity) - (b.total ?? Infinity));
+    const title = document.createElement('span');
+    title.className = 'result-title';
+    title.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+    title.append(sorted.length + ' vrij · ' + nights + (nights === 1 ? ' nacht' : ' nachten') + ' · ' +
+      (sorted[0].total == null ? 'prijs op aanvraag' : 'vanaf ' + eur(sorted[0].total) + ' totaal'));
+    box.appendChild(title);
+
+    box.appendChild(aptList(sorted, arrival, departure, guests, false));
+    r.appendChild(box);
+    renderActions('free');
+  } else {
+    box.className = 'result full';
+    const t = document.createElement('span');
+    t.className = 'result-title';
+    t.textContent = 'Op ' + rangeLabel(arrival, departure) + ' is niets vrij voor ' + guests + (guests === 1 ? ' persoon' : ' personen');
+    box.appendChild(t);
+    if (data.alternatives.length) {
+      const l = document.createElement('p'); l.className = 'small';
+      l.textContent = 'Wel vrij rond jouw data:';
+      box.append(l, aptList(data.alternatives, arrival, departure, guests, true));
+    }
+    if (data.combination) {
+      const c = document.createElement('p'); c.className = 'small';
+      c.textContent = 'Wel vrij op jouw data: ' + data.combination.names.join(' + ') + ' samen, ' + (data.combination.total == null ? 'prijs op aanvraag' : eur(data.combination.total) + ' totaal') + '. Vraag hiervoor een offerte aan.';
+      box.appendChild(c);
+      state.combination = data.combination;
+    } else if (!data.alternatives.length && guests > 6) {
+      const l = document.createElement('p'); l.className = 'small';
+      l.textContent = 'Voor groepen vanaf 7 personen combineren we appartementen. Vraag een offerte aan.';
+      box.appendChild(l);
+    }
+    r.appendChild(box);
+    renderActions('full');
+  }
+}
+
+/* ---------- stap 2: offerte ---------- */
+function replyDeadline() {
+  let d = toD(todayIso());
+  let added = 0;
+  while (added < CONFIG.replyWithinDays) {
+    d = new Date(d.getTime() + DAY);
+    const wd = d.getUTCDay();
+    if (wd !== 0) added++;            // zondag telt niet mee
+  }
+  return fmtLong(toIso(d));
+}
+
+function updateQuoteSummary() {
+  const a = $('q-arrival').value, b = $('q-departure').value;
+  const n = a && b ? nightsBetween(a, b) : 0;
+  $('quote-summary').textContent = n > 0
+    ? rangeLabel(a, b) + ' ' + toD(b).getUTCFullYear() + ' · ' + n + (n === 1 ? ' nacht' : ' nachten') + ' · ' + state.guests + (state.guests === 1 ? ' persoon' : ' personen')
+    : 'Kies je data hieronder';
+}
+
+function openQuote(kind) {
+  state.kind = kind;
+  $('quote-title').textContent = kind === 'wachtlijst' ? 'Op de wachtlijst' : 'Vrijblijvende offerte';
+  $('quote-lead').textContent = kind === 'wachtlijst'
+    ? 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.'
+    : 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.';
+  $('q-waitlist').checked = kind === 'wachtlijst';
+  $('q-combine').checked = state.guests > 6 || !!(state.lastResult && !state.lastResult.available.length && state.lastResult.combination);
+  $('q-arrival').value = state.arrival;
+  $('q-departure').value = state.departure;
+  $('q-arrival').min = todayIso();
+  $('q-departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
+  $('quote-deadline').textContent = 'Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel.';
+  $('send-btn').textContent = kind === 'wachtlijst' ? 'Op de wachtlijst zetten' : 'Offerte aanvragen';
+  $('quote-error').hidden = true;
+  updateQuoteSummary();
+  show('quote');
+  $('q-name').focus({ preventScroll: true });
+}
+
+function show(view) {
+  $('view-plan').hidden = view !== 'plan';
+  $('view-quote').hidden = view !== 'quote';
+  $('view-sent').hidden = view !== 'sent';
+  window.scrollTo({ top: 0 });
+}
+
+function quoteError(msg, focusId) {
+  const e = $('quote-error');
+  e.textContent = msg;
+  e.hidden = false;
+  if (focusId) $(focusId).focus();
+}
+
+async function sendQuote() {
+  const q = {
+    kind: state.kind,
+    apartment: null,
+    arrival: $('q-arrival').value,
+    departure: $('q-departure').value,
+    guests: state.guests,
+    flexible: $('q-flexible').checked,
+    combine: $('q-combine').checked,
+    waitlist: $('q-waitlist').checked,
+    name: $('q-name').value.trim(),
+    email: $('q-email').value.trim(),
+    phone: $('q-phone').value.trim(),
+    message: $('q-message').value.trim()
+  };
+  if (q.combine && state.lastResult && state.lastResult.combination) q.apartment = state.lastResult.combination.names.join(' + ');
+  if (!q.arrival || !q.departure || nightsBetween(q.arrival, q.departure) < 1) return quoteError('Kies een aankomst- en vertrekdatum, met vertrek na aankomst.', 'q-arrival');
+  if (!q.name) return quoteError('Vul je naam in.', 'q-name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return quoteError('Vul een geldig e-mailadres in.', 'q-email');
+  if (!$('q-consent').checked) return quoteError('Geef toestemming om je gegevens te gebruiken voor deze aanvraag.', 'q-consent');
+  $('quote-error').hidden = true;
+
+  const btn = $('send-btn');
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = 'Bezig met versturen…';
+
+  try {
+    const n = nightsBetween(q.arrival, q.departure);
+    const yes = (v) => (v ? 'ja' : 'nee');
+    const payload = {
+      _subject: (q.kind === 'wachtlijst' ? 'Wachtlijst: ' : 'Offerte-aanvraag: ') + rangeLabel(q.arrival, q.departure) + ' ' + toD(q.departure).getUTCFullYear() + ', ' + q.guests + ' pers.',
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: q.email,
+      'Soort aanvraag': q.kind === 'wachtlijst' ? 'Wachtlijst' : 'Offerte',
+      'Aankomst': q.arrival,
+      'Vertrek': q.departure,
+      'Nachten': n,
+      'Personen': q.guests,
+      'Data flexibel': yes(q.flexible),
+      'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (vrij: ' + q.apartment + ')' : ''),
+      'Wachtlijst': yes(q.waitlist),
+      'Naam': q.name,
+      'E-mail': q.email,
+      'Telefoon / WhatsApp': q.phone || '-',
+      'Wensen': q.message || '-'
+    };
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONFIG.contactEmail), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || ('HTTP ' + r.status));
+    $('sent-text').textContent = 'Bedankt, ' + q.name.split(' ')[0] + '. Je ontvangt uiterlijk ' + replyDeadline() + ' een persoonlijk voorstel op ' + q.email + '.';
+    show('sent');
+  } catch (e) {
+    quoteError('Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar ' + CONFIG.contactEmail + '.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+/* ---------- koppelingen ---------- */
+function syncMin() {
+  $('arrival').min = todayIso();
+  $('departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
+}
+
+let searchTimer;
+function scheduleSearch() { if (!state.searched) return; clearTimeout(searchTimer); searchTimer = setTimeout(search, 200); }
+$('search-btn').addEventListener('click', search);
+
+$('arrival').addEventListener('change', (e) => {
+  state.arrival = e.target.value;
+  if (state.arrival && (!state.departure || state.departure <= state.arrival)) {
+    state.departure = addDays(state.arrival, CONFIG.defaultNights);
+    $('departure').value = state.departure;
+  }
+  syncMin(); scheduleSearch();
+});
+$('departure').addEventListener('change', (e) => { state.departure = e.target.value; scheduleSearch(); });
+$('guests-minus').addEventListener('click', () => { setGuests(state.guests - 1); scheduleSearch(); });
+$('guests-plus').addEventListener('click', () => { setGuests(state.guests + 1); scheduleSearch(); });
+$('back-btn').addEventListener('click', () => show('plan'));
+$('again-btn').addEventListener('click', () => show('plan'));
+$('send-btn').addEventListener('click', sendQuote);
+$('q-arrival').addEventListener('change', () => {
+  const a = $('q-arrival').value;
+  if (a && ($('q-departure').value <= a)) $('q-departure').value = addDays(a, CONFIG.defaultNights);
+  $('q-departure').min = a ? addDays(a, 1) : todayIso();
+  updateQuoteSummary();
+});
+$('q-departure').addEventListener('change', updateQuoteSummary);
+
+/* ---------- start ---------- */
+(function init() {
+  const params = new URLSearchParams(location.search);
+  const t = todayIso();
+  state.arrival = params.get('arrival') || addDays(t, 14);
+  state.departure = params.get('departure') || addDays(state.arrival, CONFIG.defaultNights);
+  setGuests(parseInt(params.get('guests'), 10) || 2);
+  $('arrival').value = state.arrival;
+  $('departure').value = state.departure;
+  syncMin();
+  if (DEMO) {
+    $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Vul occupancyUrl in voor live data uit Lighthouse.';
+    $('footnote').className = 'demo';
+  }
+  if (params.get('arrival')) search();
+})();
+</script>
+</body>
+</html>
