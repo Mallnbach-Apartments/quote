@@ -324,6 +324,49 @@
     .card #view-sent .sent-icon svg { width: 22px; height: 22px; }
     .card #again-btn { min-height: 36px; font-size: 12.5px; }
   }
+  /* Eigen kalender (in plaats van de browserkalender met rode weekenddagen). */
+  .date-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0;
+    border: none; background: transparent; padding: 4px 0; margin: 0; cursor: pointer; text-align: left;
+    font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); min-height: 28px;
+  }
+  .date-btn svg { flex-shrink: 0; color: var(--muted); }
+  .field.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(158, 6, 14, 0.12); }
+  .cal {
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #FFFFFF;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cal-hint { font-size: 12px; color: var(--muted); margin: 0; }
+  .cal-months { display: grid; grid-template-columns: repeat(var(--cal-cols, 1), minmax(0, 1fr)); gap: 16px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cal-title { font-size: 14px; font-weight: 500; text-transform: capitalize; text-align: center; flex: 1 1 auto; }
+  .cal-nav {
+    width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFFFFF;
+    color: var(--ink); cursor: pointer; font: inherit; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cal-nav:disabled { opacity: 0.35; cursor: default; }
+  .cal-nav.ghost { visibility: hidden; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .cal-wd { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 0 4px; text-transform: lowercase; }
+  .cal-day {
+    height: 34px; border: none; border-radius: 8px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 13px; cursor: pointer; padding: 0;
+  }
+  .cal-day:hover:not(:disabled) { background: var(--tint); }
+  .cal-day:disabled { color: #BDB7B5; cursor: default; }
+  .cal-day.today { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .cal-day.in-range { background: rgba(158, 6, 14, 0.08); border-radius: 0; }
+  .cal-day.start, .cal-day.end { background: var(--accent); color: #FFFFFF; }
+  .cal-day.start { border-radius: 8px 0 0 8px; }
+  .cal-day.end { border-radius: 0 8px 8px 0; }
+  .cal-day.start.end { border-radius: 8px; }
+  .cal-empty { height: 34px; }
+  @container (max-width: 480px) {
+    .card .date-btn { font-size: 13px; min-height: 26px; justify-content: flex-end; text-align: right; }
+    .card .cal { padding: 8px; border-radius: 12px; }
+    .card .cal-day, .card .cal-empty { height: 32px; font-size: 12.5px; }
+    .card .cal-title { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -335,12 +378,12 @@
       <h2 id="plan-title" class="sr-only" data-i18n="title_sr">Beschikbaarheid zoeken</h2>
       <div class="grid3">
         <div class="field">
-          <label for="arrival" data-i18n="arrival">Aankomst</label>
-          <input id="arrival" type="date">
+          <label for="arrival-btn" data-i18n="arrival">Aankomst</label>
+          <input id="arrival" type="hidden"><button type="button" class="date-btn" id="arrival-btn" aria-haspopup="dialog"></button>
         </div>
         <div class="field">
-          <label for="departure" data-i18n="departure">Vertrek</label>
-          <input id="departure" type="date">
+          <label for="departure-btn" data-i18n="departure">Vertrek</label>
+          <input id="departure" type="hidden"><button type="button" class="date-btn" id="departure-btn" aria-haspopup="dialog"></button>
         </div>
       <div class="stepper-row">
         <span class="label" id="guests-label" data-i18n="guests_short">Pers.</span>
@@ -377,12 +420,12 @@
 
       <div class="grid2">
         <div class="field">
-          <label for="q-arrival" data-i18n="arrival">Aankomst</label>
-          <input id="q-arrival" type="date">
+          <label for="q-arrival-btn" data-i18n="arrival">Aankomst</label>
+          <input id="q-arrival" type="hidden"><button type="button" class="date-btn" id="q-arrival-btn" aria-haspopup="dialog"></button>
         </div>
         <div class="field">
-          <label for="q-departure" data-i18n="departure">Vertrek</label>
-          <input id="q-departure" type="date">
+          <label for="q-departure-btn" data-i18n="departure">Vertrek</label>
+          <input id="q-departure" type="hidden"><button type="button" class="date-btn" id="q-departure-btn" aria-haspopup="dialog"></button>
         </div>
       </div>
 
@@ -925,6 +968,7 @@ function openQuote(kind) {
   $('q-departure').value = state.departure;
   $('q-arrival').min = todayIso();
   $('q-departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
+  refreshPickers();
   $('quote-deadline').textContent = kind === 'wachtlijst' ? '' : t('deadline', { d: replyDeadline() });
   $('send-btn').textContent = kind === 'wachtlijst' ? t('send_wait') : t('send_quote');
   $('quote-error').hidden = true;
@@ -1013,12 +1057,121 @@ async function sendQuote() {
   }
 }
 
+/* ---------- eigen kalender ---------- */
+const CAL_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+const fmtField = (iso) => iso ? new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(toD(iso)) : '';
+const CAL_TEXT = {
+  nl: { arrival: 'Kies je aankomstdatum', departure: 'Kies je vertrekdatum', prev: 'Vorige maand', next: 'Volgende maand' },
+  de: { arrival: 'Wählen Sie Ihr Anreisedatum', departure: 'Wählen Sie Ihr Abreisedatum', prev: 'Vorheriger Monat', next: 'Nächster Monat' },
+  en: { arrival: 'Choose your arrival date', departure: 'Choose your departure date', prev: 'Previous month', next: 'Next month' }
+}[LANG];
+const WEEKDAYS = (() => {
+  const f = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', timeZone: 'UTC' });
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => f.format(new Date(Date.UTC(2024, 0, 1 + i))).replace(/\.$/, '').slice(0, 2)); // 1 jan 2024 = maandag
+})();
+
+function attachPicker(arrId, depId, anchorEl) {
+  const arrIn = $(arrId), depIn = $(depId), arrBtn = $(arrId + '-btn'), depBtn = $(depId + '-btn');
+  const cal = document.createElement('div');
+  cal.className = 'cal'; cal.hidden = true; cal.setAttribute('role', 'dialog');
+  anchorEl.insertAdjacentElement('afterend', cal);
+  let mode = 'arrival', view = null;
+  const fire = (el) => el.dispatchEvent(new Event('change'));
+  const refreshButtons = () => {
+    arrBtn.innerHTML = '<span></span>' + CAL_ICON; arrBtn.firstChild.textContent = fmtField(arrIn.value) || '–';
+    depBtn.innerHTML = '<span></span>' + CAL_ICON; depBtn.firstChild.textContent = fmtField(depIn.value) || '–';
+    arrBtn.closest('.field').classList.toggle('active', !cal.hidden && mode === 'arrival');
+    depBtn.closest('.field').classList.toggle('active', !cal.hidden && mode === 'departure');
+  };
+  const monthStart = (iso) => iso.slice(0, 8) + '01';
+  const addMonths = (iso, n) => { const d = toD(iso); return toIso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1))); };
+  const render = () => {
+    const cols = $('widget').clientWidth >= 700 ? 2 : 1;
+    cal.style.setProperty('--cal-cols', cols);
+    const today = todayIso(), a = arrIn.value, d = depIn.value;
+    cal.innerHTML = '';
+    const hint = document.createElement('p'); hint.className = 'cal-hint'; hint.textContent = CAL_TEXT[mode];
+    const months = document.createElement('div'); months.className = 'cal-months';
+    for (let m = 0; m < cols; m++) {
+      const first = addMonths(view, m);
+      const box = document.createElement('div');
+      const head = document.createElement('div'); head.className = 'cal-head';
+      const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'cal-nav'; prev.textContent = '‹'; prev.setAttribute('aria-label', CAL_TEXT.prev);
+      const next = document.createElement('button'); next.type = 'button'; next.className = 'cal-nav'; next.textContent = '›'; next.setAttribute('aria-label', CAL_TEXT.next);
+      if (m > 0) prev.classList.add('ghost');
+      if (m < cols - 1) next.classList.add('ghost');
+      prev.disabled = monthStart(view) <= monthStart(today);
+      prev.addEventListener('click', () => { view = addMonths(view, -1); render(); });
+      next.addEventListener('click', () => { view = addMonths(view, 1); render(); });
+      const title = document.createElement('span'); title.className = 'cal-title';
+      title.textContent = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(toD(first));
+      head.append(prev, title, next);
+      const grid = document.createElement('div'); grid.className = 'cal-grid';
+      WEEKDAYS.forEach((w) => { const e = document.createElement('span'); e.className = 'cal-wd'; e.textContent = w; grid.appendChild(e); });
+      const offset = (toD(first).getUTCDay() + 6) % 7;
+      for (let k = 0; k < offset; k++) { const e = document.createElement('span'); e.className = 'cal-empty'; grid.appendChild(e); }
+      const fd = toD(first), days = new Date(Date.UTC(fd.getUTCFullYear(), fd.getUTCMonth() + 1, 0)).getUTCDate();
+      for (let n = 1; n <= days; n++) {
+        const iso = first.slice(0, 8) + String(n).padStart(2, '0');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cal-day'; b.textContent = n;
+        b.setAttribute('aria-label', fmtLong(iso));
+        b.disabled = iso < today || (mode === 'departure' && a && iso <= a);
+        if (iso === today) b.classList.add('today');
+        if (a && iso === a) b.classList.add('start');
+        if (d && iso === d) b.classList.add('end');
+        if (a && d && iso > a && iso < d) b.classList.add('in-range');
+        if (a === iso || d === iso) b.setAttribute('aria-pressed', 'true');
+        b.addEventListener('click', () => pick(iso));
+        grid.appendChild(b);
+      }
+      box.append(head, grid);
+      months.appendChild(box);
+    }
+    cal.append(hint, months);
+    refreshButtons();
+  };
+  const pick = (iso) => {
+    if (mode === 'arrival') {
+      arrIn.value = iso;
+      if (depIn.value && depIn.value <= iso) depIn.value = '';
+      mode = 'departure';
+      render();
+    } else {
+      depIn.value = iso;
+      close();
+      fire(arrIn); fire(depIn);
+    }
+  };
+  const open = (which) => {
+    mode = which;
+    const base = (which === 'departure' && arrIn.value) ? arrIn.value : (arrIn.value || todayIso());
+    view = monthStart(base < todayIso() ? todayIso() : base);
+    cal.hidden = false; render();
+  };
+  const close = () => {
+    if (!depIn.value && arrIn.value) depIn.value = addDays(arrIn.value, CONFIG.defaultNights);
+    cal.hidden = true; refreshButtons();
+  };
+  arrBtn.addEventListener('click', () => (cal.hidden || mode !== 'arrival') ? open('arrival') : close());
+  depBtn.addEventListener('click', () => (cal.hidden || mode !== 'departure') ? open('departure') : close());
+  cal.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); fire(arrIn); fire(depIn); arrBtn.focus(); } });
+  document.addEventListener('click', (e) => {
+    // composedPath: ook juist als het aangeklikte element intussen opnieuw is getekend.
+    const path = e.composedPath();
+    if (cal.hidden || path.includes(cal) || path.some((el) => el.classList && el.classList.contains('date-btn'))) return;
+    close(); fire(arrIn); fire(depIn);
+  });
+  return { refresh: refreshButtons, close };
+}
+
 /* ---------- koppelingen ---------- */
 function syncMin() {
   $('arrival').min = todayIso();
   $('departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
 }
 
+const PICKERS = {};
+const refreshPickers = () => { for (const k in PICKERS) PICKERS[k].refresh(); };
 let searchTimer;
 function scheduleSearch() { if (!state.searched) return; clearTimeout(searchTimer); searchTimer = setTimeout(search, 200); }
 $('search-btn').addEventListener('click', search);
@@ -1029,7 +1182,7 @@ $('arrival').addEventListener('change', (e) => {
     state.departure = addDays(state.arrival, CONFIG.defaultNights);
     $('departure').value = state.departure;
   }
-  syncMin(); scheduleSearch();
+  syncMin(); refreshPickers(); scheduleSearch();
 });
 $('departure').addEventListener('change', (e) => { state.departure = e.target.value; scheduleSearch(); });
 $('guests-minus').addEventListener('click', () => { setGuests(state.guests - 1); scheduleSearch(); });
@@ -1040,6 +1193,7 @@ $('send-btn').addEventListener('click', sendQuote);
 $('q-arrival').addEventListener('change', () => {
   const a = $('q-arrival').value;
   if (a && ($('q-departure').value <= a)) $('q-departure').value = addDays(a, CONFIG.defaultNights);
+  refreshPickers();
   $('q-departure').min = a ? addDays(a, 1) : todayIso();
   updateQuoteSummary();
 });
@@ -1071,6 +1225,9 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
   $('arrival').value = state.arrival;
   $('departure').value = state.departure;
   syncMin();
+  PICKERS.search = attachPicker('arrival', 'departure', document.querySelector('#view-plan .grid3'));
+  PICKERS.quote = attachPicker('q-arrival', 'q-departure', document.querySelector('#view-quote .grid2'));
+  refreshPickers();
   if (DEMO) {
     $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Vul occupancyUrl in voor live data uit Lighthouse.';
     $('footnote').className = 'demo';
