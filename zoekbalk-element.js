@@ -47,7 +47,8 @@
       if (this._frame) return;
       this.style.display = 'block';
       this.style.width = '100%';
-      this.style.minWidth = '100%';
+      this.style.maxWidth = '100%';
+      this.style.margin = '0';
       this.style.boxSizing = 'border-box';
       var frame = document.createElement('iframe');
       // Taal: attribuut lang="de" op het element, anders de taal van de Wix-pagina (<html lang>), anders Nederlands.
@@ -63,17 +64,6 @@
       this._frame = frame;
       this.appendChild(frame);
 
-      // Wix kan het element in een smallere houder zetten: neem dan de breedte van het Wix-blok zelf over.
-      var host = this.parentElement;
-      if (host && window.ResizeObserver) {
-        var self = this;
-        this._ro = new ResizeObserver(function () {
-          var w = host.getBoundingClientRect().width;
-          var px = Math.round(w) + 'px';
-          if (w > 0 && self.style.width !== px) self.style.width = px;
-        });
-        this._ro.observe(host);
-      }
 
       this._onMessage = (e) => {
         if (e.source !== frame.contentWindow) return;
