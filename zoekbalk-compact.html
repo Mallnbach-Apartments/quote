@@ -385,6 +385,8 @@
     .apt-mode .date-btn { justify-content: space-between !important; text-align: left !important; font-size: 14px !important; }
   }
   @container (max-width: 439px) { .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) !important; } .apt-mode .grid3 .search-btn { grid-column: auto !important; } }
+  /* Sneller reageren op telefoons: geen wachttijd voor dubbeltikken-zoomen. */
+  button, a, .field, .cal-day { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
@@ -1209,6 +1211,8 @@ function attachPicker(arrId, depId, anchorEl) {
     refreshButtons();
   };
   const pick = (iso) => {
+    if (pick.busy) return;            // dubbele tik negeren
+    pick.busy = true; setTimeout(() => { pick.busy = false; }, 150);
     if (mode === 'arrival') {
       arrIn.value = iso;
       if (depIn.value && depIn.value <= iso) depIn.value = '';
@@ -1303,7 +1307,8 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
     last = h;
     window.parent.postMessage({ type: 'mallnbach-height', height: h }, '*');
   };
-  new ResizeObserver(send).observe(document.body);
+  let raf = 0;
+  new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; send(); }); }).observe(document.body);
   window.addEventListener('load', send);
   send();
 })();
@@ -1332,6 +1337,7 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
     $('footnote').className = 'demo';
   }
   if (params.get('arrival')) search();
+  else if (!APT_MODE) loadOccupancy().catch(() => {});   // alvast ophalen: eerste zoekopdracht direct klaar
 })();
 </script>
 </body>

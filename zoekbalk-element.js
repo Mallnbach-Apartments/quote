@@ -69,7 +69,8 @@
         var self = this;
         this._ro = new ResizeObserver(function () {
           var w = host.getBoundingClientRect().width;
-          if (w > 0) self.style.width = Math.round(w) + 'px';
+          var px = Math.round(w) + 'px';
+          if (w > 0 && self.style.width !== px) self.style.width = px;
         });
         this._ro.observe(host);
       }
@@ -79,6 +80,7 @@
         var d = e.data;
         if (!d || d.type !== 'mallnbach-height' || typeof d.height !== 'number') return;
         var h = Math.max(80, Math.min(4000, Math.ceil(d.height)));
+        if (frame.style.height === h + 'px') return;
         frame.style.height = h + 'px';
         this.style.height = h + 'px';
         this.dispatchEvent(new CustomEvent('resize-content', { detail: { height: h }, bubbles: true }));
