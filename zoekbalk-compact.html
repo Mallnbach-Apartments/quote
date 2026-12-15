@@ -150,7 +150,7 @@
     .card .rt-price { font-weight: 500; color: var(--muted); }
     .card .result .small { font-size: 12px; }
     .card .apt-list li:not([hidden]) {
-      display: grid; grid-template-columns: minmax(0, 1fr) 64px; grid-template-rows: auto auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) 92px; grid-template-rows: auto auto;
       column-gap: 12px; row-gap: 3px; align-items: center;
       padding: 8px 0; margin: 0; border-radius: 0;
     }
@@ -396,6 +396,7 @@
   html.popup .card #view-quote h2 { margin-right: 48px; }
   html.popup .card .checks { flex-direction: column; flex-wrap: nowrap; gap: 0; }
   html.popup .card .checks .check { min-height: 34px; padding: 3px 0; }
+  html.popup .card h2 { font-size: 20px; }
   @media (max-width: 480px) { html.popup .card { padding: 18px 16px 20px; } }
 </style>
 </head>
@@ -549,7 +550,7 @@ const I18N = {
     send_quote: 'Offerte aanvragen', send_wait: 'Op de wachtlijst zetten',
     book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
-    book: 'Boek', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
+    book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
     err_dates: 'Kies je aankomst- en vertrekdatum.', err_order: 'Kies een vertrekdatum na de aankomstdatum.',
     err_past: 'Kies een aankomstdatum vanaf vandaag.',
@@ -581,7 +582,7 @@ const I18N = {
     send_quote: 'Angebot anfragen', send_wait: 'Auf die Warteliste setzen',
     book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
-    book: 'Buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
+    book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
     err_dates: 'Bitte wählen Sie An- und Abreisedatum.', err_order: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
     err_past: 'Bitte wählen Sie ein Anreisedatum ab heute.',
@@ -613,7 +614,7 @@ const I18N = {
     send_quote: 'Request a quote', send_wait: 'Join the waiting list',
     book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
-    book: 'Book', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
+    book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
     err_dates: 'Please choose your arrival and departure dates.', err_order: 'Please choose a departure date after your arrival date.',
     err_past: 'Please choose an arrival date from today onwards.',
