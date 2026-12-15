@@ -36,6 +36,7 @@
 <script>
   /* Lettertype van mallnbach.com. Aanpassen kan hier, of met ?font=Naam in de link (Google Fonts-naam). */
   (function () {
+    if (new URLSearchParams(location.search).get('popup')) document.documentElement.classList.add('popup');
     var f = new URLSearchParams(location.search).get('font') || 'Poppins';
     f = f.replace(/[^A-Za-z0-9 ]/g, '').slice(0, 40) || 'Poppins';
     var l = document.createElement('link');
@@ -387,6 +388,15 @@
   @container (max-width: 439px) { .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) !important; } .apt-mode .grid3 .search-btn { grid-column: auto !important; } }
   /* Sneller reageren op telefoons: geen wachttijd voor dubbeltikken-zoomen. */
   button, a, .field, .cal-day { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  /* ---------- pop-up op de website (?popup=1) ---------- */
+  html.popup body { padding: 0; }
+  html.popup .card { border-radius: 0; box-shadow: none; max-width: none; padding: 22px 24px 24px; gap: 12px; }
+  html.popup #plan-title { position: static; width: auto; height: auto; margin: 0 48px 2px 0; overflow: visible; clip: auto; white-space: normal; }
+  html.popup .card #quote-lead { display: block; }
+  html.popup .card #view-quote h2 { margin-right: 48px; }
+  html.popup .card .checks { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  html.popup .card .checks .check { min-height: 34px; padding: 3px 0; }
+  @media (max-width: 480px) { html.popup .card { padding: 18px 16px 20px; } }
 </style>
 </head>
 <body>
