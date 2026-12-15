@@ -17,3 +17,5 @@
   Zonder taal volgt het Custom Element de link van de Wix-pagina (/de/, /en/, de.…, ?lang=); hoofdtaal = Nederlands.
 - Appartementpagina: `?apt=dosen` (of het kamernummer, bijv. `?apt=43535`) achter de link van
   `zoekbalk-element.js` of `zoekbalk-compact.html`: alleen data + knop, opent direct dat appartement in Lighthouse.
+- Offerteformulier direct openen: `?view=quote` achter de link van `zoekbalk-compact.html`
+  (met `&apt=dosen` staat het appartement al in de aanvraag). Voor de knoppen Aanvraag / Vrijblijvende offerte.

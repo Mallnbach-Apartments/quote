@@ -1020,7 +1020,8 @@ function updateQuoteSummary() {
   const n = a && b ? nightsBetween(a, b) : 0;
   $('quote-summary').textContent = n > 0
     ? rangeLabel(a, b) + ' ' + toD(b).getUTCFullYear() + ' · ' + plural(n, 'night', 'nights') + ' · ' + plural(state.guests, 'person', 'persons')
-    : t('pick_dates');
+    : t('pick_dates')
+  if (state.quoteApartment && n > 0) $('quote-summary').textContent += ' · ' + state.quoteApartment;
 }
 
 function openQuote(kind, apartment) {
@@ -1337,7 +1338,12 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
     $('footnote').className = 'demo';
   }
   if (params.get('arrival')) search();
-  else if (!APT_MODE) loadOccupancy().catch(() => {});   // alvast ophalen: eerste zoekopdracht direct klaar
+  else if (!APT_MODE) loadOccupancy().catch(() => {});
+  // ?view=quote → direct het offerteformulier (voor de knoppen Aanvraag / Vrijblijvende offerte op de website)
+  if (params.get('view') === 'quote') {
+    openQuote('algemeen');
+    if (APT_MODE) { state.quoteApartment = APT_MODE.name; updateQuoteSummary(); }
+  }   // alvast ophalen: eerste zoekopdracht direct klaar
 })();
 </script>
 </body>
