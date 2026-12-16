@@ -1,0 +1,53 @@
+document.addEventListener('click', function (e) {
+  var o = e.target.closest('[data-open-menu]');
+  if (o) { document.querySelector('.drawer').hidden = false; document.body.style.overflow = 'hidden'; return; }
+  var c = e.target.closest('[data-close-menu]');
+  if (c) { document.querySelector('.drawer').hidden = true; document.body.style.overflow = ''; return; }
+  var b = e.target.closest('[data-slide]');
+  if (b) {
+    e.preventDefault();
+    var box = b.closest('[data-slider]');
+    var track = box.querySelector('[data-track]');
+    var n = track.children.length;
+    var i = (parseInt(box.dataset.i || '0', 10) + parseInt(b.dataset.slide, 10) + n) % n;
+    box.dataset.i = i;
+    track.style.transform = 'translateX(-' + (i * 100) + '%)';
+    var count = box.querySelector('[data-count]');
+    if (count) count.textContent = (i + 1) + ' / ' + n;
+  }
+});
+(function () {
+  var ov = null, fr = null, last = null;
+  function build() {
+    ov = document.createElement('div'); ov.className = 'mb-ov'; ov.hidden = true;
+    ov.innerHTML = '<div class="mb-box" role="dialog" aria-modal="true" aria-label="Boeken en aanvragen"><button type="button" class="mb-x" aria-label="Sluiten">&times;</button><iframe title="Boeken en aanvragen"></iframe></div>';
+    document.body.appendChild(ov); fr = ov.querySelector('iframe');
+    ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.mb-x')) close(); });
+  }
+  function open(url) {
+    if (!ov) build();
+    last = document.activeElement;
+    fr.style.height = '260px';
+    fr.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'popup=1';
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+    ov.querySelector('.mb-x').focus();
+  }
+  function close() {
+    ov.hidden = true; fr.src = 'about:blank'; document.body.style.overflow = '';
+    if (last) last.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-popup]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); open(a.getAttribute('href')); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.hidden) close(); });
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'mallnbach-height') return;
+    var h = Math.ceil(e.data.height) + 'px';
+    if (fr && e.source === fr.contentWindow) fr.style.height = h;
+    document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) { if (e.source === f.contentWindow) f.style.height = h; });
+  });
+})();
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { var d = document.querySelector('.drawer'); if (d && !d.hidden) { d.hidden = true; document.body.style.overflow = ''; } }
+});
