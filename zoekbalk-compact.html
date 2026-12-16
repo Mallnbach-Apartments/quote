@@ -238,6 +238,12 @@
   .apt-list li.active, .apt-list li:hover { background: rgba(255, 255, 255, 0.6); }
   .apt-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
   .apt-meta { font-size: 12px; color: var(--muted); }
+  .apt-list li.preferred { background: rgba(255, 255, 255, 0.75); }
+  .pref-tag { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 7px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: var(--accent); border-radius: 3px; white-space: nowrap; }
+  .pref-busy { margin: 2px 0 4px; }
+  .apt-info .pref-tag { color: #FFFFFF; font-size: 10px; }
+  .card .apt-list li.preferred { grid-column: 1 / -1; }
+  .card .apt-list li.preferred + li { border-top-color: transparent; }
   .apt-meta b { color: var(--ink); font-weight: 600; }
   .apt-meta i { font-style: normal; }
   .apt-info strong { font-size: 14px; font-weight: 600; }
@@ -548,7 +554,7 @@ const I18N = {
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     send_quote: 'Offerte aanvragen', send_wait: 'Op de wachtlijst zetten',
-    book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
+    pref_tag: 'Jouw keuze', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
@@ -580,7 +586,7 @@ const I18N = {
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für Sie und senden Ihnen ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu Ihren Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfahren Sie es als Erste.',
     send_quote: 'Angebot anfragen', send_wait: 'Auf die Warteliste setzen',
-    book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
+    pref_tag: 'Ihre Wahl', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
@@ -612,7 +618,7 @@ const I18N = {
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     send_quote: 'Request a quote', send_wait: 'Join the waiting list',
-    book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
+    pref_tag: 'Your choice', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
@@ -866,6 +872,13 @@ function showMessage(text, mode) {
 }
 
 // Lijst met appartementen. Elk item: { name, room, max, total } en optioneel eigen data (arrival, departure, nights).
+function pinPreferred(items) {
+  if (typeof PREFER === 'undefined' || !PREFER) return items;
+  const i = items.findIndex((a) => a.room === PREFER.room);
+  if (i <= 0) return items;
+  return [items[i], ...items.slice(0, i), ...items.slice(i + 1)];
+}
+
 function aptList(items, arrival, departure, guests, showDates) {
   const wrap = document.createDocumentFragment();
   const ul = document.createElement('ul');
@@ -875,10 +888,13 @@ function aptList(items, arrival, departure, guests, showDates) {
     const arr = a.arrival || arrival, dep = a.departure || departure;
     const li = document.createElement('li');
     if (i >= LIMIT) li.hidden = true;
+    const isPref = typeof PREFER !== 'undefined' && PREFER && a.room === PREFER.room;
+    if (isPref) li.classList.add('preferred');
     const info = document.createElement('div'); info.className = 'apt-info';
     const n = document.createElement('strong'); const pre = document.createElement('span'); pre.className = 'apt-pre';
     pre.textContent = t('apt', { n: '' }).trim() + ' ';
     n.append(pre, a.name);
+    if (isPref) { const tag = document.createElement('span'); tag.className = 'pref-tag'; tag.textContent = t('pref_tag'); n.append(' ', tag); }
     const g = document.createElement('span'); g.className = 'apt-meta';
     g.textContent = a.max ? t('upto', { n: a.max }) : '';
     if (showDates) {
@@ -971,13 +987,19 @@ async function search() {
     const m1 = document.createElement('span'); m1.className = 'rt-main';
     m1.textContent = t('free', { c: sorted.length }) + ' · ' + plural(nights, 'night', 'nights');
     const m2 = document.createElement('span'); m2.className = 'rt-price';
-    m2.textContent = sorted[0].total == null ? t('on_request') : t('from_total', { p: eur(sorted[0].total) });
+    const cheapest = sorted[0];
+    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) });
     const sp = document.createElement('span'); sp.className = 'rt-sep'; sp.textContent = ' · ';
     tx.append(m1, sp, m2);
     title.appendChild(tx);
     box.appendChild(title);
 
-    box.appendChild(aptList(sorted, arrival, departure, guests, false));
+    if (PREFER && !sorted.some((a) => a.room === PREFER.room)) {
+      const pb = document.createElement('p'); pb.className = 'small pref-busy';
+      pb.textContent = t('pref_busy', { n: PREFER.name });
+      box.appendChild(pb);
+    }
+    box.appendChild(aptList(pinPreferred(sorted), arrival, departure, guests, false));
     if (data.combos && data.combos.length) box.appendChild(comboList(data.combos));
     r.appendChild(box);
     renderActions('free');
@@ -1000,7 +1022,7 @@ async function search() {
     if (data.alternatives.length) {
       const l = document.createElement('p'); l.className = 'small combo-intro';
       l.textContent = t(hasCombos ? 'alt_intro_single' : 'alt_intro');
-      box.append(l, aptList(data.alternatives, arrival, departure, guests, true));
+      box.append(l, aptList(pinPreferred(data.alternatives), arrival, departure, guests, true));
     }
     if (hasCombos) {
       // al getoond
@@ -1271,6 +1293,13 @@ function scheduleSearch() { if (!state.searched || APT_MODE) return; clearTimeou
 // Appartementpagina: ?apt=43535 of ?apt=dosen → geen personen, geen resultaten, direct naar dat appartement.
 const APT_MODE = (() => {
   const v = (new URLSearchParams(location.search).get('apt') || '').toLowerCase().trim();
+  if (!v) return null;
+  const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  return APARTMENTS.find((a) => a.room === v || norm(a.name) === norm(v)) || null;
+})();
+// Vanaf een appartementpagina: ?prefer=ankogel → gewone zoekresultaten, met dat appartement bovenaan.
+const PREFER = (() => {
+  const v = (new URLSearchParams(location.search).get('prefer') || '').toLowerCase().trim();
   if (!v) return null;
   const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
   return APARTMENTS.find((a) => a.room === v || norm(a.name) === norm(v)) || null;
