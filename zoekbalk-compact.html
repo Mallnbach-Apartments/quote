@@ -37,6 +37,7 @@
   /* Lettertype van mallnbach.com. Aanpassen kan hier, of met ?font=Naam in de link (Google Fonts-naam). */
   (function () {
     if (new URLSearchParams(location.search).get('popup')) document.documentElement.classList.add('popup');
+    if (new URLSearchParams(location.search).get('site') === 'nieuw') document.documentElement.classList.add('site-nieuw');
     var f = new URLSearchParams(location.search).get('font') || 'Poppins';
     f = f.replace(/[^A-Za-z0-9 ]/g, '').slice(0, 40) || 'Poppins';
     var l = document.createElement('link');
@@ -404,6 +405,32 @@
   html.popup .card .checks .check { min-height: 34px; padding: 3px 0; }
   html.popup .card h2 { font-size: 20px; }
   @media (max-width: 480px) { html.popup .card { padding: 18px 16px 20px; } }
+
+  /* Nieuwe website (?site=nieuw): hoeken en letterdikte zoals de knoppen op mallnbach.com */
+  html.site-nieuw .card, html.site-nieuw .field, html.site-nieuw .stepper-row, html.site-nieuw .search-btn,
+  html.site-nieuw .result, html.site-nieuw .summary, html.site-nieuw button, html.site-nieuw input,
+  html.site-nieuw select, html.site-nieuw textarea, html.site-nieuw .apt-book, html.site-nieuw .thumb,
+  html.site-nieuw .demo, html.site-nieuw .cal, html.site-nieuw .cal-nav { border-radius: 4px !important; }
+  html.site-nieuw .cal-day.in-range { border-radius: 0 !important; }
+  html.site-nieuw .cal-day.start { border-radius: 4px 0 0 4px !important; }
+  html.site-nieuw .cal-day.end { border-radius: 0 4px 4px 0 !important; }
+  html.site-nieuw .cal-day.start.end { border-radius: 4px !important; }
+  html.site-nieuw .grid3 .field, html.site-nieuw .grid3 .stepper-row, html.site-nieuw .card .grid3 .search-btn { border-radius: 4px !important; }
+  html.site-nieuw .dot, html.site-nieuw .sent-icon { border-radius: 999px !important; }
+  html.site-nieuw h2, html.site-nieuw .count, html.site-nieuw .price { font-weight: 600; }
+  html.site-nieuw .search-btn, html.site-nieuw .field label, html.site-nieuw .label, html.site-nieuw .result-title,
+  html.site-nieuw .more-btn, html.site-nieuw .apt-meta b, html.site-nieuw .apt-info strong, html.site-nieuw .apt-info .apt-dates,
+  html.site-nieuw .apt-price, html.site-nieuw .checks legend, html.site-nieuw button { font-weight: 500; }
+
+  /* Klikbare appartementnaam met foto */
+  .apt-name { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(34,30,32,0.35); text-underline-offset: 3px; }
+  .apt-name:hover, .apt-name[aria-expanded="true"] { text-decoration-color: currentColor; }
+  .apt-name:focus-visible { outline: 2px solid var(--red, #9E060E); outline-offset: 2px; border-radius: 2px; }
+  .apt-list li { flex-wrap: wrap; }
+  .apt-photo { flex: 1 0 100%; grid-column: 1 / -1; margin: 8px 0 4px; }
+  .apt-photo[hidden] { display: none; }
+  .apt-photo img { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
+  html.site-nieuw .apt-photo img, html.site-nieuw .btn, html.site-nieuw a.btn { border-radius: 4px !important; }
 </style>
 </head>
 <body>
@@ -554,7 +581,7 @@ const I18N = {
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     send_quote: 'Offerte aanvragen', send_wait: 'Op de wachtlijst zetten',
-    pref_tag: 'Jouw keuze', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
+    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
@@ -586,7 +613,7 @@ const I18N = {
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für Sie und senden Ihnen ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu Ihren Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfahren Sie es als Erste.',
     send_quote: 'Angebot anfragen', send_wait: 'Auf die Warteliste setzen',
-    pref_tag: 'Ihre Wahl', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
+    pref_tag: 'Ihre Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
@@ -618,7 +645,7 @@ const I18N = {
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     send_quote: 'Request a quote', send_wait: 'Join the waiting list',
-    pref_tag: 'Your choice', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
+    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
@@ -879,6 +906,17 @@ function pinPreferred(items) {
   return [items[i], ...items.slice(0, i), ...items.slice(i + 1)];
 }
 
+// Foto van een appartement tonen/verbergen onder de regel (los van de boekknop).
+function toggleAptPhoto(li, a, btn) {
+  let fig = li.querySelector('.apt-photo');
+  if (fig) { const open = fig.hidden; fig.hidden = !open; btn.setAttribute('aria-expanded', String(open)); return; }
+  fig = document.createElement('figure'); fig.className = 'apt-photo';
+  const img = document.createElement('img');
+  img.src = 'img/apt/' + a.room + '.jpg'; img.alt = t('photo_alt', { n: a.name }); img.loading = 'lazy';
+  fig.appendChild(img); li.appendChild(fig);
+  btn.setAttribute('aria-expanded', 'true');
+}
+
 function aptList(items, arrival, departure, guests, showDates) {
   const wrap = document.createDocumentFragment();
   const ul = document.createElement('ul');
@@ -893,7 +931,12 @@ function aptList(items, arrival, departure, guests, showDates) {
     const info = document.createElement('div'); info.className = 'apt-info';
     const n = document.createElement('strong'); const pre = document.createElement('span'); pre.className = 'apt-pre';
     pre.textContent = t('apt', { n: '' }).trim() + ' ';
-    n.append(pre, a.name);
+    const nb = document.createElement('button');
+    nb.type = 'button'; nb.className = 'apt-name'; nb.textContent = a.name;
+    nb.setAttribute('aria-expanded', 'false');
+    nb.title = t('photo_show', { n: a.name });
+    nb.addEventListener('click', () => toggleAptPhoto(li, a, nb));
+    n.append(pre, nb);
     if (isPref) { const tag = document.createElement('span'); tag.className = 'pref-tag'; tag.textContent = t('pref_tag'); n.append(' ', tag); }
     const g = document.createElement('span'); g.className = 'apt-meta';
     g.textContent = a.max ? t('upto', { n: a.max }) : '';
