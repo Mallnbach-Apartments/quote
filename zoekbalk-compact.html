@@ -435,8 +435,9 @@
 
   /* ---------- Nieuwe website: horizontale balk in lichtgrijs, naar voorbeeld van chaletwk.com ---------- */
   .bar-title { display: none; }
-  html.site-nieuw .card { background: rgba(245, 244, 243, 0.97); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.2); }
-  html.site-nieuw .field, html.site-nieuw .stepper-row { background: #E8E5E3; border-color: transparent; }
+  html.site-nieuw .card { background: rgba(245, 244, 243, 0.55); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.18); }
+  html.site-nieuw .card:has(#result:not(:empty)), html.site-nieuw .card:has(#view-quote:not([hidden])), html.site-nieuw .card:has(#view-sent:not([hidden])) { background: rgba(245, 244, 243, 0.97); }
+  html.site-nieuw .field, html.site-nieuw .stepper-row { background: rgba(244, 242, 241, 0.92); border-color: transparent; }
   html.site-nieuw .field:focus-within, html.site-nieuw .field.active { background: #FFFFFF; border-color: var(--accent); }
   html.site-nieuw .round { border-color: transparent; background: transparent; }
   html.site-nieuw .round:hover:not(:disabled) { background: rgba(34, 30, 32, 0.08); }
@@ -449,14 +450,14 @@
   @container (min-width: 760px) {
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card { padding: 14px 18px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 {
-      grid-template-columns: minmax(120px, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
+      grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .bar-title {
       display: block; margin: 0; align-self: center; padding-right: 8px;
-      font-size: 21px; font-weight: 400; line-height: 1.2; letter-spacing: -0.005em; color: var(--ink);
+      font-size: 16px; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--ink);
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field { padding: 8px 14px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field { padding: 6px 14px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .date-btn { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { padding: 4px 8px 4px 14px; gap: 10px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { padding: 0 30px; }
@@ -471,7 +472,7 @@
     <div style="display:flex;flex-direction:column;gap:12px">
       <h2 id="plan-title" class="sr-only" data-i18n="title_sr">Beschikbaarheid zoeken</h2>
       <div class="grid3">
-        <p class="bar-title" data-i18n="bar_title" aria-hidden="true">Boek je appartement</p>
+        <p class="bar-title" data-i18n="bar_title" aria-hidden="true">Boek je vakantie</p>
         <div class="field">
           <label for="arrival-btn" data-i18n="arrival">Aankomst</label>
           <input id="arrival" type="hidden"><button type="button" class="date-btn" id="arrival-btn" aria-haspopup="dialog"></button>
@@ -599,7 +600,7 @@ CONFIG.bookingLanguage = LANG;
 
 const I18N = {
   nl: {
-    title_sr: 'Beschikbaarheid zoeken', bar_title: 'Boek je appartement', arrival: 'Aankomst', departure: 'Vertrek', guests_short: 'Pers.',
+    title_sr: 'Beschikbaarheid zoeken', bar_title: 'Boek je vakantie', arrival: 'Aankomst', departure: 'Vertrek', guests_short: 'Pers.',
     guests_less: 'Minder personen', guests_more: 'Meer personen', search: 'Zoeken',
     footnote: 'Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).',
     back: 'Terug naar beschikbaarheid', period: 'Jouw gewenste periode', possible: 'Wat is voor jou mogelijk?',
@@ -631,7 +632,7 @@ const I18N = {
     send_fail: 'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar {e}.'
   },
   de: {
-    title_sr: 'Verfügbarkeit suchen', bar_title: 'Buche dein Apartment', arrival: 'Anreise', departure: 'Abreise', guests_short: 'Pers.',
+    title_sr: 'Verfügbarkeit suchen', bar_title: 'Buche deinen Urlaub', arrival: 'Anreise', departure: 'Abreise', guests_short: 'Pers.',
     guests_less: 'Weniger Personen', guests_more: 'Mehr Personen', search: 'Suchen',
     footnote: 'Preise inkl. Endreinigung, Schadensversicherung und Kurtaxe (€ 4,50 pro Person und Nacht).',
     back: 'Zurück zur Verfügbarkeit', period: 'Dein Wunschzeitraum', possible: 'Was ist für dich möglich?',
@@ -663,7 +664,7 @@ const I18N = {
     send_fail: 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es erneut oder schreib an {e}.'
   },
   en: {
-    title_sr: 'Check availability', bar_title: 'Book your apartment', arrival: 'Arrival', departure: 'Departure', guests_short: 'Guests',
+    title_sr: 'Check availability', bar_title: 'Book your holiday', arrival: 'Arrival', departure: 'Departure', guests_short: 'Guests',
     guests_less: 'Fewer guests', guests_more: 'More guests', search: 'Search',
     footnote: 'Prices include cleaning, damage insurance and tourist tax (€4.50 per person per night).',
     back: 'Back to availability', period: 'Your preferred dates', possible: 'What works for you?',
