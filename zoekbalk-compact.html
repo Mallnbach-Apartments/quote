@@ -436,7 +436,7 @@
   /* ---------- Nieuwe website: horizontale balk in lichtgrijs, naar voorbeeld van chaletwk.com ---------- */
   .bar-title { display: none; }
   html.site-nieuw .card { background: rgba(245, 244, 243, 0.55); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.18); }
-  html.site-nieuw .card:has(#result:not(:empty)), html.site-nieuw .card:has(#view-quote:not([hidden])), html.site-nieuw .card:has(#view-sent:not([hidden])) { background: rgba(245, 244, 243, 0.8); }
+  html.site-nieuw .card:has(#result:not(:empty)), html.site-nieuw .card:has(#view-quote:not([hidden])), html.site-nieuw .card:has(#view-sent:not([hidden])) { background: rgba(245, 244, 243, 0.55); }
   html.site-nieuw .field, html.site-nieuw .stepper-row { background: rgba(244, 242, 241, 0.92); border-color: transparent; }
   html.site-nieuw .field:focus-within, html.site-nieuw .field.active { background: #FFFFFF; border-color: var(--accent); }
   html.site-nieuw .round { border-color: transparent; background: transparent; }
@@ -450,7 +450,7 @@
   @container (min-width: 760px) {
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card { padding: 14px 18px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 {
-      grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
+      grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .bar-title {
       display: block; margin: 0; align-self: center; padding-right: 8px;
@@ -462,6 +462,17 @@
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { padding: 4px 8px 4px 14px; gap: 10px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { padding: 0 30px; }
   }
+
+  /* Los staande tekst (kop, vinkjes, toestemming, voetnoot) op dezelfde lichte vlakken als de velden, zodat de kaart even doorzichtig kan zijn als de balk. */
+  html.site-nieuw .q-head, html.site-nieuw #view-quote .checks, html.site-nieuw #view-quote .check.consent,
+  html.site-nieuw #view-quote .link-btn, html.site-nieuw #view-sent .sent, html.site-nieuw #footnote:not([hidden]) {
+    background: rgba(244, 242, 241, 0.92); border-radius: 4px; padding: 10px 14px;
+  }
+  html.site-nieuw #view-quote .link-btn { padding: 4px 14px; min-height: 36px; align-self: flex-start; }
+  html.site-nieuw #footnote:not([hidden]) { padding: 6px 14px; }
+  html.site-nieuw #view-quote .check.consent { align-items: center; }
+  html.site-nieuw #view-quote .checks legend { float: left; width: 100%; margin: 0 0 6px; }
+  html.site-nieuw #view-quote .checks legend + .check { clear: both; }
 </style>
 </head>
 <body>
@@ -503,7 +514,7 @@
   <section id="view-quote" aria-labelledby="quote-title" hidden>
     <div style="display:flex;flex-direction:column;gap:16px">
       <button type="button" class="link-btn" id="back-btn"><span aria-hidden="true">‹</span> <span data-i18n="back">Terug naar beschikbaarheid</span></button>
-      <div>
+      <div class="q-head">
         <h2 id="quote-title">Vrijblijvende offerte</h2>
         <p class="lead" id="quote-lead">Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.</p>
       </div>
