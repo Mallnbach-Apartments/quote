@@ -20,7 +20,8 @@ document.addEventListener('click', function (e) {
   var ov = null, fr = null, last = null;
   function build() {
     ov = document.createElement('div'); ov.className = 'mb-ov'; ov.hidden = true;
-    ov.innerHTML = '<div class="mb-box" role="dialog" aria-modal="true" aria-label="Boeken en aanvragen"><button type="button" class="mb-x" aria-label="Sluiten">&times;</button><iframe title="Boeken en aanvragen"></iframe></div>';
+    var de = document.documentElement.lang === 'de', lb = de ? 'Buchen und anfragen' : 'Boeken en aanvragen', cl = de ? 'Schließen' : 'Sluiten';
+    ov.innerHTML = '<div class="mb-box" role="dialog" aria-modal="true" aria-label="' + lb + '"><button type="button" class="mb-x" aria-label="' + cl + '">&times;</button><iframe title="' + lb + '"></iframe></div>';
     document.body.appendChild(ov); fr = ov.querySelector('iframe');
     ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.mb-x')) close(); });
   }
