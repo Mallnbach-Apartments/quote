@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -55,7 +68,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Bel ons: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/de/faciliteiten/" style="color: #6E6769; text-decoration: none">DE</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=nl&amp;site=nieuw&amp;view=quote" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">AANVRAAG</a>
@@ -111,22 +124,22 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 96px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 56px 32px">
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Buitenkeuken met pizza-houtoven" decoding="async" loading="lazy" src="/quote/test-website/img/0b1764575e78e4d584fecb2cc5a38bdc.webp" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Buitenkeuken met pizza-houtoven" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/0b1764575e78e4d584fecb2cc5a38bdc.webp" srcset="/quote/test-website/img/w/0b1764575e78e4d584fecb2cc5a38bdc-640.webp 640w, /quote/test-website/img/w/0b1764575e78e4d584fecb2cc5a38bdc-1280.webp 1280w, /quote/test-website/img/0b1764575e78e4d584fecb2cc5a38bdc.webp 1758w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Culinaire avond</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Diverse keren per week eten we samen in de buitenkeuken: burgers van de grill of pizza uit de houtoven. In de winter met heaters, en als het weer het toelaat brandt het kampvuur.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/3087eeefcb1da691f1e24867e6583fd0.webp" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/3087eeefcb1da691f1e24867e6583fd0.webp" srcset="/quote/test-website/img/w/3087eeefcb1da691f1e24867e6583fd0-640.webp 640w, /quote/test-website/img/w/3087eeefcb1da691f1e24867e6583fd0-1280.webp 1280w, /quote/test-website/img/3087eeefcb1da691f1e24867e6583fd0.webp 1440w" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Bergrivier</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Direct langs de tuin stroomt een riviertje met helder bergwater. Heerlijk om in de zomer af te koelen, te spelen of een boek te lezen op het bankje aan het water.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Samen eten aan de lange tafel" decoding="async" loading="lazy" src="/quote/test-website/img/e235a337618ec6b28776177e571c98b0.webp" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Samen eten aan de lange tafel" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/e235a337618ec6b28776177e571c98b0.webp" srcset="/quote/test-website/img/w/e235a337618ec6b28776177e571c98b0-640.webp 640w, /quote/test-website/img/w/e235a337618ec6b28776177e571c98b0-1280.webp 1280w, /quote/test-website/img/e235a337618ec6b28776177e571c98b0.webp 1440w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Regionaal eten</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">We werken zoveel mogelijk met regionale producten: burgers van vlees uit de buurt en pizzadeeg van regionaal meel. Ook het ontbijt bestaat uit streekproducten en zelfgemaakte lekkernijen.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Tuin met hangmatten" decoding="async" loading="lazy" src="/quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Tuin met hangmatten" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp" srcset="/quote/test-website/img/w/7d3638f51e182f8c2e62b1a197ab5885-640.webp 640w, /quote/test-website/img/w/7d3638f51e182f8c2e62b1a197ab5885-1280.webp 1280w, /quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp 1920w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Tuin</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">De grote tuin is een verlengstuk van je appartement. Perfect voor een ontbijt, lunch of diner buiten, naast de eigen buitenruimte die elk appartement al heeft.</p>
 </article>
@@ -141,7 +154,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">In de grote tuin staan verschillende speeltoestellen, een trampoline en spellen. Vanuit de meeste appartementen heb je goed zicht op de tuin.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/a5eec1245cfc4ded61c791e7298e2b52.png" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/a5eec1245cfc4ded61c791e7298e2b52.png" srcset="/quote/test-website/img/w/a5eec1245cfc4ded61c791e7298e2b52-640.webp 640w, /quote/test-website/img/a5eec1245cfc4ded61c791e7298e2b52.png 986w" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Skiruimte</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">In de skiruimte berg je je ski-uitrusting op. Met de schoenverwarmers zijn je skischoenen de volgende ochtend weer droog en warm.</p>
 </article>
@@ -151,7 +164,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Op aanvraag zorgen we voor een kinderstoel, kinderbestek en een kinderbedje.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/44d1754f33181fa701675bd1161e3b06.jpg" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/44d1754f33181fa701675bd1161e3b06.jpg" srcset="/quote/test-website/img/w/44d1754f33181fa701675bd1161e3b06-640.webp 640w, /quote/test-website/img/44d1754f33181fa701675bd1161e3b06.jpg 1179w" style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Laadpaal</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">In overleg laad je je elektrische auto op bij onze laadpalen, grotendeels met duurzaam opgewekte stroom. Je betaalt per verbruikte kWh.</p>
 </article>
@@ -161,22 +174,22 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">In en rond het huis, ook in alle appartementen, heb je gratis wifi.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Handdoeken klaar bij aankomst" decoding="async" loading="lazy" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Handdoeken klaar bij aankomst" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" srcset="/quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-640.webp 640w, /quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-1280.webp 1280w, /quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp 2400w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Klaar bij aankomst</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">De bedden zijn opgemaakt en handdoeken, pantoffels en zeepjes liggen klaar. Met het startpakket voel je je meteen thuis.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Alpine Pearls Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/492d8c27f169c37a01f38856c90dcf32.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Alpine Pearls Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/492d8c27f169c37a01f38856c90dcf32.jpg" srcset="/quote/test-website/img/w/492d8c27f169c37a01f38856c90dcf32-640.webp 640w, /quote/test-website/img/492d8c27f169c37a01f38856c90dcf32.jpg 1024w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Alpine Pearls</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Mallnitz is een Alpine Pearls-dorp: autovrij op vakantie in Nationaal Park Hohe Tauern. Met gratis shuttle naar het station, gratis skibussen, gratis loipes, begeleide sneeuwschoenwandelingen en korting op e-bikehuur.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Ontbijtmand met lokale en huisgemaakte producten" decoding="async" loading="lazy" src="/quote/test-website/img/ontbijtmand-lokale-producten-mallnbach.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Ontbijtmand met lokale en huisgemaakte producten" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/ontbijtmand-lokale-producten-mallnbach.jpg" srcset="/quote/test-website/img/w/ontbijtmand-lokale-producten-mallnbach-640.webp 640w, /quote/test-website/img/ontbijtmand-lokale-producten-mallnbach.jpg 1200w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Ontbijt</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Begin de dag zonder zorgen met een ontbijt van lokale en huisgemaakte producten. Vraag ons naar de mogelijkheden; in appartement Büro is het ontbijt inbegrepen.</p>
 </article>
 <article style="display: flex; flex-direction: column; gap: 16px">
-<img alt="Sneeuwschoenwandeling met een ranger in Nationaal Park Hohe Tauern" decoding="async" loading="lazy" src="/quote/test-website/img/sneeuwschoenwandelen-hohe-tauern.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
+<img alt="Sneeuwschoenwandeling met een ranger in Nationaal Park Hohe Tauern" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/sneeuwschoenwandelen-hohe-tauern.jpg" srcset="/quote/test-website/img/w/sneeuwschoenwandelen-hohe-tauern-640.webp 640w, /quote/test-website/img/sneeuwschoenwandelen-hohe-tauern.jpg 1200w" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px"/>
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Wandelen met een ranger</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #45403F">Ga gratis mee op een wandeling met een ranger van Nationaal Park Hohe Tauern: in de zomer langs alpenweides en beken, in de winter op sneeuwschoenen door het stille dal.</p>
 </article>

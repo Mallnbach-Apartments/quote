@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -55,7 +68,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Bel ons: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/de/appartementen-in-karinthie-oostenrijk/" style="color: #6E6769; text-decoration: none">DE</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=nl&amp;site=nieuw&amp;view=quote" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">AANVRAAG</a>
@@ -102,8 +115,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section style="position: relative; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
-<img alt="Woonkamer met groot raam en uitzicht op de bergen" decoding="async" loading="lazy" src="/quote/test-website/img/9d79ac8f6e52b48145e458cd1bdaf523.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block"/>
+<section class="hero-foto" style="position: relative; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
+<img alt="Woonkamer met groot raam en uitzicht op de bergen" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/9d79ac8f6e52b48145e458cd1bdaf523.jpg" srcset="/quote/test-website/img/w/9d79ac8f6e52b48145e458cd1bdaf523-640.webp 640w, /quote/test-website/img/w/9d79ac8f6e52b48145e458cd1bdaf523-1280.webp 1280w, /quote/test-website/img/9d79ac8f6e52b48145e458cd1bdaf523.jpg 2400w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 0%, rgba(34,30,32,0) 25%, rgba(34,30,32,0) 45%, rgba(34,30,32,0.72) 100%); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <div style="color: #FFFFFF; max-width: 760px">
@@ -129,13 +142,13 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #CFC8C4">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" src="/quote/test-website/img/1eb4f633cf674ad94620db40e8e8f2df.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/1eb4f633cf674ad94620db40e8e8f2df.webp" srcset="/quote/test-website/img/w/1eb4f633cf674ad94620db40e8e8f2df-640.webp 640w, /quote/test-website/img/w/1eb4f633cf674ad94620db40e8e8f2df-1280.webp 1280w, /quote/test-website/img/1eb4f633cf674ad94620db40e8e8f2df.webp 1440w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" src="/quote/test-website/img/befd226db0a2b69314ca474b1e2ce466.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/befd226db0a2b69314ca474b1e2ce466.webp" srcset="/quote/test-website/img/w/befd226db0a2b69314ca474b1e2ce466-640.webp 640w, /quote/test-website/img/w/befd226db0a2b69314ca474b1e2ce466-1280.webp 1280w, /quote/test-website/img/befd226db0a2b69314ca474b1e2ce466.webp 2400w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" src="/quote/test-website/img/0c070735efd10fbaa925ca1ff862892d.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Häusler Alm" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/0c070735efd10fbaa925ca1ff862892d.webp" srcset="/quote/test-website/img/w/0c070735efd10fbaa925ca1ff862892d-640.webp 640w, /quote/test-website/img/w/0c070735efd10fbaa925ca1ff862892d-1280.webp 1280w, /quote/test-website/img/0c070735efd10fbaa925ca1ff862892d.webp 1440w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 </div>
 <a aria-label="Bekijk appartement Häusler Alm" href="/quote/test-website/appartement-hausler-alm/" style="position: absolute; inset: 0; z-index: 1; display: block; text-decoration: none">
@@ -159,7 +172,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #D6CFCB">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Woonkamer van Appartement Am Bach" decoding="async" loading="lazy" src="/quote/test-website/img/5e25616a9be55b470579973a3b64e524.jpg" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Woonkamer van Appartement Am Bach" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/5e25616a9be55b470579973a3b64e524.jpg" srcset="/quote/test-website/img/w/5e25616a9be55b470579973a3b64e524-640.webp 640w, /quote/test-website/img/w/5e25616a9be55b470579973a3b64e524-1280.webp 1280w, /quote/test-website/img/5e25616a9be55b470579973a3b64e524.jpg 1920w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #D6CFCB; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Am Bach, woonkamer</div>
@@ -189,13 +202,13 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #C9C2BE">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Ankogel" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" srcset="/quote/test-website/img/w/12698a64ee4831beb8c86966ca1c0d7a-640.webp 640w, /quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg 1000w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Ankogel" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg" srcset="/quote/test-website/img/w/44d94fa8f67e77d9a3697290cf27f748-640.webp 640w, /quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg 1000w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/922196f681bc49ff19daed88240450d4.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Ankogel" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/922196f681bc49ff19daed88240450d4.webp" srcset="/quote/test-website/img/w/922196f681bc49ff19daed88240450d4-640.webp 640w, /quote/test-website/img/w/922196f681bc49ff19daed88240450d4-1280.webp 1280w, /quote/test-website/img/922196f681bc49ff19daed88240450d4.webp 2400w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 </div>
 <a aria-label="Bekijk appartement Ankogel" href="/quote/test-website/appartement-ankogel/" style="position: absolute; inset: 0; z-index: 1; display: block; text-decoration: none">
@@ -219,7 +232,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #D3CCC8">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Stappitz" decoding="async" loading="lazy" src="/quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Stappitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp" srcset="/quote/test-website/img/w/f8bd9f21ca2da719a4c046dc3059afdc-640.webp 640w, /quote/test-website/img/w/f8bd9f21ca2da719a4c046dc3059afdc-1280.webp 1280w, /quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp 1920w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #D3CCC8; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Stappitz, woonkamer</div>
@@ -249,7 +262,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #CFC8C4">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Alm Blick" decoding="async" loading="lazy" src="/quote/test-website/img/93dd6034c8e6db14213b353df6c73ab0.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Alm Blick" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/93dd6034c8e6db14213b353df6c73ab0.webp" srcset="/quote/test-website/img/w/93dd6034c8e6db14213b353df6c73ab0-640.webp 640w, /quote/test-website/img/w/93dd6034c8e6db14213b353df6c73ab0-1280.webp 1280w, /quote/test-website/img/93dd6034c8e6db14213b353df6c73ab0.webp 1920w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #CFC8C4; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Alm Blick, woonkamer</div>
@@ -279,7 +292,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #D6CFCB">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Dosen" decoding="async" loading="lazy" src="/quote/test-website/img/d0fc1aa2aad756533cc25ea0f39354f5.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Dosen" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/d0fc1aa2aad756533cc25ea0f39354f5.webp" srcset="/quote/test-website/img/w/d0fc1aa2aad756533cc25ea0f39354f5-640.webp 640w, /quote/test-website/img/w/d0fc1aa2aad756533cc25ea0f39354f5-1280.webp 1280w, /quote/test-website/img/d0fc1aa2aad756533cc25ea0f39354f5.webp 1440w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #D6CFCB; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Dosen, woonkamer</div>
@@ -309,7 +322,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #C9C2BE">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Büro" decoding="async" loading="lazy" src="/quote/test-website/img/f0e0dbeb28b9cb229787498b5c0c86d7.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Büro" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/f0e0dbeb28b9cb229787498b5c0c86d7.webp" srcset="/quote/test-website/img/w/f0e0dbeb28b9cb229787498b5c0c86d7-640.webp 640w, /quote/test-website/img/w/f0e0dbeb28b9cb229787498b5c0c86d7-1280.webp 1280w, /quote/test-website/img/f0e0dbeb28b9cb229787498b5c0c86d7.webp 2400w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #C9C2BE; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Büro, woonkamer</div>
@@ -339,7 +352,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div data-slider="" style="position: relative; height: 480px; border-radius: 6px; overflow: hidden; background: #D3CCC8">
 <div data-track="" style="position: absolute; inset: 0; display: flex; transition: transform 0.4s ease; transform: translateX(0)">
 <div style="flex: 0 0 100%; height: 100%; position: relative">
-<img alt="Appartement Säuleck" decoding="async" loading="lazy" src="/quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
+<img alt="Appartement Säuleck" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp" srcset="/quote/test-website/img/w/0ae30e1ba16019d0f8da90ff2cd0b139-640.webp 640w, /quote/test-website/img/w/0ae30e1ba16019d0f8da90ff2cd0b139-1280.webp 1280w, /quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp 1440w" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover"/>
 </div>
 <div style="flex: 0 0 100%; height: 100%; position: relative">
 <div data-picture-slot="" style="position: absolute; inset: 0; background: #D3CCC8; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px 16px 16px 16px; box-sizing: border-box; color: #45403F; font-size: 13px">Foto · Säuleck, woonkamer</div>
@@ -379,19 +392,19 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; height: 440px; border-radius: 6px; overflow: hidden; background: #D6CFCB">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" srcset="/quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-640.webp 640w, /quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-1280.webp 1280w, /quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp 2400w" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
 </div>
 <figcaption style="font-size: 15px; color: #45403F"><b style="font-weight: 500; color: #221E20">Handdoeken</b> · dik en zacht, klaar bij aankomst</figcaption>
 </figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; height: 440px; border-radius: 6px; overflow: hidden; background: #CFC8C4">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/3536f7da876a6d3d41c441fb1e82c3a5.webp" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/3536f7da876a6d3d41c441fb1e82c3a5.webp" srcset="/quote/test-website/img/w/3536f7da876a6d3d41c441fb1e82c3a5-640.webp 640w, /quote/test-website/img/w/3536f7da876a6d3d41c441fb1e82c3a5-1280.webp 1280w, /quote/test-website/img/3536f7da876a6d3d41c441fb1e82c3a5.webp 2400w" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
 </div>
 <figcaption style="font-size: 15px; color: #45403F"><b style="font-weight: 500; color: #221E20">Pantoffels</b> · warm na een dag op de piste</figcaption>
 </figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; height: 440px; border-radius: 6px; overflow: hidden; background: #D3CCC8">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/e3b833bc33ef3a01a2369f5a7838bdae.webp" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/e3b833bc33ef3a01a2369f5a7838bdae.webp" srcset="/quote/test-website/img/w/e3b833bc33ef3a01a2369f5a7838bdae-640.webp 640w, /quote/test-website/img/w/e3b833bc33ef3a01a2369f5a7838bdae-1280.webp 1280w, /quote/test-website/img/e3b833bc33ef3a01a2369f5a7838bdae.webp 1920w" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
 </div>
 <figcaption style="font-size: 15px; color: #45403F"><b style="font-weight: 500; color: #221E20">Zeepjes</b> · de verzorging die wij gebruiken</figcaption>
 </figure>
@@ -400,7 +413,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </section>
 <section style="background: #FFFFFF; border-top: 1px solid #E6E1DD; border-bottom: 1px solid #E6E1DD">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 48px 72px; align-items: center">
-<img alt="Uitzicht op de besneeuwde bergen" decoding="async" loading="lazy" src="/quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Uitzicht op de besneeuwde bergen" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg" srcset="/quote/test-website/img/w/3c1e2036537f47b780599a53b9eaba2d-640.webp 640w, /quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg 1000w" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block"/>
 <div style="display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Altijd inbegrepen</p>
 <h2 style="margin: 0; font-size: 38px; font-weight: 500; line-height: 1.15">In elk appartement</h2>

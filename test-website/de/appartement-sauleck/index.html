@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -57,7 +70,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Ruf uns an: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/appartement-sauleck/" hreflang="nl" style="color: #6E6769; text-decoration: none">NL</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=de&amp;site=nieuw&amp;view=quote&amp;apt=sauleck" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">ANFRAGE</a>
@@ -104,8 +117,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section style="position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
-<img alt="Apartment Säuleck" decoding="async" loading="lazy" src="/quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
+<section class="hero-foto" style="position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
+<img alt="Apartment Säuleck" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp" srcset="/quote/test-website/img/w/0ae30e1ba16019d0f8da90ff2cd0b139-640.webp 640w, /quote/test-website/img/w/0ae30e1ba16019d0f8da90ff2cd0b139-1280.webp 1280w, /quote/test-website/img/0ae30e1ba16019d0f8da90ff2cd0b139.webp 1440w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 30%, rgba(34,30,32,0.75) 100%); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 200px 32px 56px; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
 <h1 style="margin: 0; font-size: clamp(36px, 6vw, 66px); font-weight: 600; line-height: 1.03; letter-spacing: -0.015em">Apartment Säuleck</h1>
@@ -116,22 +129,22 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 0">
 <div class="fotos fotos-top" style="display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 14px">
-<img alt="Sitzecke mit zwei Loungesesseln und Schaffellen im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-loungestoelen.jpg" style="grid-row: span 2; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Küche mit Holzesstisch am Fenster im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-keuken-en-eettafel.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Schlafzimmer mit Boxspringbett und Stimmungsbeleuchtung im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-boxspring.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Bad mit begehbarer Dusche und Waschtisch aus Holz im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-badkamer-inloopdouche.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Fassade von Mallnbach mit Terrassen unter der Pergola und dem Garten" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-sauleck-mallnitz-terrassen-aan-de-tuin.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Sitzecke mit zwei Loungesesseln und Schaffellen im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-loungestoelen.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-zithoek-loungestoelen-640.webp 640w, /quote/test-website/img/w/appartement-saeuleck-mallnitz-zithoek-loungestoelen-1280.webp 1280w, /quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-loungestoelen.jpg 1440w" style="grid-row: span 2; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Küche mit Holzesstisch am Fenster im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-keuken-en-eettafel.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-keuken-en-eettafel-640.webp 640w, /quote/test-website/img/appartement-saeuleck-mallnitz-keuken-en-eettafel.jpg 1024w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Schlafzimmer mit Boxspringbett und Stimmungsbeleuchtung im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-boxspring.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-slaapkamer-boxspring-640.webp 640w, /quote/test-website/img/w/appartement-saeuleck-mallnitz-slaapkamer-boxspring-1280.webp 1280w, /quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-boxspring.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Bad mit begehbarer Dusche und Waschtisch aus Holz im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-badkamer-inloopdouche.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-badkamer-inloopdouche-640.webp 640w, /quote/test-website/img/appartement-saeuleck-mallnitz-badkamer-inloopdouche.jpg 1024w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Fassade von Mallnbach mit Terrassen unter der Pergola und dem Garten" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-sauleck-mallnitz-terrassen-aan-de-tuin.jpg" srcset="/quote/test-website/img/w/appartement-sauleck-mallnitz-terrassen-aan-de-tuin-640.webp 640w, /quote/test-website/img/w/appartement-sauleck-mallnitz-terrassen-aan-de-tuin-1280.webp 1280w, /quote/test-website/img/appartement-sauleck-mallnitz-terrassen-aan-de-tuin.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
 </div>
 </div>
 </section>
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px 32px 0">
 <div class="fotos fotos-vol" style="display: flex; flex-wrap: wrap; gap: 14px">
-<img alt="Eigene Terrasse des Säuleck mit Sonnenschirm, Tisch und Blumen" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-sauleck-mallnitz-terras.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Picknicktisch im Garten mit Blick auf die Berge von Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/mallnbach-tuin-mallnitz-picknicktafel-buitenkeuken.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Blumentöpfe auf einem alten Holzschlitten am Eingang" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-sauleck-mallnitz-bloemen-bij-de-entree.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Sitzecke mit Holzwand und Durchblick ins Schlafzimmer im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-en-slaapkamer.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Schlafzimmer mit Boxspringbett und Sitzecke mit Loungesesseln im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-en-zithoek.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Eigene Terrasse des Säuleck mit Sonnenschirm, Tisch und Blumen" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-sauleck-mallnitz-terras.jpg" srcset="/quote/test-website/img/w/appartement-sauleck-mallnitz-terras-640.webp 640w, /quote/test-website/img/w/appartement-sauleck-mallnitz-terras-1280.webp 1280w, /quote/test-website/img/appartement-sauleck-mallnitz-terras.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Picknicktisch im Garten mit Blick auf die Berge von Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/mallnbach-tuin-mallnitz-picknicktafel-buitenkeuken.jpg" srcset="/quote/test-website/img/w/mallnbach-tuin-mallnitz-picknicktafel-buitenkeuken-640.webp 640w, /quote/test-website/img/w/mallnbach-tuin-mallnitz-picknicktafel-buitenkeuken-1280.webp 1280w, /quote/test-website/img/mallnbach-tuin-mallnitz-picknicktafel-buitenkeuken.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Blumentöpfe auf einem alten Holzschlitten am Eingang" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-sauleck-mallnitz-bloemen-bij-de-entree.jpg" srcset="/quote/test-website/img/w/appartement-sauleck-mallnitz-bloemen-bij-de-entree-640.webp 640w, /quote/test-website/img/w/appartement-sauleck-mallnitz-bloemen-bij-de-entree-1280.webp 1280w, /quote/test-website/img/appartement-sauleck-mallnitz-bloemen-bij-de-entree.jpg 2000w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Sitzecke mit Holzwand und Durchblick ins Schlafzimmer im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-en-slaapkamer.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-zithoek-en-slaapkamer-640.webp 640w, /quote/test-website/img/w/appartement-saeuleck-mallnitz-zithoek-en-slaapkamer-1280.webp 1280w, /quote/test-website/img/appartement-saeuleck-mallnitz-zithoek-en-slaapkamer.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Schlafzimmer mit Boxspringbett und Sitzecke mit Loungesesseln im Apartment Säuleck in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-en-zithoek.jpg" srcset="/quote/test-website/img/w/appartement-saeuleck-mallnitz-slaapkamer-en-zithoek-640.webp 640w, /quote/test-website/img/w/appartement-saeuleck-mallnitz-slaapkamer-en-zithoek-1280.webp 1280w, /quote/test-website/img/appartement-saeuleck-mallnitz-slaapkamer-en-zithoek.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
 </div>
 </div>
 </section>
@@ -160,7 +173,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Grundriss</h3>
-<img alt="Gezeichneter Grundriss des Apartments Säuleck in Mallnitz mit Wohnzimmer, Schlafecke, Küche, Bad und Terrasse" class="plattegrond" decoding="async" loading="lazy" src="/quote/test-website/img/getekende-plattegrond-van-appartement-sauleck-in-mallnitz-met-woonkame.png" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #E6E1DD; border-radius: 6px; padding: 20px; box-sizing: border-box"/>
+<img alt="Gezeichneter Grundriss des Apartments Säuleck in Mallnitz mit Wohnzimmer, Schlafecke, Küche, Bad und Terrasse" class="plattegrond" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/getekende-plattegrond-van-appartement-sauleck-in-mallnitz-met-woonkame.png" srcset="/quote/test-website/img/w/getekende-plattegrond-van-appartement-sauleck-in-mallnitz-met-woonkame-640.webp 640w, /quote/test-website/img/getekende-plattegrond-van-appartement-sauleck-in-mallnitz-met-woonkame.png 1200w" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #E6E1DD; border-radius: 6px; padding: 20px; box-sizing: border-box"/>
 </div>
 </div>
 </section>
@@ -196,7 +209,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </li>
 </ol>
 </div>
-<img alt="Weiche Handtücher bereit im Apartment" decoding="async" loading="lazy" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Weiche Handtücher bereit im Apartment" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" srcset="/quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-640.webp 640w, /quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-1280.webp 1280w, /quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp 2400w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 </div>
 </section>
 <section>
@@ -214,14 +227,14 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <span style="font-size: 13px; color: #F1E9E6; white-space: nowrap">ab <b style="font-weight: 500; font-size: 17px; color: #FFFFFF">€ 145</b></span>
 </span>
 </a><a href="/quote/test-website/de/appartement-am-bach/" style="position: relative; display: block; height: 360px; border-radius: 6px; overflow: hidden; text-decoration: none; background: #D6CFCB">
-<img alt="Apartment Am Bach" decoding="async" loading="lazy" src="/quote/test-website/img/1b52773714fa679e062bfef6f7628ffa.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
+<img alt="Apartment Am Bach" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/1b52773714fa679e062bfef6f7628ffa.webp" srcset="/quote/test-website/img/w/1b52773714fa679e062bfef6f7628ffa-640.webp 640w, /quote/test-website/img/w/1b52773714fa679e062bfef6f7628ffa-1280.webp 1280w, /quote/test-website/img/1b52773714fa679e062bfef6f7628ffa.webp 2400w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 40%, rgba(34,30,32,0.82) 100%); pointer-events: none"></div>
 <span style="position: absolute; left: 22px; right: 22px; bottom: 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
 <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 500; line-height: 1.1">Am Bach</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #F1E9E6"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="flex-shrink: 0" viewbox="0 0 24 24" width="16"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"></path><path d="M18.5 14.4c1.8.8 3 2.8 3 5.6"></path></svg>bis 5 Personen</span></span>
 <span style="font-size: 13px; color: #F1E9E6; white-space: nowrap">ab <b style="font-weight: 500; font-size: 17px; color: #FFFFFF">€ 125</b></span>
 </span>
 </a><a href="/quote/test-website/de/appartement-ankogel/" style="position: relative; display: block; height: 360px; border-radius: 6px; overflow: hidden; text-decoration: none; background: #C9C2BE">
-<img alt="Apartment Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
+<img alt="Apartment Ankogel" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" srcset="/quote/test-website/img/w/12698a64ee4831beb8c86966ca1c0d7a-640.webp 640w, /quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg 1000w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 40%, rgba(34,30,32,0.82) 100%); pointer-events: none"></div>
 <span style="position: absolute; left: 22px; right: 22px; bottom: 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
 <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 500; line-height: 1.1">Ankogel</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #F1E9E6"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="flex-shrink: 0" viewbox="0 0 24 24" width="16"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"></path><path d="M18.5 14.4c1.8.8 3 2.8 3 5.6"></path></svg>bis 4 Personen</span></span>

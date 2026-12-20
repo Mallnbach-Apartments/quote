@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -41,7 +54,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 @media (min-width: 400px){header>div:first-child>div:first-child>a>span:first-child{font-size:18px !important}header>div:first-child>div:last-child>span{gap:7px !important;font-size:11.5px !important}header>div:first-child>div:last-child>a:not(.hdr-tel){padding:11px 9px !important;font-size:11px !important}}
 @media (max-width: 370px){header>div:first-child{gap:4px !important}header>div:first-child>div{gap:4px !important}header>div:first-child>div:first-child>a>span:first-child{font-size:14.5px !important}header>div:first-child>div:first-child>a>span+span{font-size:6.5px !important}header>div:first-child>div:last-child>span{gap:4px !important;font-size:10px !important}header>div:first-child>div:last-child>a:not(.hdr-tel){padding:11px 6px !important;font-size:9.5px !important}}
 @media (max-width: 340px){header>div:first-child>div:last-child>span{display:none !important}}
-</style>
+@media (max-width:700px){.hero-beleving{background-image:url(/quote/test-website/img/w/buitenkeuken-kampvuur-mallnbach-winteravond-1280.webp) !important}}</style>
 <link href="https://www.mallnbach.com/mallnbach-apartments-beleving/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/mallnbach-apartments-beleving/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/mallnbach-apartments-beleving/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #221E20; background: #F6F4F1; line-height: 1.6; font-weight: 300">
@@ -56,7 +69,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Bel ons: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/de/mallnbach-apartments-beleving/" style="color: #6E6769; text-decoration: none">DE</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=nl&amp;site=nieuw&amp;view=quote" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">AANVRAAG</a>
@@ -103,7 +116,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section aria-label="Gasten rond het kampvuur bij de verlichte buitenkeuken van Mallnbach, met besneeuwde bergen in de schemering" class="hero-beleving" role="img" style="min-height: 560px; display: flex; align-items: flex-end">
+<section aria-label="Gasten rond het kampvuur bij de verlichte buitenkeuken van Mallnbach, met besneeuwde bergen in de schemering" class="hero-beleving hero-bg" role="img" style="min-height: 560px; display: flex; align-items: flex-end">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: 140px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-size: clamp(36px, 6vw, 66px); font-weight: 600; line-height: 1.03; letter-spacing: -0.015em; color: #FFFFFF; text-shadow: 0 2px 18px rgba(0,0,0,0.35)">Mallnbach beleving</h1>
 <p style="margin: 0; max-width: 760px; font-size: 18px; color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 12px rgba(0,0,0,0.5)">It's not just a holiday, it's an experience. Midden tussen de bergen en aan de rivier: voor rust en voor avontuur, in de zomer en in de winter.</p>
@@ -118,7 +131,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </section>
 <section id="ontmoet" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img alt="Gasten genieten van burgers aan de lange houten tafel in de buitenkeuken van Mallnbach" decoding="async" loading="lazy" src="/quote/test-website/img/gasten-genieten-van-burgers-aan-de-lange-houten-tafel-in-de-buitenkeuk.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Gasten genieten van burgers aan de lange houten tafel in de buitenkeuken van Mallnbach" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/gasten-genieten-van-burgers-aan-de-lange-houten-tafel-in-de-buitenkeuk.jpg" srcset="/quote/test-website/img/w/gasten-genieten-van-burgers-aan-de-lange-houten-tafel-in-de-buitenkeuk-640.webp 640w, /quote/test-website/img/gasten-genieten-van-burgers-aan-de-lange-houten-tafel-in-de-buitenkeuk.jpg 1086w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Ontmoet</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Samen aan tafel, samen bij het vuur</h2>
@@ -135,12 +148,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Mallnitz ligt in Nationaal Park Hohe Tauern, met eindeloos veel mogelijkheden om samen avonturen te beleven. Van wandelen, skiën of gewoon de natuur in en genieten van de rust en ruimte.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Wij geven je graag onze lokale tips om de mooiste plekjes te ontdekken. Met de Kärnten Card beleef je tal van uitjes voor jong en oud, gratis of met korting.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: rgb(158, 6, 14); flex-shrink: 0"></span>Lokale tips van Erik, Annemiek en Willem Jan</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: rgb(158, 6, 14); flex-shrink: 0"></span>Kärnten Card voor jong en oud (te koop bij het toeristenbureau)</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Mallnitz is een Alpine Pearls-dorp: duurzaam op vakantie, ook met de trein</li></ul>
 </div>
-<img alt="Wandelaars op een bergtop met uitzicht over de Hohe Tauern" decoding="async" loading="lazy" src="/quote/test-website/img/40f29a2e5b7d5350633f79e526d7854d.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; object-position: 0% 50%"/>
+<img alt="Wandelaars op een bergtop met uitzicht over de Hohe Tauern" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/40f29a2e5b7d5350633f79e526d7854d.jpg" srcset="/quote/test-website/img/w/40f29a2e5b7d5350633f79e526d7854d-640.webp 640w, /quote/test-website/img/w/40f29a2e5b7d5350633f79e526d7854d-1280.webp 1280w, /quote/test-website/img/40f29a2e5b7d5350633f79e526d7854d.jpg 1920w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; object-position: 0% 50%"/>
 </div>
 </section>
 <section id="ontspan" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img alt="Tuin met hangmatten en schommelbank, met de bergen op de achtergrond" decoding="async" loading="lazy" src="/quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Tuin met hangmatten en schommelbank, met de bergen op de achtergrond" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp" srcset="/quote/test-website/img/w/7d3638f51e182f8c2e62b1a197ab5885-640.webp 640w, /quote/test-website/img/w/7d3638f51e182f8c2e62b1a197ab5885-1280.webp 1280w, /quote/test-website/img/7d3638f51e182f8c2e62b1a197ab5885.webp 1920w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Ontspan</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Tot rust komen in de tuin of bij de rivier</h2>

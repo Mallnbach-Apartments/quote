@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -57,7 +70,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Bel ons: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/de/appartement-ankogel/" style="color: #6E6769; text-decoration: none">DE</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=nl&amp;site=nieuw&amp;view=quote&amp;apt=ankogel" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">AANVRAAG</a>
@@ -104,8 +117,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section style="position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
-<img alt="Appartement Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
+<section class="hero-foto" style="position: relative; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
+<img alt="Appartement Ankogel" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" srcset="/quote/test-website/img/w/12698a64ee4831beb8c86966ca1c0d7a-640.webp 640w, /quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg 1000w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 30%, rgba(34,30,32,0.75) 100%); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 200px 32px 56px; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
 <h1 style="margin: 0; font-size: clamp(36px, 6vw, 66px); font-weight: 600; line-height: 1.03; letter-spacing: -0.015em">Appartement Ankogel</h1>
@@ -116,26 +129,26 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 0">
 <div class="fotos fotos-top" style="display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 14px">
-<img alt="Appartement Ankogel" decoding="async" loading="lazy" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" style="grid-row: span 2; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/922196f681bc49ff19daed88240450d4.webp" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Eethoek met houten tafel en bergzicht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-eethoek.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Badkamer met inloopdouche in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-badkamer-inloopdouche.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Appartement Ankogel" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg" srcset="/quote/test-website/img/w/12698a64ee4831beb8c86966ca1c0d7a-640.webp 640w, /quote/test-website/img/12698a64ee4831beb8c86966ca1c0d7a.jpg 1000w" style="grid-row: span 2; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg" srcset="/quote/test-website/img/w/44d94fa8f67e77d9a3697290cf27f748-640.webp 640w, /quote/test-website/img/44d94fa8f67e77d9a3697290cf27f748.jpg 1000w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/922196f681bc49ff19daed88240450d4.webp" srcset="/quote/test-website/img/w/922196f681bc49ff19daed88240450d4-640.webp 640w, /quote/test-website/img/w/922196f681bc49ff19daed88240450d4-1280.webp 1280w, /quote/test-website/img/922196f681bc49ff19daed88240450d4.webp 2400w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Eethoek met houten tafel en bergzicht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-eethoek.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-eethoek-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-eethoek-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-eethoek.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Badkamer met inloopdouche in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-badkamer-inloopdouche.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-badkamer-inloopdouche-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-badkamer-inloopdouche-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-badkamer-inloopdouche.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
 </div>
 </div>
 </section>
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px 32px 0">
 <div class="fotos fotos-vol" style="display: flex; flex-wrap: wrap; gap: 14px">
-<img alt="Slaapkamer met tweepersoonsbed in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-tweepersoonsbed.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Vensterbank met schapenvacht en winters uitzicht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-vensterbank-uitzicht-winter.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Slaapkamer met twee eenpersoonsbedden in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-eenpersoonsbedden.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Rotan schommelstoel met schapenvacht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-schommelstoel.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Uitzicht op de besneeuwde bergen vanuit appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-uitzicht-besneeuwde-bergen.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Wastafel op een houten blad in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-wastafel.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Vintage skifoto's aan de muur in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-vintage-skifotos.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Apart toilet in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-apart-toilet.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
-<img alt="Oud gewei als decoratie in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-ankogel-mallnitz-gewei-decoratie.jpg" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Slaapkamer met tweepersoonsbed in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-tweepersoonsbed.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-slaapkamer-tweepersoonsbed-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-slaapkamer-tweepersoonsbed-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-tweepersoonsbed.jpg 2400w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Vensterbank met schapenvacht en winters uitzicht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-vensterbank-uitzicht-winter.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-vensterbank-uitzicht-winter-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-vensterbank-uitzicht-winter-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-vensterbank-uitzicht-winter.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Slaapkamer met twee eenpersoonsbedden in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-eenpersoonsbedden.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-slaapkamer-eenpersoonsbedden-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-slaapkamer-eenpersoonsbedden-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-slaapkamer-eenpersoonsbedden.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Rotan schommelstoel met schapenvacht in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-schommelstoel.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-schommelstoel-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-schommelstoel-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-schommelstoel.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Uitzicht op de besneeuwde bergen vanuit appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-uitzicht-besneeuwde-bergen.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-uitzicht-besneeuwde-bergen-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-uitzicht-besneeuwde-bergen-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-uitzicht-besneeuwde-bergen.jpg 2400w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Wastafel op een houten blad in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-wastafel.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-wastafel-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-wastafel-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-wastafel.jpg 1920w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Vintage skifoto's aan de muur in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-vintage-skifotos.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-vintage-skifotos-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-vintage-skifotos-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-vintage-skifotos.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Apart toilet in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-apart-toilet.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-apart-toilet-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-apart-toilet-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-apart-toilet.jpg 1440w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
+<img alt="Oud gewei als decoratie in appartement Ankogel in Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-ankogel-mallnitz-gewei-decoratie.jpg" srcset="/quote/test-website/img/w/appartement-ankogel-mallnitz-gewei-decoratie-640.webp 640w, /quote/test-website/img/w/appartement-ankogel-mallnitz-gewei-decoratie-1280.webp 1280w, /quote/test-website/img/appartement-ankogel-mallnitz-gewei-decoratie.jpg 1800w" style="width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 6px; display: block"/>
 </div>
 </div>
 </section>
@@ -164,7 +177,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px">
 <h3 style="margin: 0; font-size: 22px; font-weight: 500">Plattegrond</h3>
-<img alt="Getekende plattegrond van appartement Ankogel in Mallnitz met twee slaapkamers, woonkamer, keuken en badkamer" class="plattegrond" decoding="async" loading="lazy" src="/quote/test-website/img/getekende-plattegrond-van-appartement-ankogel-in-mallnitz-met-twee-sla.png" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #E6E1DD; border-radius: 6px; padding: 20px; box-sizing: border-box"/>
+<img alt="Getekende plattegrond van appartement Ankogel in Mallnitz met twee slaapkamers, woonkamer, keuken en badkamer" class="plattegrond" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/getekende-plattegrond-van-appartement-ankogel-in-mallnitz-met-twee-sla.png" srcset="/quote/test-website/img/w/getekende-plattegrond-van-appartement-ankogel-in-mallnitz-met-twee-sla-640.webp 640w, /quote/test-website/img/getekende-plattegrond-van-appartement-ankogel-in-mallnitz-met-twee-sla.png 1200w" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid #E6E1DD; border-radius: 6px; padding: 20px; box-sizing: border-box"/>
 </div>
 </div>
 </section>
@@ -200,7 +213,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </li>
 </ol>
 </div>
-<img alt="Zachte handdoeken klaar in het appartement" decoding="async" loading="lazy" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Zachte handdoeken klaar in het appartement" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp" srcset="/quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-640.webp 640w, /quote/test-website/img/w/66c19e68bc0a524c4cf54a5e8203f175-1280.webp 1280w, /quote/test-website/img/66c19e68bc0a524c4cf54a5e8203f175.webp 2400w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 </div>
 </section>
 <section>
@@ -211,7 +224,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
 <a href="/quote/test-website/appartement-stappitz/" style="position: relative; display: block; height: 360px; border-radius: 6px; overflow: hidden; text-decoration: none; background: #CFC8C4">
-<img alt="Appartement Stappitz" decoding="async" loading="lazy" src="/quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
+<img alt="Appartement Stappitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp" srcset="/quote/test-website/img/w/f8bd9f21ca2da719a4c046dc3059afdc-640.webp 640w, /quote/test-website/img/w/f8bd9f21ca2da719a4c046dc3059afdc-1280.webp 1280w, /quote/test-website/img/f8bd9f21ca2da719a4c046dc3059afdc.webp 1920w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 40%, rgba(34,30,32,0.82) 100%); pointer-events: none"></div>
 <span style="position: absolute; left: 22px; right: 22px; bottom: 20px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
 <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 24px; font-weight: 500; line-height: 1.1">Stappitz</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: #F1E9E6"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="flex-shrink: 0" viewbox="0 0 24 24" width="16"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6"></path><path d="M18.5 14.4c1.8.8 3 2.8 3 5.6"></path></svg>tot 4 personen</span></span>

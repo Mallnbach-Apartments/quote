@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -55,7 +68,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Bel ons: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/de/wintersport-in-mallnitz/" style="color: #6E6769; text-decoration: none">DE</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=nl&amp;site=nieuw&amp;view=quote" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">AANVRAAG</a>
@@ -102,8 +115,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section style="position: relative; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
-<img alt="Winterwandeling door het besneeuwde Seebachtal bij Mallnitz, met een berghut en zonnige bergtoppen" decoding="async" loading="lazy" src="/quote/test-website/img/winterwandeling-door-het-besneeuwde-seebachtal-bij-mallnitz-met-een-be.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block"/>
+<section class="hero-foto" style="position: relative; min-height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
+<img alt="Winterwandeling door het besneeuwde Seebachtal bij Mallnitz, met een berghut en zonnige bergtoppen" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/winterwandeling-door-het-besneeuwde-seebachtal-bij-mallnitz-met-een-be.jpg" srcset="/quote/test-website/img/w/winterwandeling-door-het-besneeuwde-seebachtal-bij-mallnitz-met-een-be-640.webp 640w, /quote/test-website/img/w/winterwandeling-door-het-besneeuwde-seebachtal-bij-mallnitz-met-een-be-1280.webp 1280w, /quote/test-website/img/winterwandeling-door-het-besneeuwde-seebachtal-bij-mallnitz-met-een-be.jpg 2000w" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 30%, rgba(34,30,32,0.78) 100%); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 240px 32px 56px; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-size: clamp(36px, 6vw, 66px); font-weight: 600; line-height: 1.03; letter-spacing: -0.015em">Wintermagie in Mallnitz</h1>
@@ -112,12 +125,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </section>
 <section>
 <div style="max-width: 1320px; margin: 0 auto; padding: 56px 32px 0">
-<img alt="Besneeuwde bergen rond Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg" style="display: block; width: 100%; height: 600px; object-fit: cover; border-radius: 6px"/>
+<img alt="Besneeuwde bergen rond Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg" srcset="/quote/test-website/img/w/3c1e2036537f47b780599a53b9eaba2d-640.webp 640w, /quote/test-website/img/3c1e2036537f47b780599a53b9eaba2d.jpg 1000w" style="display: block; width: 100%; height: 600px; object-fit: cover; border-radius: 6px"/>
 </div>
 </section>
 <section id="skien" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img alt="Met de gondel omhoog op de Mölltaler Gletscher" decoding="async" loading="lazy" src="/quote/test-website/img/a28d36f91644d0e54664c2c14d6fcc51.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Met de gondel omhoog op de Mölltaler Gletscher" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/a28d36f91644d0e54664c2c14d6fcc51.jpg" srcset="/quote/test-website/img/w/a28d36f91644d0e54664c2c14d6fcc51-640.webp 640w, /quote/test-website/img/a28d36f91644d0e54664c2c14d6fcc51.jpg 1080w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Skiën in Mallnitz</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Ankogel en Mölltaler Gletscher</h2>
@@ -134,12 +147,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Ski Amadé is een van de grootste wintersportgebieden van Oostenrijk. Alleen al in het Gasteinertal vind je vier skigebieden met samen meer dan 200 km piste.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Vanaf het station in Mallnitz, op loopafstand van de appartementen, ben je in ongeveer 12 minuten in Bad Gastein. De trein rijdt elk uur en stopt bij de gondel: zo stap je van de trein zo de lift in.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Elk uur een trein, ca. 12 minuten</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Meer dan 200 km piste in het Gasteinertal</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Snow- en freeridepark op de Stubnerkogel</li></ul>
 </div>
-<img alt="Skiër in de zon op een besneeuwde top in het skigebied van Bad Gastein" decoding="async" loading="lazy" src="/quote/test-website/img/skien-bad-gastein-ski-amade.jpg" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img alt="Skiër in de zon op een besneeuwde top in het skigebied van Bad Gastein" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/skien-bad-gastein-ski-amade.jpg" srcset="/quote/test-website/img/w/skien-bad-gastein-ski-amade-640.webp 640w, /quote/test-website/img/w/skien-bad-gastein-ski-amade-1280.webp 1280w, /quote/test-website/img/skien-bad-gastein-ski-amade.jpg 1500w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section id="langlaufen" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/5c35bd3efdcb8c6ee1c2653e6a194cec.jpg" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/5c35bd3efdcb8c6ee1c2653e6a194cec.jpg" srcset="/quote/test-website/img/w/5c35bd3efdcb8c6ee1c2653e6a194cec-640.webp 640w, /quote/test-website/img/5c35bd3efdcb8c6ee1c2653e6a194cec.jpg 1024w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Langlaufen en toerskiën</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Door de stilte van het dal</h2>
@@ -156,12 +169,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Vanaf de Stöckerhütte loopt de langste verlichte natuurrodelbaan van Karinthië. Ook als het donker is, suis je zo naar beneden.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Voor de kleintjes is er bij Camping HOCHoben een rodelbaan met een lopende band naar boven. Drink een lekkere glühwein of warme chocolademelk terwijl de kinderen genieten van het rodelen.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Langste verlichte natuurrodelbaan van Karinthië</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Ook ’s avonds rodelen</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Kinderrodelbaan met lopende band</li></ul>
 </div>
-<img decoding="async" loading="lazy" src="/quote/test-website/img/e257b381f203192977c4ac60ad16f3df.webp" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/e257b381f203192977c4ac60ad16f3df.webp" srcset="/quote/test-website/img/w/e257b381f203192977c4ac60ad16f3df-640.webp 640w, /quote/test-website/img/w/e257b381f203192977c4ac60ad16f3df-1280.webp 1280w, /quote/test-website/img/e257b381f203192977c4ac60ad16f3df.webp 1440w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section id="sneeuwschoenen" style="background: #F6F4F1">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/dce835fa26af17068180a0e7db536c2e.png" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/dce835fa26af17068180a0e7db536c2e.png" srcset="/quote/test-website/img/w/dce835fa26af17068180a0e7db536c2e-640.webp 640w, /quote/test-website/img/dce835fa26af17068180a0e7db536c2e.png 1008w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Sneeuwschoenwandelen</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Op sneeuwschoenen met de ranger</h2>
@@ -178,7 +191,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Na een dag in de sneeuw is er niets fijner dan warm water. In het Tauernbad in Mallnitz vind je een zwembad en sauna.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Of neem de trein naar Bad Gastein: in ongeveer 12 minuten ben je bij de Felsentherme, met baden in de rots en uitzicht op de bergen.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Tauernbad in Mallnitz</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Zwembad en sauna</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Felsentherme, ca. 12 minuten met de trein</li></ul>
 </div>
-<img decoding="async" loading="lazy" src="/quote/test-website/img/ccb9dff4f03c067d3802129544c39d45.png" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/ccb9dff4f03c067d3802129544c39d45.png" srcset="/quote/test-website/img/w/ccb9dff4f03c067d3802129544c39d45-640.webp 640w, /quote/test-website/img/ccb9dff4f03c067d3802129544c39d45.png 960w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section style="background: #E8E4E1">

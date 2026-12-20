@@ -30,6 +30,19 @@ details[open] summary span{transform:rotate(45deg)}
 .mb-box iframe{display:block;width:100%;height:260px;border:0}
 .mb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#F5F4F3;color:#221E20;font:400 26px/1 Poppins,sans-serif;cursor:pointer;padding:0}
 .mb-x:hover{background:#EFECEB}
+.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
+.taal a{color:#221E20 !important;padding:8px 2px}
+@media (max-width:700px){
+.hero-foto{min-height:0 !important;flex-direction:column !important;align-items:stretch !important;background:#E8E4E1 !important}
+.hero-foto>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:16/9}
+.hero-foto>div[aria-hidden]{display:none !important}
+.hero-foto>div:not([aria-hidden]){padding:28px 16px 36px !important}
+.hero-foto :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+.hero-foto svg:not(a svg),.hero-bg svg:not(a svg){color:#9E060E !important;opacity:1 !important}
+.hero-bg{min-height:0 !important;padding-top:56.25vw !important;background-size:100% auto !important;background-position:top center !important;background-repeat:no-repeat !important;background-color:#E8E4E1 !important}
+.hero-bg>div{padding:28px 16px 36px !important}
+.hero-bg :is(h1,h2,h3,p,span,li,strong):not(a,a *){color:#221E20 !important;text-shadow:none !important}
+}
 @media (max-width:640px){.mb-ov{padding:0;align-items:stretch}.mb-box{border-radius:0;min-height:100%;margin:0;box-shadow:none}.zoekbalk-inline{margin:0 -16px !important}}
 
 body{margin:0}
@@ -41,7 +54,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 @media (min-width: 400px){header>div:first-child>div:first-child>a>span:first-child{font-size:18px !important}header>div:first-child>div:last-child>span{gap:7px !important;font-size:11.5px !important}header>div:first-child>div:last-child>a:not(.hdr-tel){padding:11px 9px !important;font-size:11px !important}}
 @media (max-width: 370px){header>div:first-child{gap:4px !important}header>div:first-child>div{gap:4px !important}header>div:first-child>div:first-child>a>span:first-child{font-size:14.5px !important}header>div:first-child>div:first-child>a>span+span{font-size:6.5px !important}header>div:first-child>div:last-child>span{gap:4px !important;font-size:10px !important}header>div:first-child>div:last-child>a:not(.hdr-tel){padding:11px 6px !important;font-size:9.5px !important}}
 @media (max-width: 340px){header>div:first-child>div:last-child>span{display:none !important}}
-</style>
+@media (max-width:700px){.hero-zomer{background-image:url(/quote/test-website/img/w/wandelaar-rust-uit-bij-een-berghut-met-zicht-op-de-bergen-rond-mallnit-1280.webp) !important}}</style>
 <link href="https://www.mallnbach.com/zomervakantie-in-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/zomervakantie-in-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/zomervakantie-in-mallnitz/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #221E20; background: #F6F4F1; line-height: 1.6; font-weight: 300">
@@ -56,7 +69,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div style="display: flex; align-items: center; gap: 18px">
 <a aria-label="Ruf uns an: +43 664 514 6964" class="hdr-tel" href="tel:+436645146964" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #221E20; text-decoration: none" title="+43 664 514 6964"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></a>
-<span style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
+<span class="taal" style="display: flex; gap: 10px; font-size: 12px; font-weight: 500">
 <a href="/quote/test-website/zomervakantie-in-mallnitz/" hreflang="nl" style="color: #6E6769; text-decoration: none">NL</a><a href="https://en.mallnbach.com/" style="color: #6E6769; text-decoration: none">EN</a>
 </span>
 <a data-popup="" href="https://mallnbach-apartments.github.io/quote/zoekbalk-compact.html?lang=de&amp;site=nieuw&amp;view=quote" style="background: #FFFFFF; color: #9E060E; border: 1.5px solid #9E060E; text-decoration: none; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; padding: 10.5px 20px; border-radius: 4px">ANFRAGE</a>
@@ -103,7 +116,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 </div>
 </header>
-<section aria-label="Wanderer rastet bei einer Berghütte mit Blick auf die Berge rund um Mallnitz" class="hero-zomer" role="img" style="min-height: 560px; display: flex; align-items: flex-end">
+<section aria-label="Wanderer rastet bei einer Berghütte mit Blick auf die Berge rund um Mallnitz" class="hero-zomer hero-bg" role="img" style="min-height: 560px; display: flex; align-items: flex-end">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; padding: 140px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <h1 style="margin: 0; font-size: clamp(36px, 6vw, 66px); font-weight: 600; line-height: 1.03; letter-spacing: -0.015em; color: #FFFFFF; text-shadow: 0 2px 18px rgba(0,0,0,0.35)">Erlebe den Sommer</h1>
 <p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 1.6; color: #FFFFFF; font-weight: 400; text-shadow: 0 1px 12px rgba(0,0,0,0.5)">Ob du gern wanderst, Rad fährst, schwimmst oder Abenteuer im Nationalpark Hohe Tauern suchst: Bei Mallnbach Apartments beginnt dein Abenteuer direkt vor der Tür.</p>
@@ -111,7 +124,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </section>
 <section id="wandelen" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img alt="Mutter und Kind auf einem Bergkamm am Ankogel über Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/moeder-en-kind-op-een-bergkam-bij-de-ankogel-boven-mallnitz.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Mutter und Kind auf einem Bergkamm am Ankogel über Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/moeder-en-kind-op-een-bergkam-bij-de-ankogel-boven-mallnitz.jpg" srcset="/quote/test-website/img/w/moeder-en-kind-op-een-bergkam-bij-de-ankogel-boven-mallnitz-640.webp 640w, /quote/test-website/img/w/moeder-en-kind-op-een-bergkam-bij-de-ankogel-boven-mallnitz-1280.webp 1280w, /quote/test-website/img/moeder-en-kind-op-een-bergkam-bij-de-ankogel-boven-mallnitz.jpg 1500w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Wandern</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Entdecke die Berge von Mallnitz</h2>
@@ -128,12 +141,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Kurvige Trails, kräftige Anstiege und schöne Abfahrten: Rund um Mallnitz findest du Routen für Einsteiger und erfahrene Mountainbiker.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Mit einem E-Mountainbike erreichst du mühelos die schönsten Aussichtspunkte.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Trails für Einsteiger und Fortgeschrittene</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>E-Mountainbike für müheloses Klettern</li></ul>
 </div>
-<img decoding="async" loading="lazy" src="/quote/test-website/img/45907f10988ce201fdec42df439b04a0.webp" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/45907f10988ce201fdec42df439b04a0.webp" srcset="/quote/test-website/img/w/45907f10988ce201fdec42df439b04a0-640.webp 640w, /quote/test-website/img/w/45907f10988ce201fdec42df439b04a0-1280.webp 1280w, /quote/test-website/img/45907f10988ce201fdec42df439b04a0.webp 1440w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section id="water" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img decoding="async" loading="lazy" src="/quote/test-website/img/0a255b240178715b1885dc96f1f70b3b.webp" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/0a255b240178715b1885dc96f1f70b3b.webp" srcset="/quote/test-website/img/w/0a255b240178715b1885dc96f1f70b3b-640.webp 640w, /quote/test-website/img/w/0a255b240178715b1885dc96f1f70b3b-1280.webp 1280w, /quote/test-website/img/0a255b240178715b1885dc96f1f70b3b.webp 1440w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Wasser</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Seen, Flüsse und Schwimmbäder</h2>
@@ -150,7 +163,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Die Raggaschlucht ist eine 800 Meter lange Klamm, die du über Holztreppen und Brücken erklimmst, entlang von bis zu 200 Meter hohen Felswänden und tosenden Wasserfällen.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">In der Groppensteinschlucht bei Obervellach gehst du etwa 2,5 Kilometer entlang von Stromschnellen und bis zu 30 Meter hohen Wasserfällen. Und im Kletterwald am Ossiacher See kletterst du hoch über dem See.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Raggaschlucht und Groppensteinschlucht</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Kletterwald Ossiacher See, mit Familywald und Fly-Line</li></ul>
 </div>
-<img decoding="async" loading="lazy" src="/quote/test-website/img/68980e596f58c3c7759705b64ac85b65.webp" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
+<img decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/68980e596f58c3c7759705b64ac85b65.webp" srcset="/quote/test-website/img/w/68980e596f58c3c7759705b64ac85b65-640.webp 640w, /quote/test-website/img/w/68980e596f58c3c7759705b64ac85b65-1280.webp 1280w, /quote/test-website/img/68980e596f58c3c7759705b64ac85b65.webp 1440w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-sizing: border-box; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section style="background: #FFFFFF; border-top: 1px solid #E6E1DD">
@@ -165,12 +178,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <li style="display: flex; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.55"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0; margin-top: 13px"></span><span><strong style="font-weight: 500; color: #221E20">Die Aussicht genießen</strong><br/>Such dir ein Bänkchen, pack ein Picknick aus und schau auf die Gipfel der Hohen Tauern. Manchmal reicht das für einen ganzen Nachmittag.</span></li>
 </ul>
 </div>
-<img alt="Gebirgsbach und Alpenblumen in einem grünen Tal bei Mallnitz, ideal zum Dämmebauen" decoding="async" loading="lazy" src="/quote/test-website/img/bergbeek-en-alpenbloemen-in-een-groen-dal-bij-mallnitz-ideaal-om-damme.jpg" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; display: block; min-width: 0; object-fit: cover"/>
+<img alt="Gebirgsbach und Alpenblumen in einem grünen Tal bei Mallnitz, ideal zum Dämmebauen" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/bergbeek-en-alpenbloemen-in-een-groen-dal-bij-mallnitz-ideaal-om-damme.jpg" srcset="/quote/test-website/img/w/bergbeek-en-alpenbloemen-in-een-groen-dal-bij-mallnitz-ideaal-om-damme-640.webp 640w, /quote/test-website/img/w/bergbeek-en-alpenbloemen-in-een-groen-dal-bij-mallnitz-ideaal-om-damme-1280.webp 1280w, /quote/test-website/img/bergbeek-en-alpenbloemen-in-een-groen-dal-bij-mallnitz-ideaal-om-damme.jpg 1500w" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; display: block; min-width: 0; object-fit: cover"/>
 </div>
 </section>
 <section id="berghutten" style="background: #FFFFFF">
 <div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 80px; align-items: center">
-<img alt="Kind auf der Terrasse des Arthur-von-Schmid-Hauses mit Blick auf einen Bergsee über Mallnitz" decoding="async" loading="lazy" src="/quote/test-website/img/in-de-bergen-naar-mallnitz-arthurvonschmidhaus.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Kind auf der Terrasse des Arthur-von-Schmid-Hauses mit Blick auf einen Bergsee über Mallnitz" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/in-de-bergen-naar-mallnitz-arthurvonschmidhaus.jpg" srcset="/quote/test-website/img/w/in-de-bergen-naar-mallnitz-arthurvonschmidhaus-640.webp 640w, /quote/test-website/img/in-de-bergen-naar-mallnitz-arthurvonschmidhaus.jpg 1086w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #9E060E">Berghütten</p>
 <h2 style="margin: 0; font-size: 44px; font-weight: 500; line-height: 1.12">Hütten, Bergseen und eine wohlverdiente Mahlzeit</h2>
@@ -187,7 +200,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Nach einem Tag in den Bergen ist unser Garten der Ort zum Ankommen. Kinder klettern auf den Spielgeräten, spielen ein Spiel auf der Wiese oder planschen im Bach, der am Garten entlangfließt.</p><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #45403F">Lieber mal nichts tun? Such dir eine Hängematte, lass dich mit den Bergen um dich herum schaukeln, oder nimm ein Buch mit an den Bach und lausche dem Wasser.</p>
 <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px"><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Spielgeräte und Spiele</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Spielen im Bach</li><li style="display: flex; gap: 16px; align-items: center; font-size: 17px"><span aria-hidden="true" style="width: 22px; height: 2px; border-radius: 2px; background: #9E060E; flex-shrink: 0"></span>Hängematten zum Entspannen</li></ul>
 </div>
-<img alt="Terrasse und Garten mit Spielgeräten und Bergen im Hintergrund" decoding="async" loading="lazy" src="/quote/test-website/img/appartement-buro-mallnitz-terras-en-tuin.jpg" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
+<img alt="Terrasse und Garten mit Spielgeräten und Bergen im Hintergrund" decoding="async" loading="lazy" sizes="(max-width: 700px) 100vw, 50vw" src="/quote/test-website/img/appartement-buro-mallnitz-terras-en-tuin.jpg" srcset="/quote/test-website/img/w/appartement-buro-mallnitz-terras-en-tuin-640.webp 640w, /quote/test-website/img/w/appartement-buro-mallnitz-terras-en-tuin-1280.webp 1280w, /quote/test-website/img/appartement-buro-mallnitz-terras-en-tuin.jpg 1920w" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px"/>
 </div>
 </section>
 <section id="dagje-uit" style="background: #F6F4F1">
