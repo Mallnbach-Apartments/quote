@@ -335,5 +335,58 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <nav aria-label="Schneller Kontakt" class="mob-bar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: #E8E4E1; border-top: 1px solid #DCD6D2; padding: 4px 8px; box-sizing: border-box"><a href="tel:+436645146964" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Anrufen</a><a href="https://wa.me/436645146964" rel="noopener" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"></path></svg>WhatsApp</a><a href="https://www.instagram.com/mallnbach.apartments/" rel="noopener" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".6"></circle></svg>Instagram</a></nav>
 </div>
 <script defer="" src="/quote/test-website/site.js"></script>
+<style>
+@media (max-width:700px){
+ section:not(#top):not(.hero-bg)>div{padding-top:44px!important;padding-bottom:44px!important;gap:22px!important}
+ img[style*="aspect-ratio: 4 / 5"]{aspect-ratio:4/3!important}
+ .m-stack{display:block!important;min-height:0!important;background:#F6F4F1!important}
+ .m-stack>img{position:static!important;height:240px!important;width:100%!important;object-fit:cover}
+ .m-stack>div[aria-hidden]{display:none!important}
+ .m-stack>div:last-child{padding-top:24px!important}
+ .m-stack>div:last-child *:not(a):not(.m-more){color:#221E20!important}
+ .m-stack .m-more{color:#9E060E!important}
+ .m-stack p:first-child{color:#9E060E!important}
+ .m-stack a[style*="background: #FFFFFF"]{border:1px solid #221E20}
+ .m-clamp{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n,3);overflow:hidden}
+ .m-hide{display:none!important}
+ .m-more{align-self:flex-start;background:none;border:0;padding:8px 0;font:500 15px Poppins,sans-serif;color:#9E060E;cursor:pointer;text-align:left}
+ ol li.m-acc{cursor:pointer;position:relative;padding-right:28px!important}
+ ol li.m-acc b:after{content:"+";position:absolute;right:0;top:26px;color:#9E060E;font-weight:400}
+ ol li.m-acc.open b:after{content:"–"}
+ ol li.m-acc:not(.open) .m-body{display:none}
+ .m-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -32px;padding:0 32px 6px;scroll-padding:0 32px;scrollbar-width:none;align-items:flex-start}
+ .m-swipe::-webkit-scrollbar{display:none}
+ .m-swipe>article{flex:0 0 84%;scroll-snap-align:start}
+ a.m-low{min-height:240px!important}
+}
+</style>
+<script>
+(function(){
+ if(!matchMedia('(max-width:700px)').matches) return;
+ var de=location.pathname.indexOf('/de/')>-1, MEER=de?'Mehr lesen':'Lees meer', MINDER=de?'Weniger anzeigen':'Minder tonen';
+ var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ function more(after,toggle){var b=document.createElement('button');b.type='button';b.className='m-more';b.textContent=MEER;
+   b.onclick=function(){var o=b.textContent===MEER;toggle(o);b.textContent=o?MINDER:MEER};after.after(b)}
+ function clamp(p,n){p.style.setProperty('--n',n);p.classList.add('m-clamp');more(p,function(o){p.classList.toggle('m-clamp',!o)})}
+ var words=function(e){return e.textContent.trim().split(/\s+/).length};
+ $('section').forEach(function(s){
+   if(s.id==='top'||s.classList.contains('hero-bg'))return;
+   var img=s.querySelector(':scope>img'), h2=s.querySelector('h2');
+   if(img&&h2){s.classList.add('m-stack');$('p',s).filter(function(p){return words(p)>20}).forEach(function(p){clamp(p,3)});return}
+   if(s.querySelector('article,ol,details'))return;
+   var col=h2&&h2.parentElement; if(!col)return;
+   var kids=Array.prototype.slice.call(col.children), rest=kids.slice(kids.indexOf(h2)+1).filter(function(e){return e.tagName==='P'||e.tagName==='UL'});
+   var total=rest.reduce(function(a,e){return a+words(e)},0); if(total<45||rest.length<2)return;
+   var extra=rest.slice(1); extra.forEach(function(e){e.classList.add('m-hide')});
+   more(extra[extra.length-1],function(o){extra.forEach(function(e){e.classList.toggle('m-hide',!o)})});
+ });
+ $('p').filter(function(p){return words(p)>70&&!p.closest('.m-stack,footer,details,.m-hide')&&!p.classList.contains('m-clamp')&&!p.closest('article')}).forEach(function(p){clamp(p,4)});
+ $('ol li').forEach(function(li){var ps=$(':scope>span:last-child',li);if(!ps.length||!li.querySelector('b'))return;
+   ps.forEach(function(p){p.classList.add('m-body')});li.classList.add('m-acc');li.onclick=function(){li.classList.toggle('open')}});
+ $('article').forEach(function(a){var g=a.parentElement;if(g.children.length>1)g.classList.add('m-swipe')});
+ $('article.review').forEach(function(a){var p=a.querySelector('p');if(p)clamp(p,5)});
+ $('a[style*="min-height: 600px"]').forEach(function(a){a.classList.add('m-low')});
+})();
+</script>
 </body>
 </html>
