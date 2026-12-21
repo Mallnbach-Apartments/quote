@@ -241,11 +241,17 @@ a{color:#9E060E}a:hover{color:#7A0409}
  .m-swipe::-webkit-scrollbar{display:none}
  .m-swipe>article{flex:0 0 84%;scroll-snap-align:start}
  a.m-low{min-height:240px!important}
+ .m-knoppen{flex-direction:column!important;align-items:stretch!important;align-self:center!important;width:100%!important;max-width:320px;margin-left:auto!important;margin-right:auto!important}
+ .m-knoppen>a{box-sizing:border-box!important;width:100%!important;min-height:52px;display:flex!important;align-items:center;justify-content:center;text-align:center}
 }
 </style>
 <script>
 (function(){
  if(!matchMedia('(max-width:700px)').matches) return;
+ /* knoppen in het laatste blok van de pagina even groot */
+ var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
+ if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
+   if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
