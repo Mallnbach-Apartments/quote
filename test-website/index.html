@@ -356,6 +356,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
  .m-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -32px;padding:0 32px 6px;scroll-padding:0 32px;scrollbar-width:none;align-items:flex-start}
  .m-swipe::-webkit-scrollbar{display:none}
  .m-swipe>article{flex:0 0 84%;scroll-snap-align:start}
+ article img[src*="gastvrouw-serveert"]{aspect-ratio:3/4!important}
  a.m-low{min-height:240px!important}
  .m-knoppen{flex-direction:column!important;align-items:stretch!important;align-self:center!important;width:100%!important;max-width:320px;margin-left:auto!important;margin-right:auto!important}
  .m-knoppen>a{box-sizing:border-box!important;width:100%!important;min-height:52px;display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -370,7 +371,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
+   var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss|gastvrouw-serveert/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
    var zoom=function(){wacht=false;var vh=innerHeight;fotos.forEach(function(i){
      var c=i.getBoundingClientRect(); if(!c.height||c.bottom<-50||c.top>vh+50||i.offsetWidth<150)return;
      if(i._r===undefined)i._r=parseFloat(getComputedStyle(i).borderTopLeftRadius)||parseFloat(getComputedStyle(i.parentElement).borderTopLeftRadius)||0;
