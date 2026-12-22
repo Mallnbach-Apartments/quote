@@ -471,6 +471,17 @@
   html.site-nieuw .card:has(#result:not(:empty)) .field.active { border-color: var(--accent); }
   html.site-nieuw .result, html.site-nieuw .result.free, html.site-nieuw .result.full, html.site-nieuw .result.neutral,
   html.site-nieuw .summary, html.site-nieuw .demo { background: #FFFFFF; border: 1px solid var(--line); }
+  /* mobiel: duidelijkere zoekbalk op de homepage (vlakke witte kaart, sterkere velden en labels) */
+  @media (max-width: 600px) {
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card:not(:has(#result:not(:empty))):not(:has(#view-quote:not([hidden]))):not(:has(#view-sent:not([hidden]))) {
+      background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 32px rgba(34, 30, 32, 0.28); padding: 16px;
+    }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 { gap: 10px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field,
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { background: #F3F0EE; border: 1px solid #D5D0CD; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { color: var(--ink); font-weight: 600; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
