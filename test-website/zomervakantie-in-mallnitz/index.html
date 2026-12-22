@@ -461,6 +461,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
    ps.forEach(function(p){p.classList.add('m-body')});li.classList.add('m-acc');li.onclick=function(){li.classList.toggle('open')}});
  $('article').forEach(function(a){var g=a.parentElement;var n=g.children.length;if(n>1&&n<=6&&!a.classList.contains('apt-kaart')&&!/appartementen-in|\/blog\//.test(location.pathname))g.classList.add('m-swipe')});
  $('article.review').forEach(function(a){var p=a.querySelector('p');if(p)clamp(p,5)});
+ $('#seizoenen ul,#karinthie ul').forEach(function(u){u.classList.add('m-hide');more(u,function(o){u.classList.toggle('m-hide',!o)})});
  $('a[style*="min-height: 600px"]').forEach(function(a){a.classList.add('m-low')});
 })();
 </script>
