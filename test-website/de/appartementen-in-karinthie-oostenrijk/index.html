@@ -433,12 +433,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
  .m-swipe::-webkit-scrollbar{display:none}
  .m-swipe>article{flex:0 0 84%;scroll-snap-align:start}
  article img[src*="gastvrouw-serveert"]{aspect-ratio:3/4!important}
- .m-feiten>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:18px 20px!important}
- .m-feit{margin:0!important;display:flex!important;flex-direction:column!important;gap:2px!important;align-items:flex-start!important;padding:12px 14px;background:#F6F4F1;border-radius:6px;border-top:2px solid #9E060E;text-decoration:none;color:#221E20}
- .m-feit b{font-size:19px!important;font-weight:500!important;line-height:1.2}
- .m-feit span{font-size:13px!important;color:#45403F;line-height:1.3}
- .m-feit.score{grid-column:1/-1;flex-direction:row!important;align-items:baseline!important;gap:10px!important}
- .m-feit.score b{color:#9E060E}
+ .m-ico{flex-shrink:0;width:24px;height:24px;stroke:#9E060E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
  a.m-low{min-height:240px!important}
  .m-knoppen{flex-direction:column!important;align-items:stretch!important;align-self:center!important;width:100%!important;max-width:320px;margin-left:auto!important;margin-right:auto!important}
  .m-knoppen>a{box-sizing:border-box!important;width:100%!important;min-height:52px;display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -448,13 +443,14 @@ a{color:#9E060E}a:hover{color:#7A0409}
 (function(){
  if(!matchMedia('(max-width:700px)').matches) return;
  /* knoppen in het laatste blok van de pagina even groot */
- /* feitenbalk op de homepage: raster met reviewscore */
+ /* feitenbalk op de homepage: lijn-icoontjes in plaats van streepjes */
  var fb=[].filter.call(document.querySelectorAll('section'),function(x){return x.textContent.indexOf('Meet')>-1&&x.textContent.length<400&&x.querySelectorAll('p').length===4})[0];
- if(fb){var dd=fb.querySelector('div'), ps=[].slice.call(dd.querySelectorAll('p')), isDe=location.pathname.indexOf('/de/')>-1;
-   ps.forEach(function(p){var sp=p.querySelectorAll('span')[1], bb=sp.querySelector('b'), t=bb.textContent.trim(), r=sp.textContent.replace(bb.textContent,'').replace(/^\s*·\s*/,'').trim();
-     p.className='m-feit'; p.innerHTML='<b>'+t+'</b><span>'+r+'</span>'});
-   var sc=document.createElement('a');sc.className='m-feit score';sc.href='https://maps.google.com/maps?cid=8477405077221243764';sc.target='_blank';sc.rel='noopener';
-   sc.innerHTML='<b>★ 5,0</b><span>'+(isDe?'143 Bewertungen auf Google':'143 reviews op Google')+'</span>';dd.insertBefore(sc,dd.firstChild);fb.classList.add('m-feiten')}
+ if(fb){var IC=['<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/><path d="M8 9h2M14 9h2M8 13h2M14 13h2"/>',
+   '<path d="M12 21v-8"/><path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7z"/><path d="M12 15c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"/>',
+   '<path d="M2 20l7-12 4 7 3-4 6 9z"/>',
+   '<path d="M12 3c.8 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 .8-3.3 2-4.3 0 2 .8 3 1.8 3.3C10.2 8.5 10.5 5.5 12 3z"/>'];
+   [].forEach.call(fb.querySelectorAll('p'),function(p,i){var d=p.querySelector('span[aria-hidden]');if(!d)return;
+     var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','m-ico');sv.setAttribute('aria-hidden','true');sv.innerHTML=IC[i];d.replaceWith(sv)})}
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
