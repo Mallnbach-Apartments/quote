@@ -188,6 +188,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </footer>
 <nav aria-label="Schneller Kontakt" class="mob-bar" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: #E8E4E1; border-top: 1px solid #DCD6D2; padding: 4px 8px; box-sizing: border-box"><a href="tel:+436645146964" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Anrufen</a><a href="https://wa.me/436645146964" rel="noopener" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"></path></svg>WhatsApp</a><a href="https://www.instagram.com/mallnbach.apartments/" rel="noopener" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 56px; color: #221E20; text-decoration: none; font-size: 11px; font-weight: 500" target="_blank"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".6"></circle></svg>Instagram</a></nav>
 </div>
+<style>.m-ico{flex-shrink:0;width:24px;height:24px;stroke:#9E060E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
 <style>
 @media (max-width:700px){
  section:not(#top):not(.hero-bg):not(.hero-foto)>div{padding-top:44px!important;padding-bottom:44px!important;gap:22px!important}
@@ -213,7 +214,6 @@ a{color:#9E060E}a:hover{color:#7A0409}
  .m-swipe::-webkit-scrollbar{display:none}
  .m-swipe>article{flex:0 0 84%;scroll-snap-align:start}
  article img[src*="gastvrouw-serveert"]{aspect-ratio:3/4!important}
- .m-ico{flex-shrink:0;width:24px;height:24px;stroke:#9E060E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
  a.m-low{min-height:240px!important}
  .m-knoppen{flex-direction:column!important;align-items:stretch!important;align-self:center!important;width:100%!important;max-width:320px;margin-left:auto!important;margin-right:auto!important}
  .m-knoppen>a{box-sizing:border-box!important;width:100%!important;min-height:52px;display:flex!important;align-items:center;justify-content:center;text-align:center}
@@ -221,8 +221,6 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </style>
 <script>
 (function(){
- if(!matchMedia('(max-width:700px)').matches) return;
- /* knoppen in het laatste blok van de pagina even groot */
  /* feitenbalk bovenaan: lijn-icoontjes in plaats van streepjes (per pagina, taalonafhankelijk op volgorde) */
  var P={
   appartement:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/><path d="M8 9h2M14 9h2M8 13h2M14 13h2"/>',
@@ -247,6 +245,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
  var fb=L&&[].filter.call(document.querySelectorAll('section'),function(x){var ps=x.querySelectorAll('p');return ps.length===4&&x.textContent.length<400&&[].every.call(ps,function(p){return p.querySelector('span[aria-hidden]')})})[0];
  if(fb){[].forEach.call(fb.querySelectorAll('p'),function(p,i){var d=p.querySelector('span[aria-hidden]');if(!d)return;
      var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','m-ico');sv.setAttribute('aria-hidden','true');sv.innerHTML=P[L[i]];d.replaceWith(sv)})}
+ if(!matchMedia('(max-width:700px)').matches) return;
+ /* knoppen in het laatste blok van de pagina even groot */
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
