@@ -240,7 +240,9 @@ a{color:#9E060E}a:hover{color:#7A0409}
  .m-stack a[style*="background: #FFFFFF"]{border:1px solid #221E20}
  .m-clamp{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n,3);overflow:hidden}
  .m-hide{display:none!important}
- .m-more{align-self:flex-start;background:none;border:0;padding:8px 0;font:500 15px Poppins,sans-serif;color:#9E060E;cursor:pointer;text-align:left}
+ .m-more{display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;align-self:flex-start;background:none;border:0;padding:8px 0;font:500 15px Poppins,sans-serif;color:#9E060E;cursor:pointer;text-align:left}
+ .m-more:after{content:'';width:7px;height:7px;border-right:1.6px solid #9E060E;border-bottom:1.6px solid #9E060E;transform:rotate(45deg) translate(-1px,-1px);flex-shrink:0}
+ .m-more.open:after{transform:rotate(-135deg) translate(-1px,-1px)}
  ol li.m-acc{cursor:pointer;position:relative;padding-right:28px!important}
  ol li.m-acc b:after{content:"+";position:absolute;right:0;top:26px;color:#9E060E;font-weight:400}
  ol li.m-acc.open b:after{content:"–"}
@@ -305,7 +307,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
  var de=location.pathname.indexOf('/de/')>-1, MEER=de?'Mehr lesen':'Lees meer', MINDER=de?'Weniger anzeigen':'Minder tonen';
  var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
  function more(after,toggle){var b=document.createElement('button');b.type='button';b.className='m-more';b.textContent=MEER;
-   b.onclick=function(){var o=b.textContent===MEER;toggle(o);b.textContent=o?MINDER:MEER};after.after(b)}
+   b.onclick=function(){var o=b.textContent===MEER;toggle(o);b.textContent=o?MINDER:MEER;b.classList.toggle('open',o)};after.after(b)}
  function clamp(p,n){p.style.setProperty('--n',n);p.classList.add('m-clamp');more(p,function(o){p.classList.toggle('m-clamp',!o)})}
  var words=function(e){return e.textContent.trim().split(/\s+/).length};
  $('section').forEach(function(s){
