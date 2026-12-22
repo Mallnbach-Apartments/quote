@@ -471,16 +471,21 @@
   html.site-nieuw .card:has(#result:not(:empty)) .field.active { border-color: var(--accent); }
   html.site-nieuw .result, html.site-nieuw .result.free, html.site-nieuw .result.full, html.site-nieuw .result.neutral,
   html.site-nieuw .summary, html.site-nieuw .demo { background: #FFFFFF; border: 1px solid var(--line); }
-  /* mobiel: duidelijkere zoekbalk op de homepage (vlakke witte kaart, sterkere velden en labels) */
+  /* mobiel: zoekbalk op de homepage: doorzichtig grijs zoals eerst, grotere tekst, lettertype van de site */
   @media (max-width: 600px) {
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card:not(:has(#result:not(:empty))):not(:has(#view-quote:not([hidden]))):not(:has(#view-sent:not([hidden]))) {
-      background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 32px rgba(34, 30, 32, 0.28); padding: 16px;
+      background: rgba(245, 244, 243, 0.55); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.18); padding: 16px;
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 { gap: 10px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field,
-    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { background: #F3F0EE; border: 1px solid #D5D0CD; }
-    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { color: var(--ink); font-weight: 600; }
-    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 14px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { background: rgba(244, 242, 241, 0.92); border-color: transparent; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 :is(.field, .stepper-row, button, input, label, span, div) { font-family: var(--font) !important; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { color: var(--ink); font-weight: 500; font-size: 14px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field :is(.date-btn, input, span:not(.ico)) { font-size: 18px; font-weight: 500; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { font-size: 18px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .count { font-size: 20px; font-weight: 500; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 15px; }
   }
 </style>
 </head>
