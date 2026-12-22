@@ -320,14 +320,30 @@ a{color:#9E060E}a:hover{color:#7A0409}
 (function(){
  if(!matchMedia('(max-width:700px)').matches) return;
  /* knoppen in het laatste blok van de pagina even groot */
- /* feitenbalk op de homepage: lijn-icoontjes in plaats van streepjes */
- var fb=[].filter.call(document.querySelectorAll('section'),function(x){return x.textContent.indexOf('Meet')>-1&&x.textContent.length<400&&x.querySelectorAll('p').length===4})[0];
- if(fb){var IC=['<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/><path d="M8 9h2M14 9h2M8 13h2M14 13h2"/>',
-   '<path d="M12 21v-8"/><path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7z"/><path d="M12 15c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"/>',
-   '<path d="M2 20l7-12 4 7 3-4 6 9z"/>',
-   '<path d="M12 3c.8 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 .8-3.3 2-4.3 0 2 .8 3 1.8 3.3C10.2 8.5 10.5 5.5 12 3z"/>'];
-   [].forEach.call(fb.querySelectorAll('p'),function(p,i){var d=p.querySelector('span[aria-hidden]');if(!d)return;
-     var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','m-ico');sv.setAttribute('aria-hidden','true');sv.innerHTML=IC[i];d.replaceWith(sv)})}
+ /* feitenbalk bovenaan: lijn-icoontjes in plaats van streepjes (per pagina, taalonafhankelijk op volgorde) */
+ var P={
+  appartement:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5"/><path d="M8 9h2M14 9h2M8 13h2M14 13h2"/>',
+  tuin:'<path d="M12 21v-8"/><path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7z"/><path d="M12 15c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"/>',
+  berg:'<path d="M2 20l7-12 4 7 3-4 6 9z"/>',
+  vuur:'<path d="M12 3c.8 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 .8-3.3 2-4.3 0 2 .8 3 1.8 3.3C10.2 8.5 10.5 5.5 12 3z"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+  meer:'<path d="M3 8c2 0 2-2 4.5-2S10 8 12 8s2.5-2 4.5-2S19 8 21 8"/><path d="M3 13c2 0 2-2 4.5-2S10 13 12 13s2.5-2 4.5-2S19 13 21 13"/><path d="M3 18c2 0 2-2 4.5-2S10 18 12 18s2.5-2 4.5-2S19 18 21 18"/>',
+  zon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  boom:'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',
+  oog:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  kabel:'<path d="M3 4l18 3"/><path d="M10 5.5v3.5"/><rect x="5.5" y="9" width="9" height="8" rx="2"/><path d="M5.5 13h9"/>',
+  bus:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16"/><circle cx="8" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/>',
+  trein:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><path d="M8 21l2-4M16 21l-2-4"/>',
+  loipe:'<path d="M8 3c0 6-3 9-3 18M16 3c0 6-3 9-3 18"/>',
+  vlok:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>',
+  druppel:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+  kalender:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'};
+ var K=location.pathname.replace(/^\/quote\/test-website/,'').replace(/^\/de/,'').replace(/^\/|\/$/g,'');
+ var L={'':['appartement','tuin','berg','vuur'],'zomervakantie-in-mallnitz':['route','berg','meer','tuin'],'herfst-in-mallnitz':['zon','boom','oog','vuur'],
+  'wintersport-in-mallnitz':['kabel','bus','trein','loipe'],'voorjaar-in-mallnitz':['vlok','druppel','kalender','trein']}[K];
+ var fb=L&&[].filter.call(document.querySelectorAll('section'),function(x){var ps=x.querySelectorAll('p');return ps.length===4&&x.textContent.length<400&&[].every.call(ps,function(p){return p.querySelector('span[aria-hidden]')})})[0];
+ if(fb){[].forEach.call(fb.querySelectorAll('p'),function(p,i){var d=p.querySelector('span[aria-hidden]');if(!d)return;
+     var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','m-ico');sv.setAttribute('aria-hidden','true');sv.innerHTML=P[L[i]];d.replaceWith(sv)})}
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
