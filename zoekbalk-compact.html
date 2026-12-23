@@ -406,6 +406,18 @@
   html.popup .card .checks .check { min-height: 34px; padding: 3px 0; }
   html.popup .card h2 { font-size: 20px; }
   @media (max-width: 480px) { html.popup .card { padding: 18px 16px 20px; } }
+  /* pop-up: scrollbaar, resultaten netjes uitgelijnd, zelfde lettergrootte voor data en aantal personen */
+  html.popup, html.popup body { overflow-y: auto; overflow-x: hidden; }
+  html.popup .card .date-btn, html.popup .card .grid3 .count, html.popup .card .grid3 .stepper-row .count { font-size: 16px; font-weight: 500; }
+  html.popup .card .apt-list li:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 124px; column-gap: 12px; row-gap: 4px; align-items: center; width: 100%; margin: 0; padding: 10px 0;
+  }
+  html.popup .card .apt-list li .apt-info { grid-column: 1; grid-row: 1 / span 2; }
+  html.popup .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; text-align: center; font-size: 16px; }
+  html.popup .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: start; justify-content: center; }
+  html.popup .card .apt-list { align-items: start; }
+  html.popup .card .apt-list li:has(.apt-photo:not([hidden])) { grid-column: 1 / -1; }
+  html.popup .card .apt-list li .apt-photo { grid-column: 1 / -1; grid-row: 3; width: 100%; }
 
   /* Nieuwe website (?site=nieuw): hoeken en letterdikte zoals de knoppen op mallnbach.com */
   html.site-nieuw .card, html.site-nieuw .field, html.site-nieuw .stepper-row, html.site-nieuw .search-btn,
