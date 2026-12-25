@@ -108,7 +108,7 @@
   @media (max-width: 600px) { .kerst-note { padding: 20px 18px; grid-template-columns: 1fr; row-gap: 10px; } .kerst-note .kn-icon { grid-row: auto; } .kerst-note .kn-title { align-self: start; } }
   .kerst-note p { margin: 0; }
   .kerst-note .kn-title { font-size: 15px; font-weight: 500; align-self: end; }
-  .kerst-note .kn-text { font-size: 14px; line-height: 1.65; color: #5A5456; }
+  .kerst-note .kn-text { white-space: pre-line; font-size: 14px; line-height: 1.65; color: #5A5456; }
   .kerst-note .btn { min-height: 38px; padding: 8px 16px; font-size: 13.5px; margin-top: 2px; }
   #view-plan .actions:empty, #view-plan #result:empty { display: none; }
   @container (min-width: 700px) {
@@ -664,7 +664,7 @@ const I18N = {
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     dicht_title: 'Deze data zijn nog niet te boeken', dicht_text: 'Onze kalender voor deze periode is nog niet open. Wil je toch komen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
-    kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot en passen niet alle data precies. Past jouw periode er net niet tussen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
+    kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
     send_quote: 'Voorstel op maat', send_wait: 'Op de wachtlijst zetten',
     pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
