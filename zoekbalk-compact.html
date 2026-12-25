@@ -100,6 +100,12 @@
   }
   .search-btn:hover { background: var(--accent-dark); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .kerst-note { background: #F6F4F1; border-left: 3px solid #9E060E; border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .kerst-note[hidden] { display: none; }
+  .kerst-note p { margin: 0; }
+  .kerst-note .kn-title { font-size: 14px; font-weight: 600; }
+  .kerst-note .kn-text { font-size: 13.5px; line-height: 1.45; color: #45403F; }
+  .kerst-note .btn { min-height: 38px; padding: 8px 16px; font-size: 13.5px; margin-top: 2px; }
   #view-plan .actions:empty, #view-plan #result:empty { display: none; }
   @container (min-width: 700px) {
     .card .apt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin: 0; }
@@ -530,6 +536,7 @@
       </div>
 
       <div id="result" aria-live="polite"></div>
+      <div id="kerst-note" class="kerst-note" hidden><p class="kn-title" data-i18n="kerst_title"></p><p class="kn-text" data-i18n="kerst_text"></p></div>
 
       <div class="actions" id="plan-actions"></div>
       <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
@@ -649,8 +656,9 @@ const I18N = {
     privacy: 'Privacyverklaring', sent_title: 'Aanvraag verstuurd',
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
+    kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot en passen niet alle data precies. Past jouw periode er net niet tussen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
     send_quote: 'Voorstel op maat', send_wait: 'Op de wachtlijst zetten',
-    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Vrijblijvende offerte', wait_btn: 'Wachtlijst',
+    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
@@ -681,8 +689,9 @@ const I18N = {
     privacy: 'Datenschutz', sent_title: 'Anfrage gesendet',
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für dich und schicken dir ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu deinen Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfährst du es als Erste:r.',
+    kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß und nicht jedes Datum passt genau. Passt dein Zeitraum nicht ganz? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
     send_quote: 'Vorschlag nach Maß', send_wait: 'Auf die Warteliste setzen',
-    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Unverbindliches Angebot', wait_btn: 'Warteliste',
+    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
@@ -713,8 +722,9 @@ const I18N = {
     privacy: 'Privacy policy', sent_title: 'Request sent',
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
+    kerst_title: 'Christmas and New Year', kerst_text: 'Around Christmas and New Year demand is high and not every date fits exactly. Does your period not quite fit? We are happy to put together a tailored proposal for you: use the button below.',
     send_quote: 'Tailored proposal', send_wait: 'Join the waiting list',
-    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Request a quote', wait_btn: 'Waiting list',
+    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
@@ -1081,7 +1091,26 @@ function comboList(combos, withIntro = true) {
   return wrap;
 }
 
+function isKerstPeriode(a, d) {
+  if (!a || !d) return false;
+  const y = Number(a.slice(0, 4));
+  for (const yy of [y - 1, y]) {
+    const start = yy + '-12-20', end = (yy + 1) + '-01-03';
+    if (a < end && d > start) return true;
+  }
+  return false;
+}
+function updateKerstNote() {
+  const n = $('kerst-note');
+  if (!n) return;
+  n.hidden = !(state.searched && isKerstPeriode(state.arrival, state.departure) && !$('result').classList.contains('loading') && $('result').textContent.trim());
+}
 async function search() {
+  $('kerst-note').hidden = true;
+  await searchCore();
+  updateKerstNote();
+}
+async function searchCore() {
   state.searched = true;
   $('footnote').hidden = false;
   const { arrival, departure, guests } = state;
