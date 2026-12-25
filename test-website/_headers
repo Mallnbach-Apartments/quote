@@ -1,0 +1,3 @@
+# Het testadres van Cloudflare niet in Google. Geldt niet voor mallnbach.com.
+https://:naam.fragrant-breeze-568e.workers.dev/*
+  X-Robots-Tag: noindex
