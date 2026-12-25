@@ -256,6 +256,9 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  .kenmerken svg{width:18px!important;height:18px!important}
  .kenmerken>span:nth-child(5){grid-column:1/-1}
  img[style*="aspect-ratio: 4 / 5"]{aspect-ratio:4/3!important}
+ section.foto-tekst{min-height:0!important;background:#2E3A34!important}
+ section.foto-tekst>div[aria-hidden]{background:rgba(34,30,32,.66)!important}
+ section.foto-tekst>div:last-child{padding-top:56px!important;padding-bottom:56px!important}
  .m-stack{display:block!important;min-height:0!important;background:#F6F4F1!important}
  .m-stack>img{position:static!important;height:240px!important;width:100%!important;object-fit:cover}
  .m-stack>div[aria-hidden]{display:none!important}
@@ -336,7 +339,7 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  function clamp(p,n){p.style.setProperty('--n',n);p.classList.add('m-clamp');more(p,function(o){p.classList.toggle('m-clamp',!o)})}
  var words=function(e){return e.textContent.trim().split(/\s+/).length};
  $('section').forEach(function(s){
-   if(s.id==='top'||s.classList.contains('hero-bg')||s.classList.contains('hero-foto')||s.querySelector('h1'))return;
+   if(s.id==='top'||s.classList.contains('hero-bg')||s.classList.contains('hero-foto')||s.classList.contains('foto-tekst')||s.querySelector('h1'))return;
    var img=s.querySelector(':scope>img'), h2=s.querySelector('h2');
    if(img&&h2&&$('p',s).some(function(p){return words(p)>20})){s.classList.add('m-stack');$('p',s).filter(function(p){return words(p)>20}).forEach(function(p){clamp(p,3)});return}
    if(s.querySelector('article,ol,details'))return;
