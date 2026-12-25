@@ -59,7 +59,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 @media (max-width: 340px){header>div:first-child>div:last-child>span{display:none !important}}
 @media (max-width: 760px){.prijs-wrap{overflow-x:visible !important;padding:4px 16px !important}.prijs-tabel{min-width:0 !important}.prijs-tabel thead{display:none}.prijs-tabel tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;padding:18px 0;border-bottom:1px solid #DCD6D2}.prijs-tabel td{display:block;padding:0 !important;border:none !important;text-align:left !important;font-size:16px !important}.prijs-tabel td:first-child{grid-column:1/-1;font-size:19px !important}.prijs-tabel td:nth-child(2){grid-column:1/2}.prijs-tabel td:nth-child(3){grid-column:2/4}.prijs-tabel td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5A5456;margin-bottom:2px}.prijs-tabel td:last-child{grid-column:1/-1;margin-top:6px}.prijs-tabel td:last-child a{display:block !important;text-align:center;padding:13px 18px !important}}
 </style>
-<link href="https://www.mallnbach.com/prijzen-overnachting-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/prijzen-overnachting-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/prijzen-overnachting-mallnitz/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://www.mallnbach.com/prijzen-overnachting-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/prijzen-overnachting-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/prijzen-overnachting-mallnitz/" hreflang="x-default" rel="alternate"/><style id="hdr-knoppen">@media (min-width: 901px){header>div:first-child>div:last-child>a[data-popup][href]{display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box;min-width:148px;height:43px;padding:0 20px !important;font-size:14px !important}}</style>
+</head>
 <body>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #221E20; background: #F6F4F1; line-height: 1.6; font-weight: 300">
 <header style="position: sticky; top: 0; z-index: 10; background: #E8E4E1; border-bottom: 1px solid #DCD6D2">
@@ -385,6 +386,13 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
+ /* foto's die onderaan staan alvast op de achtergrond laden, één voor één, zodat ze er al zijn voordat je erbij scrolt */
+ addEventListener('load',function(){setTimeout(function(){
+   if(navigator.connection&&navigator.connection.saveData)return;
+   var q=[].slice.call(document.querySelectorAll('img[loading=lazy]')).filter(function(i){return !i.complete});
+   var volgende=function(){var i=q.shift();if(!i)return;i.addEventListener('load',volgende,{once:true});i.addEventListener('error',volgende,{once:true});i.loading='eager'};
+   volgende();volgende();
+ },1500)});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;

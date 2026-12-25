@@ -59,7 +59,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 @media (max-width: 340px){header>div:first-child>div:last-child>span{display:none !important}}
 </style>
 <script id="faq-ld" type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo kann man von Mallnitz aus Ski fahren?", "acceptedAnswer": {"@type": "Answer", "text": "Das Skigebiet Ankogel liegt direkt in Mallnitz. Rund 20 Autominuten entfernt liegt der Mölltaler Gletscher (3.122 m); mit einem Skipass (GoPass) fährst du in beiden Gebieten. Mit dem Zug bist du in rund 12 Minuten in Bad Gastein, im Skigebiet Ski Amadé."}}, {"@type": "Question", "name": "Hält der Skibus bei Mallnbach Apartments?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, der kostenlose Skibus hält direkt vor Mallnbach Apartments und fährt zum Ankogel und zum Mölltaler Gletscher. Du musst also nicht zu einem Parkplatz an der Piste."}}, {"@type": "Question", "name": "Kann man in Mallnitz langlaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. In und um Mallnitz gibt es rund 25 km Langlaufloipen mit Start mitten im Dorf. Über Alpine Pearls bekommst du als Gast einen Tag kostenlosen Verleih von Langlaufausrüstung, ein Tagesticket und Ermäßigung auf Langlaufkurse."}}, {"@type": "Question", "name": "Was kann man im Winter neben dem Skifahren unternehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Rodeln auf der längsten beleuchteten Naturrodelbahn Kärntens, Schneeschuhwandern mit einem Ranger des Nationalparks Hohe Tauern (zweimal pro Woche, kostenlos mit Alpine Pearls), Skitouren und Entspannung im Tauernbad oder in der Felsentherme Bad Gastein."}}, {"@type": "Question", "name": "Kann man mit dem Zug zum Skiurlaub nach Mallnitz fahren?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Der Bahnhof Mallnitz-Obervellach liegt in Gehweite der Apartments. Von Mallnitz fährt stündlich ein Zug nach Bad Gastein, der direkt bei der Gondel hält."}}]}</script>
-<link href="https://www.mallnbach.com/wintersport-in-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/wintersport-in-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/wintersport-in-mallnitz/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://www.mallnbach.com/wintersport-in-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/wintersport-in-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/wintersport-in-mallnitz/" hreflang="x-default" rel="alternate"/><style id="hdr-knoppen">@media (min-width: 901px){header>div:first-child>div:last-child>a[data-popup][href]{display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box;min-width:148px;height:43px;padding:0 20px !important;font-size:14px !important}}</style>
+</head>
 <body>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #221E20; background: #F6F4F1; line-height: 1.6; font-weight: 300">
 <header style="position: sticky; top: 0; z-index: 10; background: #E8E4E1; border-bottom: 1px solid #DCD6D2">
@@ -429,6 +430,13 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
+ /* foto's die onderaan staan alvast op de achtergrond laden, één voor één, zodat ze er al zijn voordat je erbij scrolt */
+ addEventListener('load',function(){setTimeout(function(){
+   if(navigator.connection&&navigator.connection.saveData)return;
+   var q=[].slice.call(document.querySelectorAll('img[loading=lazy]')).filter(function(i){return !i.complete});
+   var volgende=function(){var i=q.shift();if(!i)return;i.addEventListener('load',volgende,{once:true});i.addEventListener('error',volgende,{once:true});i.loading='eager'};
+   volgende();volgende();
+ },1500)});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;

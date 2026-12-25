@@ -60,7 +60,8 @@ a{color:#9E060E}a:hover{color:#7A0409}
 @media (max-width: 340px){header>div:first-child>div:last-child>span{display:none !important}}
 @media (max-width:700px){.hero-voorjaar{background-image:linear-gradient(rgba(20,18,19,0.18),rgba(20,18,19,0.32) 45%,rgba(20,18,19,0.66)),url(/quote/test-website/img/w/gast-ontspant-onder-de-parasol-op-het-terras-van-mallnbach-apartments--1280.webp) !important}}</style>
 <script id="faq-ld" type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kun je in het voorjaar nog skiën bij Mallnitz?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Op de Mölltaler Gletscher, tot 3.122 meter hoog en op ongeveer 20 minuten rijden, ski je tot laat in het voorjaar op rustige pistes."}}, {"@type": "Question", "name": "Wat kun je in het voorjaar doen in Mallnitz?", "acceptedAnswer": {"@type": "Answer", "text": "Wandelen langs watervallen vol smeltwater in het Seebachtal en het Tauerntal, de Raggaschlucht en Groppensteinschlucht bezoeken, wild spotten in Nationaal Park Hohe Tauern, fietsen door het Mölltal of over de Alpe Adria-fietsroute, en ontspannen in het Tauernbad of de Felsentherme."}}, {"@type": "Question", "name": "Zijn liften en berghutten open in het voorjaar?", "acceptedAnswer": {"@type": "Answer", "text": "Het voorjaar is tussenseizoen: sommige liften, berghutten en restaurants zijn tijdelijk gesloten. Check vooraf de openingstijden; wij vertellen je graag welke routes al goed begaanbaar zijn."}}, {"@type": "Question", "name": "Welk weer kun je in het voorjaar verwachten?", "acceptedAnswer": {"@type": "Answer", "text": "In april smelt in het dal de sneeuw terwijl het hoger nog winter is, in mei kleurt het dal groen, en in juni worden de almen groen en begint het zomerseizoen. In de zon is het warm, in de schaduw en ’s avonds nog fris."}}, {"@type": "Question", "name": "Kun je met de trein naar Mallnitz?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, het station ligt op loopafstand van de appartementen."}}]}</script>
-<link href="https://www.mallnbach.com/voorjaar-in-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/voorjaar-in-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/voorjaar-in-mallnitz/" hreflang="x-default" rel="alternate"/></head>
+<link href="https://www.mallnbach.com/voorjaar-in-mallnitz/" hreflang="nl" rel="alternate"/><link href="https://www.mallnbach.com/de/voorjaar-in-mallnitz/" hreflang="de" rel="alternate"/><link href="https://www.mallnbach.com/voorjaar-in-mallnitz/" hreflang="x-default" rel="alternate"/><style id="hdr-knoppen">@media (min-width: 901px){header>div:first-child>div:last-child>a[data-popup][href]{display:inline-flex !important;align-items:center;justify-content:center;box-sizing:border-box;min-width:148px;height:43px;padding:0 20px !important;font-size:14px !important}}</style>
+</head>
 <body>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #221E20; background: #F6F4F1; line-height: 1.6; font-weight: 300">
 <header style="position: sticky; top: 0; z-index: 10; background: #E8E4E1; border-bottom: 1px solid #DCD6D2">
@@ -418,6 +419,13 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  var blokken=document.querySelectorAll('section'), slot=blokken[blokken.length-1];
  if(slot)[].forEach.call(slot.querySelectorAll('div'),function(d){
    if(d.children.length>1&&[].every.call(d.children,function(c){return c.tagName==='A'&&!c.querySelector('img,div')}))d.classList.add('m-knoppen')});
+ /* foto's die onderaan staan alvast op de achtergrond laden, één voor één, zodat ze er al zijn voordat je erbij scrolt */
+ addEventListener('load',function(){setTimeout(function(){
+   if(navigator.connection&&navigator.connection.saveData)return;
+   var q=[].slice.call(document.querySelectorAll('img[loading=lazy]')).filter(function(i){return !i.complete});
+   var volgende=function(){var i=q.shift();if(!i)return;i.addEventListener('load',volgende,{once:true});i.addEventListener('error',volgende,{once:true});i.loading='eager'};
+   volgende();volgende();
+ },1500)});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
