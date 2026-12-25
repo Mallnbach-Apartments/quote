@@ -425,7 +425,7 @@
   html.popup .card .apt-list li .apt-info { grid-column: 1; grid-row: 1 / span 2; }
   html.popup .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; text-align: center; font-size: 16px; }
   html.popup .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: start; justify-content: center; }
-  html.popup .card .apt-list { align-items: start; }
+  @container (min-width: 700px) { html.popup .card .apt-list { align-items: start; } }
   html.popup .card .apt-list li:has(.apt-photo:not([hidden])) { grid-column: 1 / -1; }
   html.popup .card .apt-list li .apt-photo { grid-column: 1 / -1; grid-row: 3; width: 100%; }
 
@@ -452,7 +452,9 @@
   .apt-list li { flex-wrap: wrap; }
   .apt-photo { flex: 1 0 100%; grid-column: 1 / -1; margin: 8px 0 4px; }
   .apt-photo[hidden] { display: none; }
-  .card .apt-list:has(.apt-photo:not([hidden])) { align-items: start; }
+  /* align-items: start alleen bij 2 kolommen; in 1 kolom zou elke rij krimpen tot de breedte van de foto */
+  .card .apt-list { align-items: stretch; }
+  @container (min-width: 700px) { .card .apt-list:has(.apt-photo:not([hidden])) { align-items: start; } }
   .apt-photo img { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
   html.site-nieuw .apt-photo img, html.site-nieuw .btn, html.site-nieuw a.btn { border-radius: 4px !important; }
 
