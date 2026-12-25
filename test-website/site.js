@@ -48,6 +48,11 @@ document.addEventListener('click', function (e) {
     if (fr && e.source === fr.contentWindow) fr.style.height = h;
     document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) { if (e.source === f.contentWindow) f.style.height = h; });
   });
+  /* De zoekbalk kan eerder klaar zijn dan dit script: vraag de hoogte daarom zelf op. */
+  document.querySelectorAll('iframe[data-autoheight]').forEach(function (f) {
+    function vraag() { if (f.contentWindow) f.contentWindow.postMessage({ type: 'mallnbach-height-vraag' }, '*'); }
+    f.addEventListener('load', vraag); vraag();
+  });
 })();
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { var d = document.querySelector('.drawer'); if (d && !d.hidden) { d.hidden = true; document.body.style.overflow = ''; } }

@@ -698,7 +698,7 @@ const I18N = {
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für dich und schicken dir ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu deinen Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfährst du es als Erste:r.',
     dicht_title: 'Diese Daten sind noch nicht buchbar', dicht_text: 'Unser Kalender für diesen Zeitraum ist noch nicht geöffnet. Möchtest du trotzdem kommen? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
-    kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß und nicht jedes Datum passt genau. Passt dein Zeitraum nicht ganz? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
+    kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     send_quote: 'Vorschlag nach Maß', send_wait: 'Auf die Warteliste setzen',
     pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
@@ -732,7 +732,7 @@ const I18N = {
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     dicht_title: 'These dates cannot be booked yet', dicht_text: 'Our calendar for this period is not open yet. Would you still like to come? We are happy to put together a tailored proposal for you: use the button below.',
-    kerst_title: 'Christmas and New Year', kerst_text: 'Around Christmas and New Year demand is high and not every date fits exactly. Does your period not quite fit? We are happy to put together a tailored proposal for you: use the button below.',
+    kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
     send_quote: 'Tailored proposal', send_wait: 'Join the waiting list',
     pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
@@ -1548,6 +1548,11 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
   let raf = 0;
   new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; send(); }); }).observe(document.body);
   window.addEventListener('load', send);
+  // De pagina kan later klaar zijn dan de zoekbalk en de eerste melding missen: dan vraagt ze de hoogte zelf op.
+  const opnieuw = () => { last = 0; send(); };
+  window.addEventListener('message', e => { if (e.source === window.parent && e.data && e.data.type === 'mallnbach-height-vraag') opnieuw(); });
+  window.addEventListener('pageshow', opnieuw);
+  [500, 1500, 4000].forEach(ms => setTimeout(opnieuw, ms));
   send();
 })();
 
