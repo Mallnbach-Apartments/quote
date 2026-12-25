@@ -428,7 +428,7 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
  },1500)});
  /* foto's zoomen rustig in tijdens het scrollen; clip-path houdt ze binnen hun eigen vak */
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
+   var fotos=[].slice.call(document.querySelectorAll('img')).filter(function(i){return !i.closest('header,footer,nav,.hero-foto')&&!/plattegrond|grundriss/i.test(i.alt+i.src)&&getComputedStyle(i).objectFit!=='contain'}), wacht=false;
    var zoom=function(){wacht=false;var vh=innerHeight;fotos.forEach(function(i){
      var c=i.getBoundingClientRect(); if(!c.height||c.bottom<-50||c.top>vh+50||i.offsetWidth<150)return;
      if(i._r===undefined)i._r=parseFloat(getComputedStyle(i).borderTopLeftRadius)||parseFloat(getComputedStyle(i.parentElement).borderTopLeftRadius)||0;
