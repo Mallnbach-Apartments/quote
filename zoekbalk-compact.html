@@ -476,7 +476,7 @@
   @container (min-width: 760px) {
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card { padding: 14px 18px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 {
-      grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .bar-title {
       display: block; margin: 0; align-self: center; padding-right: 8px;
@@ -525,7 +525,6 @@
     <div style="display:flex;flex-direction:column;gap:12px">
       <h2 id="plan-title" class="sr-only" data-i18n="title_sr">Beschikbaarheid zoeken</h2>
       <div class="grid3">
-        <p class="bar-title" data-i18n="bar_title" aria-hidden="true">Boek je vakantie</p>
         <div class="field">
           <label for="arrival-btn" data-i18n="arrival">Aankomst</label>
           <input id="arrival" type="hidden"><button type="button" class="date-btn" id="arrival-btn" aria-haspopup="dialog"></button>
