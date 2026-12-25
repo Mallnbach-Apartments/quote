@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoekbalk compact – Mallnbach Apartments</title>
+<!--
+  MALLNBACH – compacte zoekbalk ZONDER foto's (strakke variant voor de homepage)
+  ===================================================
+  Plaatsen op Wix: Toevoegen › Insluiten (Embed) › "Embed HTML" / "Insluitcode",
+  kies "Code" en plak dit hele bestand. Breedte: zo breed als de zoekbalk nu is (bijv. 980 px). Hoogte desktop ca. 720 px, mobiel ca. 900 px.
+  Het blok is doorzichtig: zet het onderin de hero-foto, dan vallen de resultaten over de foto.
+
+  INSTELLINGEN: zie CONFIG onderaan in het <script>-blok.
+
+  1) Beschikbaarheid
+     De bezetting komt uit data/bezet.json in deze repository. Dat bestand wordt elk kwartier
+     bijgewerkt door GitHub Actions (.github/workflows/beschikbaarheid.yml), dat de iCal-kalenders
+     van Lighthouse leest. De iCal-links staan als GitHub-secrets, NOOIT in dit bestand.
+     De widget rekent zelf uit wat vrij is en wat het kost (APARTMENTS, SEASONS hieronder).
+     Zolang occupancyUrl leeg is, draait de widget in DEMO-modus met voorbeelddata.
+
+  2) Offerte-aanvragen
+     De aanvraag wordt via FormSubmit (formsubmit.co) als e-mail naar contactEmail gestuurd.
+     De gast hoeft zelf niets te versturen. De allereerste aanvraag levert een bevestigingsmail
+     van FormSubmit op in die inbox: klik daarin op "Activate Form", daarna komt elke aanvraag binnen.
+
+  3) Boeken met ingevulde data
+     "Direct boeken" opent de zoekpagina van Lighthouse met de data ingevuld.
+     "Boek" bij een appartement opent dat appartement, met dezelfde link als de offertetool.
+
+  4) Deze variant toont geen foto's.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  /* Lettertype van mallnbach.com. Aanpassen kan hier, of met ?font=Naam in de link (Google Fonts-naam). */
+  (function () {
+    if (new URLSearchParams(location.search).get('popup')) document.documentElement.classList.add('popup');
+    if (new URLSearchParams(location.search).get('site') === 'nieuw') document.documentElement.classList.add('site-nieuw');
+    var f = new URLSearchParams(location.search).get('font') || 'Poppins';
+    f = f.replace(/[^A-Za-z0-9 ]/g, '').slice(0, 40) || 'Poppins';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+    document.documentElement.style.setProperty('--font', '"' + f + '", system-ui, -apple-system, "Segoe UI", sans-serif');
+  })();
+</script>
+<style>
+  :root {
+    --ink: #221E20;
+    --muted: #5A5456;
+    --soft: #45403F;
+    --line: #DCD8D6;
+    --line-strong: #C8C3C1;
+    --ground: #F5F4F3;
+    --tint: #EFECEB;
+    --accent: #4B6B47;
+    --accent-dark: #7A0409;
+    --ok: #2F8A55;
+    --error: #A3341F;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  body { padding: 4px 10px 20px; }
+  body {
+    font-family: var(--font, system-ui, sans-serif);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 12px;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    container-type: inline-size;
+    box-shadow: 0 10px 30px rgba(34, 30, 32, 0.18);
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font, system-ui, sans-serif);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .lead { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; gap: 8px; }
+  .search-btn {
+    min-height: 54px; padding: 0 26px; border: none; border-radius: 12px; background: var(--accent); color: #FFFFFF;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--accent-dark); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .kerst-note { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 26px 28px; display: grid; grid-template-columns: 48px 1fr; column-gap: 20px; row-gap: 8px; align-items: start; }
+  .kerst-note .kn-icon { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 50%; background: #F6F4F1; color: #4B6B47; display: flex; align-items: center; justify-content: center; }
+  .kerst-note .kn-icon svg { width: 24px; height: 24px; }
+  .kerst-note .kn-icon svg[hidden] { display: none; }
+  .kerst-note[hidden] { display: none; }
+  @media (max-width: 600px) { .kerst-note { padding: 20px 18px; grid-template-columns: 1fr; row-gap: 10px; } .kerst-note .kn-icon { grid-row: auto; } .kerst-note.geen .kn-text { grid-row: auto !important; align-self: start !important; } .kerst-note .kn-title { align-self: start; } }
+  .kerst-note p { margin: 0; }
+  .kerst-note.geen .kn-text { align-self: center; grid-row: 1 / span 2; }
+  .kerst-note .kn-title { font-size: 15px; font-weight: 500; align-self: end; }
+  .kerst-note .kn-text { white-space: pre-line; font-size: 14px; line-height: 1.65; color: #5A5456; }
+  .kerst-note .btn { min-height: 38px; padding: 8px 16px; font-size: 13.5px; margin-top: 2px; }
+  #view-plan .actions:empty, #view-plan #result:empty { display: none; }
+  @container (min-width: 700px) {
+    .card .apt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin: 0; }
+    .card .apt-list li { margin: 0; padding: 7px 0; border-radius: 0; border-top: 1px solid rgba(34, 30, 32, 0.1); }
+    .card .apt-list li:nth-child(-n+2) { border-top-color: transparent; }
+    .card .apt-list li:hover { background: transparent; }
+    .card .checks { flex-direction: row; flex-wrap: wrap; column-gap: 20px; }
+    .card .checks .check { min-height: 32px; padding: 4px 0; }
+    .card #quote-lead { display: none; }
+    .card #view-quote .field { padding: 7px 12px; border-radius: 12px; gap: 2px; }
+    .card #view-quote .field input { font-size: 15px; min-height: 26px; }
+    .card #view-quote .field textarea { min-height: 26px; padding: 2px 0; }
+    .card #view-quote .summary { padding: 10px 14px; }
+    .card #view-quote > div { gap: 10px !important; }
+    .card #back-btn { min-height: 32px; padding: 2px 0; }
+    #view-plan .actions .btn { flex: 0 0 auto; min-height: 42px; }
+  }
+  .grid3 .field { padding: 7px 12px; border-radius: 12px; gap: 2px; }
+  .grid3 .field label { font-size: 12px; }
+  .grid3 .field input { font-size: 15px; min-height: 28px; }
+  .grid3 .stepper-row { padding: 4px 6px 4px 12px; border-radius: 12px; gap: 6px; }
+  .grid3 .stepper { gap: 6px; }
+  .grid3 .round { width: 40px; height: 40px; font-size: 18px; }
+  .grid3 .count { font-size: 18px; min-width: 18px; }
+  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid3 .search-btn { grid-column: 1 / -1; } .grid3 .stepper-row { grid-column: 1 / -1; } }
+  .grid3 > * { min-width: 0; }
+  /* Smal blok (mobiel): kleiner en rustiger, tekst netjes onder elkaar. */
+  @container (max-width: 480px) {
+    .card { padding: 10px; gap: 8px; }
+    .card .grid3 { gap: 6px; }
+    .card .grid3 .field { padding: 4px 10px; min-height: 0; }
+    .card .grid3 .field label { font-size: 11px; }
+    .card .grid3 .field input[type="date"] { font-size: 13px; min-height: 26px; }
+    .card .grid3 .stepper-row { padding: 2px 4px 2px 10px; }
+    .card .grid3 .stepper-row .label { font-size: 11px; }
+    .card .grid3 .round { width: 32px; height: 32px; font-size: 15px; }
+    .card .grid3 .count { font-size: 15px; }
+    .card .grid3 .search-btn { min-height: 38px; font-size: 13px; border-radius: 10px; }
+    .card .apt-info strong { font-size: 12.5px; }
+    .card .apt-meta { font-size: 11px; }
+    .card .apt-price { font-size: 12.5px; }
+    .card .result-title { font-size: 12.5px; }
+    .card .result .small { font-size: 11.5px; }
+    .card .result { padding: 10px 12px; gap: 4px; }
+    .card .result-title { font-size: 13px; align-items: flex-start; }
+    .card .result-title .dot { width: 7px; height: 7px; margin-top: 6px; }
+    .card .rt-text { display: flex; flex-direction: column; line-height: 1.35; }
+    .card .rt-sep { display: none; }
+    .card .rt-price { font-weight: 500; color: var(--muted); }
+    .card .result .small { font-size: 12px; }
+    .card .apt-list li:not([hidden]) {
+      display: grid; grid-template-columns: minmax(0, 1fr) 92px; grid-template-rows: auto auto;
+      column-gap: 12px; row-gap: 3px; align-items: center;
+      padding: 8px 0; margin: 0; border-radius: 0;
+    }
+    .card .apt-list li .apt-info { grid-column: 1; grid-row: 1 / span 2; }
+    .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; display: block; text-align: center; }
+    .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: start; justify-content: center; padding: 3px 0; }
+    .card .apt-info strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .apt-meta { font-size: 11.5px; }
+    .card .apt-meta b { display: block; white-space: normal; font-weight: 500; }
+    .card .apt-meta .sep { display: none; }
+    .card .apt-price { font-size: 13px; }
+    .card .apt-book { min-height: 28px; padding: 3px 14px; font-size: 12.5px; border-radius: 7px; }
+    .card .more-btn { font-size: 12px; min-height: 30px; }
+    .card #view-plan .actions { gap: 8px; }
+    .card #view-plan .actions .btn { min-height: 40px; font-size: 13px; padding: 8px 10px; flex: 1 1 auto; white-space: nowrap; }
+    .card .result-title { font-size: 13px; line-height: 1.35; }
+    .card #footnote { font-size: 11px; }
+  }
+  /* Smal blok (bijv. mobiel in Wix): aankomst en vertrek onder elkaar, zodat de datum altijd leesbaar is. */
+  @container (max-width: 400px) {
+    .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .grid3 .field { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; }
+    .grid3 .field label { flex: 0 0 auto; }
+    .grid3 .field input[type="date"] { width: auto; flex: 1 1 auto; text-align: right; font-size: 16px; }
+  }
+  .grid3 .field input[type="date"] { width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }
+  @media (max-width: 600px) {
+    .grid3 .search-btn { min-height: 46px; }
+    .apt-meta b { display: block; }
+    .apt-meta .sep { display: none; }
+    .grid3 .field input { font-size: 14px; }
+  }
+  .field {
+    display: flex; flex-direction: column; gap: 4px;
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px;
+    background: var(--card);
+  }
+  .field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(158, 6, 14, 0.15); }
+  .field label, .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field input, .field textarea {
+    border: none; outline: none; padding: 4px 0; background: transparent;
+    font: inherit; font-size: 16px; font-weight: 600; color: var(--ink);
+    min-height: 32px; min-width: 0; width: 100%;
+  }
+  .field textarea { font-weight: 400; resize: vertical; min-height: 64px; }
+  .field input[type="text"], .field input[type="email"], .field input[type="tel"] { font-weight: 500; }
+  .stepper-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px;
+  }
+  .stepper { display: flex; align-items: center; gap: 12px; }
+  .round {
+    width: 44px; height: 44px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--card);
+    font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer;
+  }
+  .round:disabled { opacity: 0.4; cursor: default; }
+  .count { font-family: var(--font, system-ui, sans-serif); font-size: 22px; font-weight: 700; min-width: 26px; text-align: center; }
+  .result { border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .result.free { background: var(--tint); }
+  .result.full, .result.neutral { background: var(--ground); }
+  .result-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--ok); flex-shrink: 0; }
+  .price { font-family: var(--font, system-ui, sans-serif); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .small { font-size: 13px; color: var(--muted); margin: 0; }
+  .tiny { font-size: 12px; color: var(--muted); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 44px; padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .chip span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  .chip:hover { border-color: var(--accent); }
+  .thumb { width: 56px; height: 42px; border-radius: 8px; background: #E4E0DE; flex-shrink: 0; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .more-btn { align-self: flex-start; background: none; border: none; padding: 6px 0; min-height: 36px; font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer; }
+  .apt-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .apt-list li {
+    display: flex; align-items: center; gap: 12px; padding: 8px; margin: 0 -8px;
+    border-top: 1px solid rgba(34, 30, 32, 0.1); border-radius: 10px; cursor: pointer;
+  }
+  .apt-list li:first-child { border-top-color: transparent; }
+  .apt-list li.active, .apt-list li:hover { background: rgba(255, 255, 255, 0.6); }
+  .apt-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .apt-meta { font-size: 12px; color: var(--muted); }
+  .apt-list li.preferred { background: rgba(255, 255, 255, 0.75); }
+  .pref-tag { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 7px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: #FFFFFF; border: 1px solid var(--accent); border-radius: 3px; white-space: nowrap; }
+  .pref-busy { margin: 2px 0 4px; }
+  .apt-info .pref-tag { color: var(--accent); font-size: 10px; }
+  .card .apt-list li.preferred { grid-column: 1 / -1; }
+  .card .apt-list li.preferred + li { border-top-color: transparent; }
+  .apt-meta b { color: var(--ink); font-weight: 600; }
+  .apt-meta i { font-style: normal; }
+  .apt-info strong { font-size: 14px; font-weight: 600; }
+  .apt-info span { font-size: 12px; color: var(--muted); }
+  .apt-info .apt-dates { color: var(--ink); font-weight: 600; margin-top: 2px; }
+  .apt-price { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .apt-book {
+    min-height: 36px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center;
+  }
+  .apt-book:hover { background: var(--accent-dark); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    flex: 1 1 160px; min-height: 46px; border-radius: 10px; padding: 10px 14px;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn.primary { background: var(--accent); color: #FFFFFF; border: none; }
+  .btn.primary:hover { background: var(--accent-dark); }
+  .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+  .btn.secondary:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .link-btn {
+    background: none; border: none; padding: 8px 0; min-height: 44px;
+    font: inherit; font-size: 15px; font-weight: 600; color: var(--accent);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  }
+  .summary { background: var(--ground); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .summary strong { font-size: 16px; }
+  .checks { display: flex; flex-direction: column; gap: 2px; border: none; margin: 0; padding: 0; }
+  .checks legend { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; padding: 0; }
+  .check { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; padding: 8px 0; font-size: 15px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+  .check.consent { font-size: 13px; color: var(--muted); min-height: 0; }
+  .check.consent input { width: 18px; height: 18px; }
+  .error { color: var(--error); font-size: 14px; margin: 0; }
+  .sent { text-align: center; align-items: center; padding: 20px 0 8px; display: flex; flex-direction: column; gap: 12px; }
+  .sent-icon { width: 64px; height: 64px; border-radius: 999px; background: var(--tint); display: flex; align-items: center; justify-content: center; }
+  .demo { font-size: 12px; color: var(--muted); background: var(--ground); border-radius: 8px; padding: 6px 10px; margin: 0; }
+  .loading { opacity: 0.55; transition: opacity 0.2s; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 420px) {
+    .card { padding: 20px; border-radius: 16px; }
+    h2 { font-size: 22px; }
+    .grid2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  /* Poppins oogt zwaarder dan Inter: alles een gewicht lichter. */
+  .btn, .search-btn, .apt-book, .more-btn, .link-btn, .chip { font-weight: 500 !important; }
+  .apt-info strong, .result-title, .apt-price, .count, .summary strong, h2 { font-weight: 500 !important; }
+  .field label, .label, .checks legend, .apt-meta b { font-weight: 400 !important; }
+  .field input { font-weight: 400 !important; }
+  @container (max-width: 480px) {
+    .card .apt-list li:not([hidden]) { padding: 6px 0; row-gap: 2px; }
+    .card #view-plan .actions .btn { min-height: 36px; font-size: 12.5px; }
+    .card #footnote { font-size: 10.5px; line-height: 1.4; }
+  }
+  /* Offerte, wachtlijst en bevestiging op mobiel: zelfde compacte stijl als zoekveld en resultaten. */
+  @container (max-width: 480px) {
+    .card #view-quote > div { gap: 10px !important; }
+    .card #back-btn { font-size: 12.5px; min-height: 28px; padding: 0; }
+    .card #view-quote h2, .card #view-sent h2 { font-size: 17px; }
+    .card #quote-lead, .card #sent-text { display: block; font-size: 12.5px; margin-top: 2px; }
+    .card #view-quote .summary { padding: 8px 12px; border-radius: 12px; gap: 1px; }
+    .card #view-quote .summary .label { font-size: 11px; }
+    .card #view-quote .summary strong { font-size: 13px; }
+    .card #view-quote .summary .small { font-size: 11.5px; }
+    .card #view-quote .grid2 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .card #view-quote .field { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 10px; border-radius: 12px; }
+    .card #view-quote .field label { font-size: 11px; flex: 0 0 auto; }
+    .card #view-quote .field input { font-size: 13px; min-height: 30px; text-align: right; flex: 1 1 auto; min-width: 0; }
+    .card #view-quote .field:has(textarea) { flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 10px; }
+    .card #view-quote .field textarea { font-size: 13px; min-height: 40px; padding: 0; }
+    .card #view-quote .checks { gap: 0; }
+    .card #view-quote .checks legend { font-size: 11px; margin-bottom: 2px; }
+    .card #view-quote .check { font-size: 12.5px; min-height: 30px; padding: 3px 0; gap: 8px; }
+    .card #view-quote .check input { width: 16px; height: 16px; }
+    .card #view-quote .check.consent { font-size: 11px; line-height: 1.4; }
+    .card #view-quote .error { font-size: 12px; }
+    .card #send-btn { min-height: 38px; font-size: 13px; border-radius: 10px; width: 100%; }
+    .card #view-sent .sent { padding: 10px 0 4px; gap: 8px; }
+    .card #view-sent .sent-icon { width: 44px; height: 44px; }
+    .card #view-sent .sent-icon svg { width: 22px; height: 22px; }
+    .card #again-btn { min-height: 36px; font-size: 12.5px; }
+  }
+  /* Eigen kalender (in plaats van de browserkalender met rode weekenddagen). */
+  .date-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0;
+    border: none; background: transparent; padding: 4px 0; margin: 0; cursor: pointer; text-align: left;
+    font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); min-height: 28px;
+  }
+  .date-btn svg { flex-shrink: 0; color: var(--muted); }
+  .field.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(158, 6, 14, 0.12); }
+  .cal {
+    border: 1px solid var(--line); border-radius: 14px; padding: 10px; background: #FFFFFF;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cal-hint { font-size: 12px; color: var(--muted); margin: 0; }
+  .cal-months { display: grid; grid-template-columns: repeat(var(--cal-cols, 1), minmax(0, 1fr)); gap: 16px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cal-title { font-size: 14px; font-weight: 500; text-transform: capitalize; text-align: center; flex: 1 1 auto; }
+  .cal-nav {
+    width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-strong); background: #FFFFFF;
+    color: var(--ink); cursor: pointer; font: inherit; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .cal-nav:disabled { opacity: 0.35; cursor: default; }
+  .cal-nav.ghost { visibility: hidden; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .cal-wd { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 0 4px; text-transform: lowercase; }
+  .cal-day {
+    height: 34px; border: none; border-radius: 8px; background: transparent; color: var(--ink);
+    font: inherit; font-size: 13px; cursor: pointer; padding: 0;
+  }
+  .cal-day:hover:not(:disabled) { background: var(--tint); }
+  .cal-day:disabled { color: #BDB7B5; cursor: default; }
+  .cal-day.today { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .cal-day.in-range { background: #E6F3E1; border-radius: 0; }
+  .cal-day.start, .cal-day.end { background: #A9D69B; color: #1F3D17; font-weight: 600; }
+  .cal-day.in-range:hover:not(:disabled) { background: #D3EBCB; }
+  .cal-day.start { border-radius: 8px 0 0 8px; }
+  .cal-day.end { border-radius: 0 8px 8px 0; }
+  .cal-day.start.end { border-radius: 8px; }
+  .cal-empty { height: 34px; }
+  @container (max-width: 480px) {
+    .card .date-btn { font-size: 13px; min-height: 26px; justify-content: flex-end; text-align: right; }
+    .card .cal { padding: 8px; border-radius: 12px; }
+    .card .cal-day, .card .cal-empty { height: 32px; font-size: 12.5px; }
+    .card .cal-title { font-size: 13px; }
+  }
+  button.apt-book { border: none; cursor: pointer; font-family: inherit; }
+  .apt-quote { background: #FFFFFF !important; color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+  .apt-quote:hover { background: var(--tint) !important; }
+  .combo-intro { margin: 8px 0 0; }
+  /* Appartementpagina (?apt=…): alleen data + knop, direct naar dat appartement in Lighthouse. */
+  .apt-mode .grid3 .stepper-row { display: none; }
+  /* Op een appartementpagina vlak in de tekst: geen kaart, schaduw of witruimte eromheen. */
+  body.apt-mode { padding: 0; }
+  .apt-mode .card { box-shadow: none; padding: 0; border-radius: 0; background: transparent; max-width: none; }
+  .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  /* Op een appartementpagina al vanaf ±440 px breed alles op één regel. */
+  @container (min-width: 440px) {
+    .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important; }
+    .apt-mode .grid3 .search-btn { grid-column: auto !important; padding: 0 18px; }
+    .apt-mode .grid3 .field { flex-direction: column !important; align-items: stretch !important; padding: 6px 12px !important; }
+    .apt-mode .date-btn { justify-content: space-between !important; text-align: left !important; font-size: 14px !important; }
+  }
+  @container (max-width: 439px) { .apt-mode .grid3 { grid-template-columns: minmax(0, 1fr) !important; } .apt-mode .grid3 .search-btn { grid-column: auto !important; } }
+  /* Sneller reageren op telefoons: geen wachttijd voor dubbeltikken-zoomen. */
+  button, a, .field, .cal-day { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  /* ---------- pop-up op de website (?popup=1) ---------- */
+  html.popup body { padding: 0; }
+  html.popup .card { border-radius: 0; box-shadow: none; max-width: none; padding: 22px 24px 24px; gap: 12px; }
+  html.popup #plan-title { position: static; width: auto; height: auto; margin: 0 48px 2px 0; overflow: visible; clip: auto; white-space: normal; }
+  html.popup .card #quote-lead { display: block; }
+  html.popup .card #view-quote h2 { margin-right: 48px; }
+  html.popup .card .checks { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  html.popup .card .checks .check { min-height: 34px; padding: 3px 0; }
+  html.popup .card h2 { font-size: 20px; }
+  @media (max-width: 480px) { html.popup .card { padding: 18px 16px 20px; } }
+  /* pop-up: scrollbaar, resultaten netjes uitgelijnd, zelfde lettergrootte voor data en aantal personen */
+  html.popup, html.popup body { overflow-y: auto; overflow-x: hidden; }
+  html.popup .card .date-btn, html.popup .card .grid3 .count, html.popup .card .grid3 .stepper-row .count { font-size: 16px; font-weight: 500; }
+  html.popup .card .apt-list li:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 124px; column-gap: 12px; row-gap: 4px; align-items: center; width: 100%; margin: 0; padding: 10px 0;
+  }
+  html.popup .card .apt-list li .apt-info { grid-column: 1; grid-row: 1 / span 2; }
+  html.popup .card .apt-list li .apt-price { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; text-align: center; font-size: 16px; }
+  html.popup .card .apt-list li .apt-book { grid-column: 2; grid-row: 2; justify-self: stretch; align-self: start; justify-content: center; }
+  @container (min-width: 700px) { html.popup .card .apt-list { align-items: start; } }
+  html.popup .card .apt-list li:has(.apt-photo:not([hidden])) { grid-column: 1 / -1; }
+  html.popup .card .apt-list li .apt-photo { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+
+  /* Nieuwe website (?site=nieuw): hoeken en letterdikte zoals de knoppen op mallnbach.com */
+  html.site-nieuw .card, html.site-nieuw .field, html.site-nieuw .stepper-row, html.site-nieuw .search-btn,
+  html.site-nieuw .result, html.site-nieuw .summary, html.site-nieuw button, html.site-nieuw input,
+  html.site-nieuw select, html.site-nieuw textarea, html.site-nieuw .apt-book, html.site-nieuw .thumb,
+  html.site-nieuw .demo, html.site-nieuw .cal, html.site-nieuw .cal-nav { border-radius: 4px !important; }
+  html.site-nieuw .cal-day.in-range { border-radius: 0 !important; }
+  html.site-nieuw .cal-day.start { border-radius: 4px 0 0 4px !important; }
+  html.site-nieuw .cal-day.end { border-radius: 0 4px 4px 0 !important; }
+  html.site-nieuw .cal-day.start.end { border-radius: 4px !important; }
+  html.site-nieuw .grid3 .field, html.site-nieuw .grid3 .stepper-row, html.site-nieuw .card .grid3 .search-btn { border-radius: 4px !important; }
+  html.site-nieuw .dot, html.site-nieuw .sent-icon { border-radius: 999px !important; }
+  html.site-nieuw h2, html.site-nieuw .count, html.site-nieuw .price { font-weight: 600; }
+  html.site-nieuw .search-btn, html.site-nieuw .field label, html.site-nieuw .label, html.site-nieuw .result-title,
+  html.site-nieuw .more-btn, html.site-nieuw .apt-meta b, html.site-nieuw .apt-info strong, html.site-nieuw .apt-info .apt-dates,
+  html.site-nieuw .apt-price, html.site-nieuw .checks legend, html.site-nieuw button { font-weight: 500; }
+
+  /* Klikbare appartementnaam met foto */
+  .apt-name { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(34,30,32,0.35); text-underline-offset: 3px; }
+  .apt-name:hover, .apt-name[aria-expanded="true"] { text-decoration-color: currentColor; }
+  .apt-name:focus-visible { outline: 2px solid var(--red, #4B6B47); outline-offset: 2px; border-radius: 2px; }
+  .apt-list li { flex-wrap: wrap; }
+  .apt-photo { flex: 1 0 100%; grid-column: 1 / -1; margin: 8px 0 4px; }
+  .apt-photo[hidden] { display: none; }
+  /* align-items: start alleen bij 2 kolommen; in 1 kolom zou elke rij krimpen tot de breedte van de foto */
+  .card .apt-list { align-items: stretch; }
+  @container (min-width: 700px) { .card .apt-list:has(.apt-photo:not([hidden])) { align-items: start; } }
+  .apt-photo img { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; }
+  html.site-nieuw .apt-photo img, html.site-nieuw .btn, html.site-nieuw a.btn { border-radius: 4px !important; }
+
+  /* ---------- Nieuwe website: horizontale balk in lichtgrijs, naar voorbeeld van chaletwk.com ---------- */
+  .bar-title { display: none; }
+  html.site-nieuw .card { background: rgba(245, 244, 243, 0.55); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.18); }
+  html.site-nieuw .card:has(#result:not(:empty)), html.site-nieuw .card:has(#view-quote:not([hidden])), html.site-nieuw .card:has(#view-sent:not([hidden])) { background: #F2F0EF; }
+  html.site-nieuw .field, html.site-nieuw .stepper-row { background: rgba(244, 242, 241, 0.92); border-color: transparent; }
+  html.site-nieuw .field:focus-within, html.site-nieuw .field.active { background: #FFFFFF; border-color: var(--accent); }
+  html.site-nieuw .round { border-color: transparent; background: transparent; }
+  html.site-nieuw .round:hover:not(:disabled) { background: rgba(34, 30, 32, 0.08); }
+  html.site-nieuw .search-btn { text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+  html.site-nieuw .result, html.site-nieuw .result.free, html.site-nieuw .result.full, html.site-nieuw .result.neutral { background: rgba(244, 242, 241, 0.92); border: 1px solid var(--line); }
+  html.site-nieuw .summary, html.site-nieuw .demo { background: rgba(244, 242, 241, 0.92); }
+  html.site-nieuw #result:not(:empty) { border-top: 1px solid var(--line); padding-top: 12px; }
+  html.site-nieuw .apt-list li.active, html.site-nieuw .apt-list li:hover { background: rgba(255, 255, 255, 0.7); }
+  html.site-nieuw .btn.secondary { background: #FFFFFF; }
+  @container (min-width: 760px) {
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card { padding: 14px 18px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto auto; gap: 10px; align-items: stretch;
+    }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .bar-title {
+      display: block; margin: 0; align-self: center; padding-right: 8px;
+      font-size: 16px; font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--ink);
+    }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field { padding: 6px 14px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .date-btn { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { padding: 6px 14px; gap: 2px; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 400; line-height: 1.3; margin-top: 1px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .stepper { gap: 10px; margin-left: -8px; margin-top: 3px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .round { width: 30px; height: 30px; font-size: 17px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { padding: 0 30px; }
+  }
+
+  /* Resultaten, offerte, wachtlijst en bevestiging: effen lichtgrijze kaart met witte velden en blokken. */
+  html.site-nieuw .card:has(#result:not(:empty)) .field, html.site-nieuw .card:has(#result:not(:empty)) .stepper-row,
+  html.site-nieuw .card:has(#view-quote:not([hidden])) .field, html.site-nieuw .card:has(#view-quote:not([hidden])) .stepper-row { background: #FFFFFF; border-color: var(--line); }
+  html.site-nieuw .card:has(#result:not(:empty)) .field:focus-within, html.site-nieuw .card:has(#view-quote:not([hidden])) .field:focus-within,
+  html.site-nieuw .card:has(#result:not(:empty)) .field.active { border-color: var(--accent); }
+  html.site-nieuw .result, html.site-nieuw .result.free, html.site-nieuw .result.full, html.site-nieuw .result.neutral,
+  html.site-nieuw .summary, html.site-nieuw .demo { background: #FFFFFF; border: 1px solid var(--line); }
+  /* mobiel: zoekbalk op de homepage: doorzichtig grijs zoals eerst, grotere tekst, lettertype van de site */
+  @media (max-width: 600px) {
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card:not(:has(#result:not(:empty))):not(:has(#view-quote:not([hidden]))):not(:has(#view-sent:not([hidden]))) {
+      background: rgba(245, 244, 243, 0.55); box-shadow: 0 8px 28px rgba(34, 30, 32, 0.18); padding: 16px;
+    }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 { gap: 10px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field,
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { background: rgba(244, 242, 241, 0.92); border-color: transparent; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 :is(.field, .stepper-row, button, input, label, span, div) { font-family: var(--font) !important; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field label { color: var(--ink); font-weight: 500; font-size: 15px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .field :is(.date-btn, input, span:not(.ico)) { font-size: 16px; font-weight: 500; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { font-size: 19px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .label { font-size: 15px; font-weight: 500; color: var(--ink); }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .count { font-size: 21px; font-weight: 500; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 15px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { grid-column: 1 / -1; }
+  }
+  /* volwassenen en kinderen pas tonen na het zoeken; tot dan vullen de datums de balk */
+  .card:not(.searched) .grid3 .stepper-row { display: none !important; }
+  @container (min-width: 760px) {
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card:not(.searched) .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 601px) { body:not(.apt-mode) .card:not(.searched) .grid3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } }
+  /* computer: Nu boeken en Aanvragen even breed en even hoog, zodat prijzen en knoppen onder elkaar staan */
+  @media (min-width: 601px) {
+    html:not(.popup) .card .apt-list li .apt-book { box-sizing: border-box; flex: 0 0 128px; width: 128px; height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0; white-space: nowrap; }
+    html:not(.popup) .card .apt-list li .apt-book:not(.apt-quote) { border: 1px solid var(--accent); }
+  }
+  /* elk resultaat in een eigen vak, zodat duidelijk is welke prijs en knop bij welk appartement horen */
+  .card .apt-list { gap: 10px !important; }
+  .card .apt-list li:not([hidden]) { border: 1px solid var(--line-strong) !important; border-radius: 6px !important; padding: 10px 12px !important; margin: 0 !important; background: #F6F4F1 !important; }
+  .card .apt-list li.preferred:not([hidden]) { border-color: var(--accent) !important; }
+</style>
+</head>
+<body>
+<div class="card" id="widget">
+
+  <!-- STAP 1: ZOEKEN -->
+  <section id="view-plan" aria-labelledby="plan-title">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2 id="plan-title" class="sr-only" data-i18n="title_sr">Beschikbaarheid zoeken</h2>
+      <div class="grid3">
+        <div class="field">
+          <label for="arrival-btn" data-i18n="arrival">Aankomst</label>
+          <input id="arrival" type="hidden"><button type="button" class="date-btn" id="arrival-btn" aria-haspopup="dialog"></button>
+        </div>
+        <div class="field">
+          <label for="departure-btn" data-i18n="departure">Vertrek</label>
+          <input id="departure" type="hidden"><button type="button" class="date-btn" id="departure-btn" aria-haspopup="dialog"></button>
+        </div>
+      <div class="stepper-row">
+        <span class="label" id="adults-label" data-i18n="adults_short">Volwassenen</span>
+        <div class="stepper" role="group" aria-labelledby="adults-label">
+          <button type="button" class="round" id="adults-minus" data-i18n-aria="adults_less" aria-label="Minder volwassenen">−</button>
+          <span class="count" id="adults-count" aria-live="polite">2</span>
+          <button type="button" class="round" id="adults-plus" data-i18n-aria="adults_more" aria-label="Meer volwassenen">+</button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <span class="label" id="kids-label" data-i18n="kids_short">Kinderen &lt;15</span>
+        <div class="stepper" role="group" aria-labelledby="kids-label">
+          <button type="button" class="round" id="kids-minus" data-i18n-aria="kids_less" aria-label="Minder kinderen">−</button>
+          <span class="count" id="kids-count" aria-live="polite">0</span>
+          <button type="button" class="round" id="kids-plus" data-i18n-aria="kids_more" aria-label="Meer kinderen">+</button>
+        </div>
+      </div>
+      <button type="button" class="search-btn" id="search-btn" data-i18n="search">Zoeken</button>
+      </div>
+
+      <div id="result" aria-live="polite"></div>
+      <div id="kerst-note" class="kerst-note" hidden><span class="kn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><svg class="kn-kerst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M12 3l1.8 3.6-1.8-.6-1.8.6z"/><path d="M12 6.5L7.5 12h2.2L5.5 17h13l-4.2-5h2.2z"/><path d="M12 17v3.5M10 20.5h4"/></svg></span><p class="kn-title"></p><p class="kn-text"></p></div>
+
+      <div class="actions" id="plan-actions"></div>
+      <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n. vanaf 15 jaar).</p>
+    </div>
+  </section>
+
+  <!-- STAP 2: OFFERTE -->
+  <section id="view-quote" aria-labelledby="quote-title" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <button type="button" class="link-btn" id="back-btn"><span aria-hidden="true">‹</span> <span data-i18n="back">Terug naar beschikbaarheid</span></button>
+      <div class="q-head">
+        <h2 id="quote-title">Vrijblijvende offerte</h2>
+        <p class="lead" id="quote-lead">Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.</p>
+      </div>
+
+      <div class="summary">
+        <span class="label" data-i18n="period">Jouw gewenste periode</span>
+        <strong id="quote-summary"></strong>
+        <span class="small" id="quote-deadline"></span>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="q-arrival-btn" data-i18n="arrival">Aankomst</label>
+          <input id="q-arrival" type="hidden"><button type="button" class="date-btn" id="q-arrival-btn" aria-haspopup="dialog"></button>
+        </div>
+        <div class="field">
+          <label for="q-departure-btn" data-i18n="departure">Vertrek</label>
+          <input id="q-departure" type="hidden"><button type="button" class="date-btn" id="q-departure-btn" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+
+      <fieldset class="checks">
+        <legend data-i18n="possible">Wat is voor jou mogelijk?</legend>
+        <label class="check"><input type="checkbox" id="q-flexible" checked> <span data-i18n="flex">Mijn data zijn flexibel (± een paar dagen)</span></label>
+        <label class="check"><input type="checkbox" id="q-combine"> <span data-i18n="combine">Twee appartementen combineren is prima</span></label>
+        <label class="check"><input type="checkbox" id="q-waitlist"> <span data-i18n="waitlist_check">Zet me op de wachtlijst als er iets vrijkomt</span></label>
+      </fieldset>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="q-name" data-i18n="name">Naam</label>
+          <input id="q-name" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="q-email" data-i18n="email">E-mail</label>
+          <input id="q-email" type="email" autocomplete="email">
+        </div>
+      </div>
+      <div class="grid2">
+      <div class="field">
+        <label for="q-phone" data-i18n="phone">Telefoon of WhatsApp (optioneel)</label>
+        <input id="q-phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="q-message" data-i18n="message">Wensen of vragen (optioneel)</label>
+        <textarea id="q-message" rows="1" data-i18n-ph="message_ph" placeholder="Bijv. kinderbedje, aankomst per trein, voorkeur appartement"></textarea>
+      </div>
+      </div>
+
+      <label class="check consent"><input type="checkbox" id="q-consent"> <span><span data-i18n="consent">Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden.</span> <a data-i18n="privacy" href="https://www.mallnbach.com/datenschutz-impressum" target="_blank" rel="noopener" style="color:var(--accent)">Datenschutz</a></span></label>
+
+      <p class="error" id="quote-error" role="alert" hidden></p>
+      <button type="button" class="btn primary" id="send-btn" style="flex: 0 0 auto">Voorstel op maat</button>
+    </div>
+  </section>
+
+  <!-- STAP 3: VERSTUURD -->
+  <section id="view-sent" hidden>
+    <div class="sent">
+      <div class="sent-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B6B47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2 data-i18n="sent_title">Offerte aangevraagd</h2>
+      <p class="lead" id="sent-text" style="max-width:400px"></p>
+      <p class="error" id="sent-error" role="alert" hidden></p>
+      <button type="button" class="btn secondary" id="again-btn" style="flex:0 0 auto" data-i18n="back">Terug naar beschikbaarheid</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ======================= INSTELLINGEN ======================= */
+const CONFIG = {
+  bookingUrl: 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz',
+  // Zelfde links als in de offertetool (Mallnbach-Apartments/quote):
+  searchUrl: 'https://bookingengine.mylighthouse.com/9219/Rooms/Select',   // alle appartementen, data ingevuld
+  roomUrl: 'https://bookingengine.mylighthouse.com/mallnbach-apartments-mallnitz', // één appartement
+  selectUrl: 'https://bookingengine.mylighthouse.com/v2/mallnbach-apartments-mallnitz/Rooms/Select', // appartement + data
+  bookingLanguage: 'nl',
+  occupancyUrl: 'https://raw.githubusercontent.com/Mallnbach-Apartments/quote/main/data/bezet.json', // leeg = demo-modus
+  contactEmail: 'info@mallnbach.com',  // hier komen de offerte-aanvragen binnen (via FormSubmit)
+  maxGuests: 12,
+  replyWithinDays: 1,         // "je ontvangt uiterlijk ... een voorstel"
+  defaultNights: 7
+};
+
+/* ======================= TALEN ======================= */
+// Taal via ?lang=nl|de|en in de link (Custom Element: neemt de taal van de Wix-pagina over).
+const LANG = (() => {
+  const l = (new URLSearchParams(location.search).get('lang') || 'nl').slice(0, 2).toLowerCase();
+  return ['nl', 'de', 'en'].includes(l) ? l : 'nl';
+})();
+const LOCALE = { nl: 'nl-NL', de: 'de-DE', en: 'en-GB' }[LANG];
+CONFIG.bookingLanguage = LANG;
+
+const I18N = {
+  nl: {
+    title_sr: 'Beschikbaarheid zoeken', bar_title: 'Boek je vakantie', arrival: 'Aankomst', departure: 'Vertrek', adults_short: 'Volwassenen', kids_short: 'Kinderen <15',
+    adults_less: 'Minder volwassenen', adults_more: 'Meer volwassenen', kids_less: 'Minder kinderen onder 15', kids_more: 'Meer kinderen onder 15', search: 'Zoeken',
+    footnote: 'Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n. vanaf 15 jaar).',
+    back: 'Terug naar beschikbaarheid', period: 'Jouw gewenste periode', possible: 'Wat is voor jou mogelijk?',
+    flex: 'Mijn data zijn flexibel (± een paar dagen)', combine: 'Twee appartementen combineren is prima',
+    waitlist_check: 'Zet me op de wachtlijst als er iets vrijkomt', name: 'Naam', email: 'E-mail',
+    phone: 'Telefoon of WhatsApp (optioneel)', message: 'Wensen of vragen (optioneel)',
+    message_ph: 'Bijv. kinderbedje, aankomst per trein, voorkeur appartement',
+    consent: 'Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden.',
+    privacy: 'Privacyverklaring', sent_title: 'Aanvraag verstuurd',
+    quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
+    wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
+    dicht_title: 'Deze data zijn nog niet te boeken', dicht_text: 'Onze kalender voor deze periode is nog niet open. Wil je toch komen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
+    geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en vraag een voorstel op maat aan, dan kijken wij met je mee of er nog mogelijkheden zijn.',
+    kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
+    send_quote: 'Voorstel op maat', send_wait: 'Op de wachtlijst zetten',
+    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
+    apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
+    book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
+    on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
+    err_dates: 'Kies je aankomst- en vertrekdatum.', err_order: 'Kies een vertrekdatum na de aankomstdatum.',
+    err_past: 'Kies een aankomstdatum vanaf vandaag.',
+    err_load: 'De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.',
+    nothing: 'Op {r} is niets vrij voor {g}', alt_intro: 'Wel vrij rond jouw data:',
+    combo: 'Wel vrij op jouw data: {names} samen, {p}. Vraag hiervoor een offerte aan.',
+    combo_intro: 'Wel vrij op jouw data, met twee appartementen samen:', combo_head: 'Op {r} is er plek voor {g} met twee appartementen samen:', combo_head_3: 'Op {r} is er plek voor {g} met drie appartementen samen:', alt_intro_single: 'Of één appartement rond jouw data:', combo_intro_3: 'Wel vrij op jouw data, met drie appartementen samen:', combo_btn: 'Offerte',
+    group: 'Op deze data is geen combinatie van appartementen vrij voor jouw groep. Vraag een offerte aan, dan zoeken wij mee.',
+    pick_dates: 'Kies je data hieronder', deadline: 'Je ontvangt uiterlijk {d} een persoonlijk voorstel.',
+    q_err_dates: 'Kies een aankomst- en vertrekdatum, met vertrek na aankomst.', q_err_name: 'Vul je naam in.',
+    q_err_email: 'Vul een geldig e-mailadres in.', q_err_consent: 'Geef toestemming om je gegevens te gebruiken voor deze aanvraag.',
+    sending: 'Bezig met versturen…', sent_text: 'Bedankt, {n}. Je ontvangt uiterlijk {d} een persoonlijk voorstel op {e}.',
+    sent_text_wait: 'Bedankt, {n}. Je staat op de wachtlijst. Komt er iets vrij, dan sturen we je een bericht op {e}.',
+    send_fail: 'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar {e}.'
+  },
+  de: {
+    title_sr: 'Verfügbarkeit suchen', bar_title: 'Buche deinen Urlaub', arrival: 'Anreise', departure: 'Abreise', adults_short: 'Erwachsene', kids_short: 'Kinder <15',
+    adults_less: 'Weniger Erwachsene', adults_more: 'Mehr Erwachsene', kids_less: 'Weniger Kinder unter 15', kids_more: 'Mehr Kinder unter 15', search: 'Suchen',
+    footnote: 'Preise inkl. Endreinigung, Schadensversicherung und Kurtaxe (€ 4,50 pro Person ab 15 Jahren und Nacht).',
+    back: 'Zurück zur Verfügbarkeit', period: 'Dein Wunschzeitraum', possible: 'Was ist für dich möglich?',
+    flex: 'Meine Reisedaten sind flexibel (± ein paar Tage)', combine: 'Zwei Apartments zu kombinieren ist in Ordnung',
+    waitlist_check: 'Auf die Warteliste setzen, falls etwas frei wird', name: 'Name', email: 'E-Mail',
+    phone: 'Telefon oder WhatsApp (optional)', message: 'Wünsche oder Fragen (optional)',
+    message_ph: 'z. B. Babybett, Anreise mit dem Zug, Wunschapartment',
+    consent: 'Ich bin einverstanden, dass Mallnbach Apartments meine Daten zur Beantwortung dieser Anfrage verwendet.',
+    privacy: 'Datenschutz', sent_title: 'Anfrage gesendet',
+    quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für dich und schicken dir ein persönliches Angebot mit Buchungslink.',
+    wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu deinen Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfährst du es als Erste:r.',
+    dicht_title: 'Diese Daten sind noch nicht buchbar', dicht_text: 'Unser Kalender für diesen Zeitraum ist noch nicht geöffnet. Möchtest du trotzdem kommen? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
+    geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und frag einen Vorschlag nach Maß an, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
+    kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
+    send_quote: 'Vorschlag nach Maß', send_wait: 'Auf die Warteliste setzen',
+    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
+    apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
+    book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
+    on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
+    err_dates: 'Bitte wähle dein An- und Abreisedatum.', err_order: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
+    err_past: 'Bitte wähle ein Anreisedatum ab heute.',
+    err_load: 'Die Verfügbarkeit konnte nicht geladen werden. Frag ein unverbindliches Angebot an, wir prüfen es gern für dich.',
+    nothing: 'Im Zeitraum {r} ist für {g} leider nichts frei', alt_intro: 'Frei rund um deine Reisedaten:',
+    combo: 'Zu deinen Reisedaten frei: {names} zusammen, {p}. Frag dafür ein Angebot an.',
+    combo_intro: 'Zu deinen Reisedaten frei, mit zwei Apartments zusammen:', combo_head: 'Von {r} ist Platz für {g} mit zwei Apartments zusammen:', combo_head_3: 'Von {r} ist Platz für {g} mit drei Apartments zusammen:', alt_intro_single: 'Oder ein Apartment rund um deine Reisedaten:', combo_intro_3: 'Zu deinen Reisedaten frei, mit drei Apartments zusammen:', combo_btn: 'Anfragen',
+    group: 'Zu diesen Reisedaten ist keine Kombination von Apartments für deine Gruppe frei. Frag ein Angebot an, wir suchen gern mit.',
+    pick_dates: 'Wähle unten deine Reisedaten', deadline: 'Du erhältst spätestens am {d} ein persönliches Angebot.',
+    q_err_dates: 'Bitte wähle An- und Abreisedatum, mit Abreise nach Anreise.', q_err_name: 'Bitte gib deinen Namen ein.',
+    q_err_email: 'Bitte gib eine gültige E-Mail-Adresse ein.', q_err_consent: 'Bitte stimm der Verwendung deiner Daten für diese Anfrage zu.',
+    sending: 'Wird gesendet…', sent_text: 'Vielen Dank, {n}. Du erhältst spätestens am {d} ein persönliches Angebot an {e}.',
+    sent_text_wait: 'Vielen Dank, {n}. Du stehst auf der Warteliste. Wird etwas frei, schreiben wir dir an {e}.',
+    send_fail: 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es erneut oder schreib an {e}.'
+  },
+  en: {
+    title_sr: 'Check availability', bar_title: 'Book your holiday', arrival: 'Arrival', departure: 'Departure', adults_short: 'Adults', kids_short: 'Under 15',
+    adults_less: 'Fewer adults', adults_more: 'More adults', kids_less: 'Fewer children under 15', kids_more: 'More children under 15', search: 'Search',
+    footnote: 'Prices include cleaning, damage insurance and tourist tax (€4.50 per person aged 15+ per night).',
+    back: 'Back to availability', period: 'Your preferred dates', possible: 'What works for you?',
+    flex: 'My dates are flexible (± a few days)', combine: 'Two apartments combined is fine',
+    waitlist_check: 'Add me to the waiting list if something becomes available', name: 'Name', email: 'Email',
+    phone: 'Phone or WhatsApp (optional)', message: 'Requests or questions (optional)',
+    message_ph: 'E.g. cot, arriving by train, preferred apartment',
+    consent: 'I agree that Mallnbach Apartments may use my details to respond to this request.',
+    privacy: 'Privacy policy', sent_title: 'Request sent',
+    quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
+    wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
+    dicht_title: 'These dates cannot be booked yet', dicht_text: 'Our calendar for this period is not open yet. Would you still like to come? We are happy to put together a tailored proposal for you: use the button below.',
+    geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and ask for a tailored proposal, and we will look with you to see whether there are still options.',
+    kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
+    send_quote: 'Tailored proposal', send_wait: 'Join the waiting list',
+    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
+    apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
+    book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
+    on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
+    err_dates: 'Please choose your arrival and departure dates.', err_order: 'Please choose a departure date after your arrival date.',
+    err_past: 'Please choose an arrival date from today onwards.',
+    err_load: 'Availability could not be loaded. Request a free quote and we will check it for you.',
+    nothing: 'Nothing is available on {r} for {g}', alt_intro: 'Available around your dates:',
+    combo: 'Available on your dates: {names} together, {p}. Request a quote for this option.',
+    combo_intro: 'Available on your dates with two apartments together:', combo_head: 'On {r} there is room for {g} with two apartments together:', combo_head_3: 'On {r} there is room for {g} with three apartments together:', alt_intro_single: 'Or one apartment around your dates:', combo_intro_3: 'Available on your dates with three apartments together:', combo_btn: 'Quote',
+    group: 'No combination of apartments is available for your group on these dates. Request a quote and we will look for options.',
+    pick_dates: 'Choose your dates below', deadline: 'You will receive a personal offer by {d} at the latest.',
+    q_err_dates: 'Please choose arrival and departure dates, with departure after arrival.', q_err_name: 'Please enter your name.',
+    q_err_email: 'Please enter a valid email address.', q_err_consent: 'Please agree to the use of your details for this request.',
+    sending: 'Sending…', sent_text: 'Thank you, {n}. You will receive a personal offer at {e} by {d} at the latest.',
+    sent_text_wait: 'Thank you, {n}. You are on the waiting list. If something becomes available, we will email you at {e}.',
+    send_fail: 'Your request could not be sent. Please try again or email {e}.'
+  }
+};
+function t(key, vars) {
+  let s = (I18N[LANG] && I18N[LANG][key]) || I18N.nl[key] || key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+const plural = (n, one, many) => n + ' ' + t(n === 1 ? one : many);
+function applyStaticTexts() {
+  document.documentElement.lang = LANG;
+  document.title = t('title_sr') + ' – Mallnbach Apartments';
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+}
+/* ===================================================== */
+
+/* Pas aan zodra Lighthouse bevestigt hoe data/personen in de link mee kunnen. */
+/* Datum zoals Lighthouse hem verwacht: jaar-maand-dag zonder voorloopnullen (2027-1-9). */
+function lighthouseDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return y + '-' + m + '-' + d;
+}
+const LANG_CODES = { nl: 'nl-NL', de: 'de-DE', en: 'en-GB' };
+function buildBookingUrl(arrival, departure, guests, room) {
+  // Lighthouse v2-pagina: met Room= opent het gekozen appartement, met de data al ingevuld.
+  // Zonder Room= toont dezelfde pagina alle vrije appartementen voor die data.
+  const q = new URLSearchParams();
+  if (arrival) q.set('Arrival', lighthouseDate(arrival));
+  if (departure) q.set('Departure', lighthouseDate(departure));
+  if (room) q.set('Room', room);
+  q.set('language', LANG_CODES[CONFIG.bookingLanguage] || 'nl-NL');
+  return CONFIG.selectUrl + '?' + q.toString();
+}
+/* ============================================================ */
+
+const DEMO = !CONFIG.occupancyUrl;
+const DAY = 86400000;
+const $ = (id) => document.getElementById(id);
+
+const state = { arrival: '', departure: '', guests: 2, children: 0, kind: 'algemeen', lastResult: null, reqId: 0 };
+
+/* ---------- bezoekersmeting ----------
+   Geeft de website door wat er gezocht en geklikt wordt (nooit naam, e-mail of andere gegevens van de gast).
+   De website telt het mee via meting.js. */
+const beginData = { arrival: '', departure: '' };
+function meet(n, extra) {
+  if (window.parent === window) return;
+  window.parent.postMessage(Object.assign({ type: 'mallnbach-meting', n: n, arrival: state.arrival, departure: state.departure, guests: state.guests }, extra), '*');
+}
+let zoekWacht = null, zoekTimer;
+function meetZoek(result, free) {
+  // Even wachten: wie het aantal personen verandert, doet één zoekopdracht en geen vijf.
+  zoekWacht = { arrival: state.arrival, departure: state.departure, guests: state.guests, result: result, free: free,
+    std: state.arrival === beginData.arrival && state.departure === beginData.departure };
+  clearTimeout(zoekTimer); zoekTimer = setTimeout(meetZoekNu, 1500);
+}
+function meetZoekNu() { clearTimeout(zoekTimer); if (zoekWacht) { const z = zoekWacht; zoekWacht = null; meet('zoek', z); } }
+window.addEventListener('pagehide', meetZoekNu);
+
+/* ---------- datumhulpjes ---------- */
+const toD = (iso) => new Date(iso + 'T00:00:00Z');
+const toIso = (d) => d.toISOString().slice(0, 10);
+const addDays = (iso, n) => toIso(new Date(toD(iso).getTime() + n * DAY));
+const nightsBetween = (a, b) => Math.round((toD(b) - toD(a)) / DAY);
+const fmtShort = (iso) => {
+  const parts = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatToParts(toD(iso));
+  const day = parts.find((x) => x.type === 'day').value;
+  const month = parts.find((x) => x.type === 'month').value.replace(/\.$/, '');
+  return LANG === 'de' ? day + '. ' + month : day + ' ' + month;
+};
+const fmtLong = (iso) => toD(iso).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const eur = (n) => LANG === 'en' ? '€' + Math.round(n).toLocaleString('en-GB') : '€\u00a0' + Math.round(n).toLocaleString(LOCALE);
+const price = (n) => (n === null || n === undefined) ? t('on_request') : eur(n);
+function todayIso() {
+  const now = new Date();
+  return toIso(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+}
+const rangeLabel = (a, b) => fmtShort(a) + ' – ' + fmtShort(b);
+
+/* ---------- appartementen, prijzen en seizoenen ---------- */
+const APARTMENTS = [
+  { name: 'Alm Blick',   room: '43530', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Stappitz',    room: '43531', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Am Bach',     room: '43532', max: 5, p: { laag: 125, hoog: 170, kerst: 185 } },
+  { name: 'Büro',        room: '43533', max: 2, p: { laag: 87,  hoog: 103, kerst: 125 } },
+  { name: 'Säuleck',     room: '43534', max: 2, p: { laag: 72,  hoog: 88,  kerst: 110 } },
+  { name: 'Dosen',       room: '43535', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Ankogel',     room: '43536', max: 4, p: { laag: 114, hoog: 155, kerst: 170 } },
+  { name: 'Häusler Alm', room: '43537', max: 6, p: { laag: 145, hoog: 210, kerst: 225 } }
+];
+// Begindatum t/m de dag vóór de einddatum. Overige data = laagseizoen.
+const SEASONS = [
+  { from: '2026-12-19', to: '2027-01-02', season: 'kerst' },
+  { from: '2027-01-30', to: '2027-03-07', season: 'hoog' },
+  { from: '2027-07-03', to: '2027-09-05', season: 'hoog' }
+];
+const PRICES_VALID_UNTIL = '2027-10-31';   // daarna: "prijs op aanvraag"
+const FEES = 70 + 15;                       // schoonmaak + schadeverzekering per verblijf
+const TOURIST_TAX = 4.5;                    // toeristenbelasting per persoon per nacht
+
+function seasonOf(iso) {
+  for (const s of SEASONS) if (iso >= s.from && iso < s.to) return s.season;
+  return 'laag';
+}
+// Totaalprijs van het verblijf. guests = aantal personen voor de toeristenbelasting (0 = zonder).
+function stayTotal(apt, arrival, nights, guests) {
+  if (addDays(arrival, nights - 1) > PRICES_VALID_UNTIL) return null;
+  let t = 0;
+  for (let i = 0; i < nights; i++) t += apt.p[seasonOf(addDays(arrival, i))];
+  return t + FEES + TOURIST_TAX * (guests || 0) * nights;   // guests = alleen volwassenen (15+)
+}
+
+/* ---------- bezetting ---------- */
+const DEMO_OCCUPANCY = {
+  rooms: {
+    '43530': [['2026-12-19', '2027-01-02']], '43531': [['2026-12-19', '2027-01-02']],
+    '43532': [['2026-12-19', '2027-01-02']], '43533': [],
+    '43534': [['2026-12-30', '2027-01-03']], '43535': [['2026-12-19', '2027-01-02']],
+    '43536': [['2026-12-26', '2027-01-02']], '43537': [['2026-12-19', '2027-01-02']]
+  }
+};
+let occupancy = null, occupancyAt = 0;
+async function loadOccupancy() {
+  if (DEMO) return DEMO_OCCUPANCY;
+  if (occupancy && Date.now() - occupancyAt < 5 * 60000) return occupancy;
+  const r = await fetch(CONFIG.occupancyUrl + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
+  if (!data || !data.rooms) throw new Error('Ongeldige bezetting');
+  occupancy = data; occupancyAt = Date.now();
+  return data;
+}
+function isFree(occ, apt, arrival, departure) {
+  const ranges = occ.rooms[apt.room];
+  if (!ranges) return false;                         // onbekend = niet als vrij tonen
+  return !ranges.some(([s, e]) => s < departure && e > arrival);
+}
+
+/* ---------- beschikbaarheid berekenen ---------- */
+async function fetchAvailability(arrival, departure, guests, adults) {
+  const occ = await loadOccupancy();
+  const nights = nightsBetween(arrival, departure);
+  const freeOn = (a, d) => APARTMENTS.filter((apt) => isFree(occ, apt, a, d));
+
+  const available = freeOn(arrival, departure)
+    .filter((a) => a.max >= guests)
+    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, adults) }));
+
+  // Combinaties van vrije appartementen (bijv. 2p + 4p voor 6 personen, of 3 appartementen voor 12).
+  // Getoond bij groepen vanaf 5 personen, en altijd als er geen enkel appartement groot genoeg vrij is.
+  // Voorkeur: zo weinig mogelijk appartementen, dan zo weinig mogelijk lege bedden, dan de laagste prijs.
+  const free = freeOn(arrival, departure);
+  let combos = [];
+  if (guests >= 5 || !available.length) {
+    const make = (set) => {
+      const apts = [...set].sort((x, y) => x.max - y.max);
+      const cap = apts.reduce((sum, x) => sum + x.max, 0);
+      if (cap < guests) return null;
+      const parts = apts.map((x) => stayTotal(x, arrival, nights, 0));
+      const total = parts.every((v) => v !== null) ? parts.reduce((a2, v) => a2 + v, 0) + TOURIST_TAX * adults * nights : null;
+      return { names: apts.map((x) => x.name), maxes: apts.map((x) => x.max), cap, total };
+    };
+    for (let i = 0; i < free.length; i++)
+      for (let j = i + 1; j < free.length; j++) { const c = make([free[i], free[j]]); if (c) combos.push(c); }
+    if (!combos.length) {
+      for (let i = 0; i < free.length; i++)
+        for (let j = i + 1; j < free.length; j++)
+          for (let k = j + 1; k < free.length; k++) { const c = make([free[i], free[j], free[k]]); if (c) combos.push(c); }
+    }
+    combos.sort((a2, b2) => (a2.names.length - b2.names.length) || (a2.cap - b2.cap) || ((a2.total ?? Infinity) - (b2.total ?? Infinity)));
+    combos = combos.slice(0, 4);
+  }
+  if (available.length) return { available, alternatives: [], combos, combination: combos[0] || null };
+
+  // Alternatieven: per appartement dat groot genoeg is, de beste vrije periode rond de gewenste data.
+  // Volgorde: zelfde aantal nachten dichtbij (±14 dagen), dan korter verblijf (minimaal de helft,
+  // minstens 2 nachten, ±28 dagen), dan zelfde aantal nachten later (tot 4 maanden).
+  const today = todayIso();
+  const minNights = Math.max(2, Math.ceil(nights / 2));
+  const bestWindow = (apt) => {
+    const ok = (a, n) => a >= today && isFree(occ, apt, a, addDays(a, n));
+    const hit = (a, n) => ({ arrival: a, departure: addDays(a, n), nights: n });
+    for (let i = 1; i <= 14; i++) {
+      for (const a of [addDays(arrival, -i), addDays(arrival, i)]) if (ok(a, nights)) return hit(a, nights);
+    }
+    for (let n = nights - 1; n >= minNights; n--) {
+      for (let i = 0; i <= 28; i++) {
+        for (const a of i ? [addDays(arrival, -i), addDays(arrival, i)] : [arrival]) if (ok(a, n)) return hit(a, n);
+      }
+    }
+    for (let i = 15; i <= 120; i++) { const a = addDays(arrival, i); if (ok(a, nights)) return hit(a, nights); }
+    return null;
+  };
+  const alternatives = APARTMENTS.filter((apt) => apt.max >= guests).map((apt) => {
+    const w = bestWindow(apt);
+    return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, adults) };
+  }).filter(Boolean).sort((x, y) => x.arrival.localeCompare(y.arrival) || x.name.localeCompare(y.name));
+
+  return { available: [], alternatives, combos, combination: combos[0] || null };
+}
+
+/* ---------- weergave stap 1 ---------- */
+// Totaal = volwassenen + kinderen onder 15. Kinderen tellen mee voor de grootte van het appartement,
+// niet voor de toeristenbelasting.
+function setParty(adults, children) {
+  adults = Math.max(1, Math.min(CONFIG.maxGuests, adults));
+  children = Math.max(0, Math.min(CONFIG.maxGuests - adults, children));
+  state.children = children;
+  state.guests = adults + children;
+  $('adults-count').textContent = adults;
+  $('kids-count').textContent = children;
+  $('adults-minus').disabled = adults <= 1;
+  $('kids-minus').disabled = children <= 0;
+  $('adults-plus').disabled = $('kids-plus').disabled = state.guests >= CONFIG.maxGuests;
+}
+const stepParty = (da, dk) => { setParty(state.guests - state.children + da, state.children + dk); scheduleSearch(); };
+
+function button(label, cls, onClick, sub) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = cls;
+  b.textContent = label;
+  if (sub) { const s = document.createElement('span'); s.textContent = sub; b.appendChild(s); }
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function renderActions(mode) {
+  const box = $('plan-actions');
+  box.innerHTML = '';
+  if (mode === 'free') {
+    const a = document.createElement('a');
+    a.className = 'btn primary';
+    a.href = buildBookingUrl(state.arrival, state.departure, state.guests, null);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = t('book_now');
+    a.addEventListener('click', () => { meetZoekNu(); meet('naar_lighthouse'); });
+    box.appendChild(a);
+    box.appendChild(button(t('quote_btn'), 'btn secondary', () => openQuote('algemeen')));
+  } else if (mode === 'full') {
+    box.appendChild(button(t('quote_btn'), 'btn primary', () => openQuote('algemeen')));
+    box.appendChild(button(t('wait_btn'), 'btn secondary', () => openQuote('wachtlijst')));
+  } else {
+    box.appendChild(button(t('quote_btn'), 'btn primary', () => openQuote('algemeen')));
+  }
+}
+
+function showMessage(text, mode) {
+  const r = $('result');
+  r.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'result neutral';
+  const p = document.createElement('p');
+  p.style.margin = '0';
+  p.style.fontSize = '15px';
+  p.textContent = text;
+  div.appendChild(p);
+  r.appendChild(div);
+  renderActions(mode || 'neutral');
+}
+
+// Lijst met appartementen. Elk item: { name, room, max, total } en optioneel eigen data (arrival, departure, nights).
+function pinPreferred(items) {
+  if (typeof PREFER === 'undefined' || !PREFER) return items;
+  const i = items.findIndex((a) => a.room === PREFER.room);
+  if (i <= 0) return items;
+  return [items[i], ...items.slice(0, i), ...items.slice(i + 1)];
+}
+
+// Foto van een appartement tonen/verbergen onder de regel (los van de boekknop).
+function toggleAptPhoto(li, a, btn) {
+  let fig = li.querySelector('.apt-photo');
+  if (fig) { const open = fig.hidden; fig.hidden = !open; btn.setAttribute('aria-expanded', String(open)); return; }
+  fig = document.createElement('figure'); fig.className = 'apt-photo';
+  const img = document.createElement('img');
+  img.src = 'img/apt/' + a.room + '.jpg'; img.alt = t('photo_alt', { n: a.name }); img.loading = 'lazy';
+  fig.appendChild(img); li.appendChild(fig);
+  btn.setAttribute('aria-expanded', 'true');
+}
+
+function aptList(items, arrival, departure, guests, showDates) {
+  const wrap = document.createDocumentFragment();
+  const ul = document.createElement('ul');
+  ul.className = 'apt-list';
+  const LIMIT = $('widget').clientWidth >= 700 ? 99 : 4;
+  items.forEach((a, i) => {
+    const arr = a.arrival || arrival, dep = a.departure || departure;
+    const li = document.createElement('li');
+    if (i >= LIMIT) li.hidden = true;
+    const isPref = typeof PREFER !== 'undefined' && PREFER && a.room === PREFER.room;
+    if (isPref) li.classList.add('preferred');
+    const info = document.createElement('div'); info.className = 'apt-info';
+    const n = document.createElement('strong'); const pre = document.createElement('span'); pre.className = 'apt-pre';
+    pre.textContent = t('apt', { n: '' }).trim() + ' ';
+    const nb = document.createElement('button');
+    nb.type = 'button'; nb.className = 'apt-name'; nb.textContent = a.name;
+    nb.setAttribute('aria-expanded', 'false');
+    nb.title = t('photo_show', { n: a.name });
+    nb.addEventListener('click', () => toggleAptPhoto(li, a, nb));
+    n.append(pre, nb);
+    if (isPref) { const tag = document.createElement('span'); tag.className = 'pref-tag'; tag.textContent = t('pref_tag'); n.append(' ', tag); }
+    const g = document.createElement('span'); g.className = 'apt-meta';
+    g.textContent = a.max ? t('upto', { n: a.max }) : '';
+    if (showDates) {
+      const d = document.createElement('b');
+      d.textContent = rangeLabel(arr, dep).replace(/ /g, '\u00a0') + ' · ' + plural(a.nights, 'night', 'nights').replace(/ /g, '\u00a0');
+      const sep = document.createElement('i'); sep.className = 'sep'; sep.textContent = ' · ';
+      g.append(sep, d);
+    }
+    info.append(n, g);
+    const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(a.total);
+    const b = document.createElement('a');
+    b.className = 'apt-book';
+    b.href = buildBookingUrl(arr, dep, guests, a.room);
+    b.target = '_blank'; b.rel = 'noopener';
+    b.textContent = t('book');
+    b.addEventListener('click', () => { meetZoekNu(); meet('naar_lighthouse', { arrival: arr, departure: dep, apt: a.name }); });
+    b.setAttribute('aria-label', t('book_aria', { n: a.name, r: rangeLabel(arr, dep), p: price(a.total) }));
+    li.append(info, p, b);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+  if (items.length > LIMIT) {
+    const more = button(t('show_all', { n: items.length }), 'more-btn', () => {
+      ul.querySelectorAll('li').forEach((li) => { li.hidden = false; });
+      more.remove();
+    });
+    wrap.appendChild(more);
+  }
+  return wrap;
+}
+
+// Lijst met combinaties van twee appartementen, met knop voor een offerte.
+function comboList(combos, withIntro = true) {
+  const wrap = document.createDocumentFragment();
+  const intro = document.createElement('p'); intro.className = 'small combo-intro';
+  intro.textContent = t(combos.every((c) => c.names.length === 2) ? 'combo_intro' : 'combo_intro_3');
+  intro.hidden = !withIntro;
+  const ul = document.createElement('ul'); ul.className = 'apt-list';
+  combos.forEach((c) => {
+    const li = document.createElement('li');
+    const info = document.createElement('div'); info.className = 'apt-info';
+    const n = document.createElement('strong'); n.textContent = c.names.join(' + ');
+    const g = document.createElement('span'); g.className = 'apt-meta';
+    g.textContent = t('upto', { n: c.maxes.join(' + ') });
+    info.append(n, g);
+    const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(c.total);
+    const b = button(t('combo_btn'), 'apt-book apt-quote', () => openQuote('algemeen', c.names.join(' + ')));
+    b.setAttribute('aria-label', t('combo_btn') + ': ' + c.names.join(' + ') + ', ' + price(c.total));
+    li.append(info, p, b);
+    ul.appendChild(li);
+  });
+  wrap.append(intro, ul);
+  return wrap;
+}
+
+function isKerstPeriode(a, d) {
+  if (!a || !d) return false;
+  const y = Number(a.slice(0, 4));
+  for (const yy of [y - 1, y]) {
+    const start = yy + '-12-17', end = (yy + 1) + '-01-05';   // 17 dec t/m 4 jan
+    if (a < end && d > start) return true;
+  }
+  return false;
+}
+// Kalender nog niet open: in de bezetting staat dan voor elk appartement één lange blokkade (>= 150 dagen) over de hele gezochte periode.
+function kalenderNogNietOpen(a, d) {
+  const occ = occupancy;
+  if (!occ || !occ.rooms || !a || !d) return false;
+  const dagen = (x, y) => (new Date(y) - new Date(x)) / 86400000;
+  return APARTMENTS.every((apt) => (occ.rooms[apt.room] || []).some(([s, e]) => dagen(s, e) >= 150 && s <= a && e >= d));
+}
+function updateKerstNote() {
+  const n = $('kerst-note');
+  if (!n) return;
+  const klaar = state.searched && !$('result').classList.contains('loading') && $('result').querySelector('.result.free, .result.full');
+  const dicht = klaar && kalenderNogNietOpen(state.arrival, state.departure);
+  const kerst = klaar && isKerstPeriode(state.arrival, state.departure);   // kerstbericht gaat voor, ook als de kalender nog niet open is
+  const lr = state.lastResult;
+  const geen = klaar && !dicht && !kerst && !!lr && (!lr.available.length || !!$('result').querySelector('.pref-busy'));   // niets vrij, alleen een combinatie, of de gekozen keuze is bezet
+  n.querySelector('.kn-title').textContent = geen ? '' : t(kerst ? 'kerst_title' : 'dicht_title');
+  n.querySelector('.kn-title').hidden = geen;
+  n.classList.toggle('geen', geen);
+  n.querySelector('.kn-text').textContent = t(geen ? 'geen_text' : kerst ? 'kerst_text' : 'dicht_text');
+  n.hidden = !(dicht || kerst || geen);
+  n.querySelector('.kn-icon svg:not(.kn-kerst)').toggleAttribute('hidden', !!kerst);
+  n.querySelector('.kn-kerst').toggleAttribute('hidden', !kerst);
+  if (dicht) $('footnote').hidden = true;
+  if (dicht) {
+    $('result').innerHTML = '';
+    $('plan-actions').querySelectorAll('button').forEach((bt) => { if (bt.textContent.trim() === t('wait_btn')) bt.remove(); });   // wachtlijst heeft geen zin als de kalender nog niet open is
+  }   // geen "niets vrij" tonen: de kalender is nog niet open
+}
+async function search() {
+  $('kerst-note').hidden = true;
+  await searchCore();
+  updateKerstNote();
+}
+async function searchCore() {
+  state.searched = true;
+  $('widget').classList.add('searched');
+  $('footnote').hidden = false;
+  const { arrival, departure, guests } = state;
+  if (!arrival || !departure) { showMessage(t('err_dates')); return; }
+  if (nightsBetween(arrival, departure) < 1) { showMessage(t('err_order')); return; }
+  if (arrival < todayIso()) { showMessage(t('err_past')); return; }
+
+  const id = ++state.reqId;
+  $('result').classList.add('loading');
+  let data;
+  try {
+    data = await fetchAvailability(arrival, departure, guests, guests - state.children);
+  } catch (e) {
+    if (id !== state.reqId) return;
+    $('result').classList.remove('loading');
+    meetZoek('fout', 0);
+    showMessage(t('err_load'));
+    return;
+  }
+  if (id !== state.reqId) return;
+  $('result').classList.remove('loading');
+  state.lastResult = data;
+  meetZoek(data.available.length ? 'vrij' : data.combos && data.combos.length ? 'combinatie' : 'vol', data.available.length);
+
+  const nights = nightsBetween(arrival, departure);
+  const r = $('result');
+  r.innerHTML = '';
+  const box = document.createElement('div');
+
+  if (data.available.length) {
+    box.className = 'result free';
+    const sorted = [...data.available].sort((a, b) => (a.total ?? Infinity) - (b.total ?? Infinity));
+    const title = document.createElement('span');
+    title.className = 'result-title';
+    title.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+    const tx = document.createElement('span'); tx.className = 'rt-text';
+    const m1 = document.createElement('span'); m1.className = 'rt-main';
+    m1.textContent = t('free', { c: sorted.length }) + ' · ' + plural(nights, 'night', 'nights');
+    const m2 = document.createElement('span'); m2.className = 'rt-price';
+    const cheapest = sorted[0];
+    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) });
+    const sp = document.createElement('span'); sp.className = 'rt-sep'; sp.textContent = ' · ';
+    tx.append(m1, sp, m2);
+    title.appendChild(tx);
+    box.appendChild(title);
+
+    if (PREFER && !sorted.some((a) => a.room === PREFER.room)) {
+      const pb = document.createElement('p'); pb.className = 'small pref-busy';
+      pb.textContent = t('pref_busy', { n: PREFER.name });
+      box.appendChild(pb);
+    }
+    box.appendChild(aptList(pinPreferred(sorted), arrival, departure, guests, false));
+    if (data.combos && data.combos.length) box.appendChild(comboList(data.combos));
+    r.appendChild(box);
+    renderActions('free');
+  } else {
+    const hasCombos = !!(data.combos && data.combos.length);
+    const head = document.createElement('span');
+    head.className = 'result-title';
+    if (hasCombos) {
+      // Geen enkel appartement groot genoeg, maar wel een combinatie: positief melden.
+      box.className = 'result free';
+      head.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+      head.append(t(data.combos.every((c) => c.names.length === 2) ? 'combo_head' : 'combo_head_3',
+        { r: rangeLabel(arrival, departure), g: plural(guests, 'person', 'persons') }));
+      box.append(head, comboList(data.combos, false));
+    } else {
+      box.className = 'result full';
+      head.textContent = t('nothing', { r: rangeLabel(arrival, departure), g: plural(guests, 'person', 'persons') });
+      box.appendChild(head);
+    }
+    if (data.alternatives.length) {
+      const l = document.createElement('p'); l.className = 'small combo-intro';
+      l.textContent = t(hasCombos ? 'alt_intro_single' : 'alt_intro');
+      box.append(l, aptList(pinPreferred(data.alternatives), arrival, departure, guests, true));
+    }
+    if (hasCombos) {
+      // al getoond
+    } else if (!data.alternatives.length && guests > 6) {
+      const l = document.createElement('p'); l.className = 'small';
+      l.textContent = t('group');
+      box.appendChild(l);
+    }
+    r.appendChild(box);
+    renderActions('full');
+  }
+}
+
+/* ---------- stap 2: offerte ---------- */
+function replyDeadline() {
+  let d = toD(todayIso());
+  let added = 0;
+  while (added < CONFIG.replyWithinDays) {
+    d = new Date(d.getTime() + DAY);
+    const wd = d.getUTCDay();
+    if (wd !== 0) added++;            // zondag telt niet mee
+  }
+  return fmtLong(toIso(d));
+}
+
+function updateQuoteSummary() {
+  const a = $('q-arrival').value, b = $('q-departure').value;
+  const n = a && b ? nightsBetween(a, b) : 0;
+  $('quote-summary').textContent = n > 0
+    ? rangeLabel(a, b) + ' ' + toD(b).getUTCFullYear() + ' · ' + plural(n, 'night', 'nights') + ' · ' + plural(state.guests, 'person', 'persons')
+    : t('pick_dates')
+  if (state.quoteApartment && n > 0) $('quote-summary').textContent += ' · ' + state.quoteApartment;
+}
+
+function openQuote(kind, apartment) {
+  state.kind = kind;
+  state.quoteApartment = apartment || null;
+  $('quote-title').textContent = kind === 'wachtlijst' ? t('wait_title') : t('quote_title');
+  $('quote-lead').textContent = kind === 'wachtlijst' ? t('wait_lead') : t('quote_lead');
+  $('q-waitlist').checked = kind === 'wachtlijst';
+  $('q-combine').checked = !!apartment || state.guests > 6 || !!(state.lastResult && !state.lastResult.available.length && state.lastResult.combination);
+  $('q-arrival').value = state.arrival;
+  $('q-departure').value = state.departure;
+  $('q-arrival').min = todayIso();
+  $('q-departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
+  refreshPickers();
+  $('quote-deadline').textContent = kind === 'wachtlijst' ? '' : t('deadline', { d: replyDeadline() });
+  $('send-btn').textContent = kind === 'wachtlijst' ? t('send_wait') : t('send_quote');
+  $('quote-error').hidden = true;
+  updateQuoteSummary();
+  meetZoekNu(); meet('offerte_open', { apt: apartment || (APT_MODE ? APT_MODE.name : '') });
+  show('quote');
+  $('q-name').focus({ preventScroll: true });
+}
+
+function show(view) {
+  $('view-plan').hidden = view !== 'plan';
+  $('view-quote').hidden = view !== 'quote';
+  $('view-sent').hidden = view !== 'sent';
+  if (window.parent === window) window.scrollTo({ top: 0 });
+}
+
+function quoteError(msg, focusId) {
+  const e = $('quote-error');
+  e.textContent = msg;
+  e.hidden = false;
+  if (focusId) $(focusId).focus();
+}
+
+async function sendQuote() {
+  const q = {
+    kind: state.kind,
+    apartment: null,
+    arrival: $('q-arrival').value,
+    departure: $('q-departure').value,
+    guests: state.guests,
+    flexible: $('q-flexible').checked,
+    combine: $('q-combine').checked,
+    waitlist: $('q-waitlist').checked,
+    name: $('q-name').value.trim(),
+    email: $('q-email').value.trim(),
+    phone: $('q-phone').value.trim(),
+    message: $('q-message').value.trim()
+  };
+  if (state.quoteApartment) q.apartment = state.quoteApartment;
+  else if (q.combine && state.lastResult && state.lastResult.combination) q.apartment = state.lastResult.combination.names.join(' + ');
+  if (!q.arrival || !q.departure || nightsBetween(q.arrival, q.departure) < 1) return quoteError(t('q_err_dates'), 'q-arrival');
+  if (!q.name) return quoteError(t('q_err_name'), 'q-name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return quoteError(t('q_err_email'), 'q-email');
+  if (!$('q-consent').checked) return quoteError(t('q_err_consent'), 'q-consent');
+  $('quote-error').hidden = true;
+
+  const n = nightsBetween(q.arrival, q.departure);
+  const yes = (v) => (v ? 'ja' : 'nee');
+  const payload = {
+    _subject: (q.kind === 'wachtlijst' ? 'Wachtlijst: ' : 'Offerte-aanvraag: ') + q.arrival + ' t/m ' + q.departure + ', ' + q.guests + ' pers. [' + LANG.toUpperCase() + ']',
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: q.email,
+    'Soort aanvraag': q.kind === 'wachtlijst' ? 'Wachtlijst' : 'Offerte',
+    'Taal gast': { nl: 'Nederlands', de: 'Duits', en: 'Engels' }[LANG],
+    'Aankomst': q.arrival,
+    'Vertrek': q.departure,
+    'Nachten': n,
+    'Personen': q.guests,
+    'Volwassenen (15+)': q.guests - state.children,
+    'Kinderen onder 15': state.children,
+    'Data flexibel': yes(q.flexible),
+    'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (gekozen/vrij: ' + q.apartment + ')' : ''),
+    'Wachtlijst': yes(q.waitlist),
+    'Naam': q.name,
+    'E-mail': q.email,
+    'Telefoon / WhatsApp': q.phone || '-',
+    'Wensen': q.message || '-'
+  };
+
+  // Direct de bevestiging tonen; het versturen loopt op de achtergrond (FormSubmit reageert soms traag).
+  // Lukt het versturen niet (ook niet na een tweede poging), dan gaat de gast terug naar het formulier,
+  // met alle gegevens nog ingevuld en een foutmelding.
+  $('sent-text').textContent = t(q.kind === 'wachtlijst' ? 'sent_text_wait' : 'sent_text', { n: q.name.split(' ')[0], d: replyDeadline(), e: q.email });
+  $('sent-error').hidden = true;
+  show('sent');
+
+  const post = async () => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONFIG.contactEmail), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+        signal: ctrl.signal
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || ('HTTP ' + r.status));
+    } finally { clearTimeout(timer); }
+  };
+  const gelukt = () => meet(q.kind === 'wachtlijst' ? 'wachtlijst_verzonden' : 'offerte_verzonden', { arrival: q.arrival, departure: q.departure, apt: q.apartment || '' });
+  try {
+    await post();
+    gelukt();
+  } catch (e1) {
+    try {
+      await new Promise((res) => setTimeout(res, 2000));
+      await post();
+      gelukt();
+    } catch (e2) {
+      show('quote');
+      quoteError(t('send_fail', { e: CONFIG.contactEmail }));
+    }
+  }
+}
+
+/* ---------- eigen kalender ---------- */
+const CAL_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+const fmtField = (iso) => iso ? new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(toD(iso)) : '';
+const CAL_TEXT = {
+  nl: { arrival: 'Kies je aankomstdatum', departure: 'Kies je vertrekdatum', prev: 'Vorige maand', next: 'Volgende maand' },
+  de: { arrival: 'Wähle dein Anreisedatum', departure: 'Wähle dein Abreisedatum', prev: 'Vorheriger Monat', next: 'Nächster Monat' },
+  en: { arrival: 'Choose your arrival date', departure: 'Choose your departure date', prev: 'Previous month', next: 'Next month' }
+}[LANG];
+const WEEKDAYS = (() => {
+  const f = new Intl.DateTimeFormat(LOCALE, { weekday: 'short', timeZone: 'UTC' });
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => f.format(new Date(Date.UTC(2024, 0, 1 + i))).replace(/\.$/, '').slice(0, 2)); // 1 jan 2024 = maandag
+})();
+
+function attachPicker(arrId, depId, anchorEl) {
+  const arrIn = $(arrId), depIn = $(depId), arrBtn = $(arrId + '-btn'), depBtn = $(depId + '-btn');
+  const cal = document.createElement('div');
+  cal.className = 'cal'; cal.hidden = true; cal.setAttribute('role', 'dialog');
+  anchorEl.insertAdjacentElement('afterend', cal);
+  let mode = 'arrival', view = null;
+  const fire = (el) => el.dispatchEvent(new Event('change'));
+  const refreshButtons = () => {
+    arrBtn.innerHTML = '<span></span>' + CAL_ICON; arrBtn.firstChild.textContent = fmtField(arrIn.value) || '–';
+    depBtn.innerHTML = '<span></span>' + CAL_ICON; depBtn.firstChild.textContent = fmtField(depIn.value) || '–';
+    arrBtn.closest('.field').classList.toggle('active', !cal.hidden && mode === 'arrival');
+    depBtn.closest('.field').classList.toggle('active', !cal.hidden && mode === 'departure');
+  };
+  const monthStart = (iso) => iso.slice(0, 8) + '01';
+  const addMonths = (iso, n) => { const d = toD(iso); return toIso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1))); };
+  const render = () => {
+    const cols = $('widget').clientWidth >= 700 ? 2 : 1;
+    cal.style.setProperty('--cal-cols', cols);
+    const today = todayIso(), a = arrIn.value, d = depIn.value;
+    cal.innerHTML = '';
+    const hint = document.createElement('p'); hint.className = 'cal-hint'; hint.textContent = CAL_TEXT[mode];
+    const months = document.createElement('div'); months.className = 'cal-months';
+    for (let m = 0; m < cols; m++) {
+      const first = addMonths(view, m);
+      const box = document.createElement('div');
+      const head = document.createElement('div'); head.className = 'cal-head';
+      const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'cal-nav'; prev.textContent = '‹'; prev.setAttribute('aria-label', CAL_TEXT.prev);
+      const next = document.createElement('button'); next.type = 'button'; next.className = 'cal-nav'; next.textContent = '›'; next.setAttribute('aria-label', CAL_TEXT.next);
+      if (m > 0) prev.classList.add('ghost');
+      if (m < cols - 1) next.classList.add('ghost');
+      prev.disabled = monthStart(view) <= monthStart(today);
+      prev.addEventListener('click', () => { view = addMonths(view, -1); render(); });
+      next.addEventListener('click', () => { view = addMonths(view, 1); render(); });
+      const title = document.createElement('span'); title.className = 'cal-title';
+      title.textContent = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(toD(first));
+      head.append(prev, title, next);
+      const grid = document.createElement('div'); grid.className = 'cal-grid';
+      WEEKDAYS.forEach((w) => { const e = document.createElement('span'); e.className = 'cal-wd'; e.textContent = w; grid.appendChild(e); });
+      const offset = (toD(first).getUTCDay() + 6) % 7;
+      for (let k = 0; k < offset; k++) { const e = document.createElement('span'); e.className = 'cal-empty'; grid.appendChild(e); }
+      const fd = toD(first), days = new Date(Date.UTC(fd.getUTCFullYear(), fd.getUTCMonth() + 1, 0)).getUTCDate();
+      for (let n = 1; n <= days; n++) {
+        const iso = first.slice(0, 8) + String(n).padStart(2, '0');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cal-day'; b.textContent = n;
+        b.setAttribute('aria-label', fmtLong(iso));
+        b.disabled = iso < today || (mode === 'departure' && a && iso <= a);
+        if (iso === today) b.classList.add('today');
+        if (a && iso === a) b.classList.add('start');
+        if (d && iso === d) b.classList.add('end');
+        if (a && d && iso > a && iso < d) b.classList.add('in-range');
+        if (a === iso || d === iso) b.setAttribute('aria-pressed', 'true');
+        b.addEventListener('click', () => pick(iso));
+        grid.appendChild(b);
+      }
+      box.append(head, grid);
+      months.appendChild(box);
+    }
+    cal.append(hint, months);
+    refreshButtons();
+  };
+  const pick = (iso) => {
+    if (pick.busy) return;            // dubbele tik negeren
+    pick.busy = true; setTimeout(() => { pick.busy = false; }, 150);
+    if (mode === 'arrival') {
+      arrIn.value = iso;
+      if (depIn.value && depIn.value <= iso) depIn.value = '';
+      mode = 'departure';
+      render();
+    } else {
+      depIn.value = iso;
+      close();
+      fire(arrIn); fire(depIn);
+    }
+  };
+  const open = (which) => {
+    mode = which;
+    const base = (which === 'departure' && arrIn.value) ? arrIn.value : (arrIn.value || todayIso());
+    view = monthStart(base < todayIso() ? todayIso() : base);
+    cal.hidden = false; render();
+  };
+  const close = () => {
+    if (!depIn.value && arrIn.value) depIn.value = addDays(arrIn.value, CONFIG.defaultNights);
+    cal.hidden = true; refreshButtons();
+  };
+  arrBtn.addEventListener('click', () => (cal.hidden || mode !== 'arrival') ? open('arrival') : close());
+  depBtn.addEventListener('click', () => (cal.hidden || mode !== 'departure') ? open('departure') : close());
+  cal.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); fire(arrIn); fire(depIn); arrBtn.focus(); } });
+  document.addEventListener('click', (e) => {
+    // composedPath: ook juist als het aangeklikte element intussen opnieuw is getekend.
+    const path = e.composedPath();
+    if (cal.hidden || path.includes(cal) || path.some((el) => el.classList && el.classList.contains('date-btn'))) return;
+    close(); fire(arrIn); fire(depIn);
+  });
+  return { refresh: refreshButtons, close };
+}
+
+/* ---------- koppelingen ---------- */
+function syncMin() {
+  $('arrival').min = todayIso();
+  $('departure').min = state.arrival ? addDays(state.arrival, 1) : todayIso();
+}
+
+const PICKERS = {};
+const refreshPickers = () => { for (const k in PICKERS) PICKERS[k].refresh(); };
+let searchTimer;
+function scheduleSearch() { if (!state.searched || APT_MODE) return; clearTimeout(searchTimer); searchTimer = setTimeout(search, 200); }
+// Appartementpagina: ?apt=43535 of ?apt=dosen → geen personen, geen resultaten, direct naar dat appartement.
+const APT_MODE = (() => {
+  const v = (new URLSearchParams(location.search).get('apt') || '').toLowerCase().trim();
+  if (!v) return null;
+  const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  return APARTMENTS.find((a) => a.room === v || norm(a.name) === norm(v)) || null;
+})();
+// Vanaf een appartementpagina: ?prefer=ankogel → gewone zoekresultaten, met dat appartement bovenaan.
+const PREFER = (() => {
+  const v = (new URLSearchParams(location.search).get('prefer') || '').toLowerCase().trim();
+  if (!v) return null;
+  const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  return APARTMENTS.find((a) => a.room === v || norm(a.name) === norm(v)) || null;
+})();
+function goToApartment() {
+  const { arrival, departure } = state;
+  if (!arrival || !departure || nightsBetween(arrival, departure) < 1) { showMessage(t(!arrival || !departure ? 'err_dates' : 'err_order')); return; }
+  if (arrival < todayIso()) { showMessage(t('err_past')); return; }
+  $('result').innerHTML = ''; $('plan-actions').innerHTML = '';
+  const url = buildBookingUrl(arrival, departure, state.guests, APT_MODE.room);
+  meet('naar_lighthouse', { apt: APT_MODE.name });
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
+}
+$('search-btn').addEventListener('click', () => (APT_MODE ? goToApartment() : search()));
+
+$('arrival').addEventListener('change', (e) => {
+  state.arrival = e.target.value;
+  if (state.arrival && (!state.departure || state.departure <= state.arrival)) {
+    state.departure = addDays(state.arrival, CONFIG.defaultNights);
+    $('departure').value = state.departure;
+  }
+  syncMin(); refreshPickers(); scheduleSearch();
+});
+$('departure').addEventListener('change', (e) => { state.departure = e.target.value; scheduleSearch(); });
+$('adults-minus').addEventListener('click', () => stepParty(-1, 0));
+$('adults-plus').addEventListener('click', () => stepParty(1, 0));
+$('kids-minus').addEventListener('click', () => stepParty(0, -1));
+$('kids-plus').addEventListener('click', () => stepParty(0, 1));
+$('back-btn').addEventListener('click', () => show('plan'));
+$('again-btn').addEventListener('click', () => show('plan'));
+$('send-btn').addEventListener('click', sendQuote);
+$('q-arrival').addEventListener('change', () => {
+  const a = $('q-arrival').value;
+  if (a && ($('q-departure').value <= a)) $('q-departure').value = addDays(a, CONFIG.defaultNights);
+  refreshPickers();
+  $('q-departure').min = a ? addDays(a, 1) : todayIso();
+  updateQuoteSummary();
+});
+$('q-departure').addEventListener('change', updateQuoteSummary);
+
+/* ---------- hoogte doorgeven aan de pagina (Wix Custom Element) ---------- */
+(function reportHeight() {
+  if (window.parent === window) return;
+  let last = 0;
+  const send = () => {
+    const h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    window.parent.postMessage({ type: 'mallnbach-height', height: h }, '*');
+  };
+  let raf = 0;
+  new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; send(); }); }).observe(document.body);
+  window.addEventListener('load', send);
+  // De pagina kan later klaar zijn dan de zoekbalk en de eerste melding missen: dan vraagt ze de hoogte zelf op.
+  const opnieuw = () => { last = 0; send(); };
+  window.addEventListener('message', e => { if (e.source === window.parent && e.data && e.data.type === 'mallnbach-height-vraag') opnieuw(); });
+  window.addEventListener('pageshow', opnieuw);
+  [500, 1500, 4000].forEach(ms => setTimeout(opnieuw, ms));
+  send();
+})();
+
+/* ---------- start ---------- */
+(function init() {
+  applyStaticTexts();
+  if (APT_MODE) {
+    document.body.classList.add('apt-mode');
+    $('search-btn').textContent = t('check_apt');
+    $('search-btn').setAttribute('aria-label', t('check_apt') + ' – ' + t('apt', { n: APT_MODE.name }));
+  }
+  const params = new URLSearchParams(location.search);
+  const today = todayIso();
+  state.arrival = params.get('arrival') || addDays(today, 14);
+  state.departure = params.get('departure') || addDays(state.arrival, CONFIG.defaultNights);
+  if (!params.get('arrival')) { beginData.arrival = state.arrival; beginData.departure = state.departure; }
+  const kids = parseInt(params.get('children'), 10) || 0;
+  setParty((parseInt(params.get('guests'), 10) || 2 + kids) - kids, kids);
+  $('arrival').value = state.arrival;
+  $('departure').value = state.departure;
+  syncMin();
+  PICKERS.search = attachPicker('arrival', 'departure', document.querySelector('#view-plan .grid3'));
+  PICKERS.quote = attachPicker('q-arrival', 'q-departure', document.querySelector('#view-quote .grid2'));
+  refreshPickers();
+  if (DEMO) {
+    $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Vul occupancyUrl in voor live data uit Lighthouse.';
+    $('footnote').className = 'demo';
+  }
+  if (params.get('arrival')) search();
+  else if (!APT_MODE) loadOccupancy().catch(() => {});
+  // ?view=quote → direct het offerteformulier (voor de knoppen Aanvraag / Vrijblijvende offerte op de website)
+  if (params.get('view') === 'quote') {
+    openQuote('algemeen');
+    if (APT_MODE) { state.quoteApartment = APT_MODE.name; updateQuoteSummary(); }
+  }   // alvast ophalen: eerste zoekopdracht direct klaar
+})();
+</script>
+</body>
+</html>
