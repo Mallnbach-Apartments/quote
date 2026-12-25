@@ -105,8 +105,9 @@
   .kerst-note .kn-icon svg { width: 24px; height: 24px; }
   .kerst-note .kn-icon svg[hidden] { display: none; }
   .kerst-note[hidden] { display: none; }
-  @media (max-width: 600px) { .kerst-note { padding: 20px 18px; grid-template-columns: 1fr; row-gap: 10px; } .kerst-note .kn-icon { grid-row: auto; } .kerst-note .kn-title { align-self: start; } }
+  @media (max-width: 600px) { .kerst-note { padding: 20px 18px; grid-template-columns: 1fr; row-gap: 10px; } .kerst-note .kn-icon { grid-row: auto; } .kerst-note.geen .kn-text { grid-row: auto !important; align-self: start !important; } .kerst-note .kn-title { align-self: start; } }
   .kerst-note p { margin: 0; }
+  .kerst-note.geen .kn-text { align-self: center; grid-row: 1 / span 2; }
   .kerst-note .kn-title { font-size: 15px; font-weight: 500; align-self: end; }
   .kerst-note .kn-text { white-space: pre-line; font-size: 14px; line-height: 1.65; color: #5A5456; }
   .kerst-note .btn { min-height: 38px; padding: 8px 16px; font-size: 13.5px; margin-top: 2px; }
@@ -666,6 +667,7 @@ const I18N = {
     quote_title: 'Vrijblijvende offerte', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     dicht_title: 'Deze data zijn nog niet te boeken', dicht_text: 'Onze kalender voor deze periode is nog niet open. Wil je toch komen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
+    geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en vraag een voorstel op maat aan, dan kijken wij met je mee of er nog mogelijkheden zijn.',
     kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
     send_quote: 'Voorstel op maat', send_wait: 'Op de wachtlijst zetten',
     pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
@@ -700,6 +702,7 @@ const I18N = {
     quote_title: 'Unverbindliches Angebot', quote_lead: 'Wir suchen die beste Möglichkeit für dich und schicken dir ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu deinen Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfährst du es als Erste:r.',
     dicht_title: 'Diese Daten sind noch nicht buchbar', dicht_text: 'Unser Kalender für diesen Zeitraum ist noch nicht geöffnet. Möchtest du trotzdem kommen? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
+    geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und frag einen Vorschlag nach Maß an, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     send_quote: 'Vorschlag nach Maß', send_wait: 'Auf die Warteliste setzen',
     pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
@@ -734,6 +737,7 @@ const I18N = {
     quote_title: 'Free, no-obligation quote', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     dicht_title: 'These dates cannot be booked yet', dicht_text: 'Our calendar for this period is not open yet. Would you still like to come? We are happy to put together a tailored proposal for you: use the button below.',
+    geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and ask for a tailored proposal, and we will look with you to see whether there are still options.',
     kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
     send_quote: 'Tailored proposal', send_wait: 'Join the waiting list',
     pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
@@ -1125,9 +1129,13 @@ function updateKerstNote() {
   const klaar = state.searched && !$('result').classList.contains('loading') && $('result').querySelector('.result.free, .result.full');
   const dicht = klaar && kalenderNogNietOpen(state.arrival, state.departure);
   const kerst = klaar && isKerstPeriode(state.arrival, state.departure);   // kerstbericht gaat voor, ook als de kalender nog niet open is
-  n.querySelector('.kn-title').textContent = t(kerst ? 'kerst_title' : 'dicht_title');
-  n.querySelector('.kn-text').textContent = t(kerst ? 'kerst_text' : 'dicht_text');
-  n.hidden = !(dicht || kerst);
+  const lr = state.lastResult;
+  const geen = klaar && !dicht && !kerst && !!lr && (!lr.available.length || !!$('result').querySelector('.pref-busy'));   // niets vrij, alleen een combinatie, of de gekozen keuze is bezet
+  n.querySelector('.kn-title').textContent = geen ? '' : t(kerst ? 'kerst_title' : 'dicht_title');
+  n.querySelector('.kn-title').hidden = geen;
+  n.classList.toggle('geen', geen);
+  n.querySelector('.kn-text').textContent = t(geen ? 'geen_text' : kerst ? 'kerst_text' : 'dicht_text');
+  n.hidden = !(dicht || kerst || geen);
   n.querySelector('.kn-icon svg:not(.kn-kerst)').toggleAttribute('hidden', !!kerst);
   n.querySelector('.kn-kerst').toggleAttribute('hidden', !kerst);
   if (dicht) $('footnote').hidden = true;
