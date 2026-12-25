@@ -52,3 +52,8 @@ document.addEventListener('click', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { var d = document.querySelector('.drawer'); if (d && !d.hidden) { d.hidden = true; document.body.style.overflow = ''; } }
 });
+/* Bezoekersmeting (public/meting.js). Niet op de testwebsite op github.io. */
+(function () {
+  if (/github\.io$/.test(location.hostname)) return;
+  var s = document.createElement('script'); s.src = '/meting.js'; s.async = true; document.head.appendChild(s);
+})();
