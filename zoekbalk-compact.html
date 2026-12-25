@@ -1120,9 +1120,9 @@ function updateKerstNote() {
   if (!n) return;
   const klaar = state.searched && !$('result').classList.contains('loading') && $('result').querySelector('.result.free, .result.full');
   const dicht = klaar && kalenderNogNietOpen(state.arrival, state.departure);
-  const kerst = klaar && !dicht && isKerstPeriode(state.arrival, state.departure);
-  n.querySelector('.kn-title').textContent = t(dicht ? 'dicht_title' : 'kerst_title');
-  n.querySelector('.kn-text').textContent = t(dicht ? 'dicht_text' : 'kerst_text');
+  const kerst = klaar && isKerstPeriode(state.arrival, state.departure);   // kerstbericht gaat voor, ook als de kalender nog niet open is
+  n.querySelector('.kn-title').textContent = t(kerst ? 'kerst_title' : 'dicht_title');
+  n.querySelector('.kn-text').textContent = t(kerst ? 'kerst_text' : 'dicht_text');
   n.hidden = !(dicht || kerst);
   if (dicht) $('footnote').hidden = true;
   if (dicht) {
