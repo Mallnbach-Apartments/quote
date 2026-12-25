@@ -100,11 +100,13 @@
   }
   .search-btn:hover { background: var(--accent-dark); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .kerst-note { background: #F6F4F1; border-left: 3px solid #9E060E; border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .kerst-note { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+  .kerst-note .kn-icon { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; background: #F6F4F1; color: #9E060E; display: flex; align-items: center; justify-content: center; }
+  .kerst-note .kn-icon svg { width: 20px; height: 20px; }
   .kerst-note[hidden] { display: none; }
   .kerst-note p { margin: 0; }
-  .kerst-note .kn-title { font-size: 14px; font-weight: 600; }
-  .kerst-note .kn-text { font-size: 13.5px; line-height: 1.45; color: #45403F; }
+  .kerst-note .kn-title { font-size: 15px; font-weight: 500; align-self: end; }
+  .kerst-note .kn-text { font-size: 13.5px; line-height: 1.5; color: #5A5456; }
   .kerst-note .btn { min-height: 38px; padding: 8px 16px; font-size: 13.5px; margin-top: 2px; }
   #view-plan .actions:empty, #view-plan #result:empty { display: none; }
   @container (min-width: 700px) {
@@ -539,7 +541,7 @@
       </div>
 
       <div id="result" aria-live="polite"></div>
-      <div id="kerst-note" class="kerst-note" hidden><p class="kn-title"></p><p class="kn-text"></p></div>
+      <div id="kerst-note" class="kerst-note" hidden><span class="kn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><p class="kn-title"></p><p class="kn-text"></p></div>
 
       <div class="actions" id="plan-actions"></div>
       <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
@@ -1122,6 +1124,7 @@ function updateKerstNote() {
   n.querySelector('.kn-title').textContent = t(dicht ? 'dicht_title' : 'kerst_title');
   n.querySelector('.kn-text').textContent = t(dicht ? 'dicht_text' : 'kerst_text');
   n.hidden = !(dicht || kerst);
+  if (dicht) $('footnote').hidden = true;
   if (dicht) {
     $('result').innerHTML = '';
     $('plan-actions').querySelectorAll('button').forEach((bt) => { if (bt.textContent.trim() === t('wait_btn')) bt.remove(); });   // wachtlijst heeft geen zin als de kalender nog niet open is
