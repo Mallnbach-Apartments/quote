@@ -516,6 +516,8 @@
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 15px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { grid-column: 1 / -1; }
   }
+  /* mobiel: volwassenen en kinderen pas tonen na het zoeken */
+  @media (max-width: 600px) { .card:not(.searched) .grid3 .stepper-row { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1167,6 +1169,7 @@ async function search() {
 }
 async function searchCore() {
   state.searched = true;
+  $('widget').classList.add('searched');
   $('footnote').hidden = false;
   const { arrival, departure, guests } = state;
   if (!arrival || !departure) { showMessage(t('err_dates')); return; }
