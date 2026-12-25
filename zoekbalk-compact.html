@@ -527,6 +527,10 @@
     html:not(.popup) .card .apt-list li .apt-book { box-sizing: border-box; flex: 0 0 128px; width: 128px; height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0; white-space: nowrap; }
     html:not(.popup) .card .apt-list li .apt-book:not(.apt-quote) { border: 1px solid var(--accent); }
   }
+  /* elk resultaat in een eigen vak, zodat duidelijk is welke prijs en knop bij welk appartement horen */
+  .card .apt-list { gap: 10px !important; }
+  .card .apt-list li:not([hidden]) { border: 1px solid var(--line-strong) !important; border-radius: 6px !important; padding: 10px 12px !important; margin: 0 !important; background: #F6F4F1 !important; }
+  .card .apt-list li.preferred:not([hidden]) { border-color: var(--accent) !important; }
 </style>
 </head>
 <body>
