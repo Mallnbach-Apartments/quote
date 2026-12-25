@@ -93,7 +93,7 @@
   }
   .lead { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
   .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; gap: 8px; }
   .search-btn {
     min-height: 54px; padding: 0 26px; border: none; border-radius: 12px; background: var(--accent); color: #FFFFFF;
     font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
@@ -135,7 +135,7 @@
   .grid3 .stepper { gap: 6px; }
   .grid3 .round { width: 40px; height: 40px; font-size: 18px; }
   .grid3 .count { font-size: 18px; min-width: 18px; }
-  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid3 .stepper-row, .grid3 .search-btn { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid3 .search-btn { grid-column: 1 / -1; } .grid3 .stepper-row { grid-column: 1 / -1; } }
   .grid3 > * { min-width: 0; }
   /* Smal blok (mobiel): kleiner en rustiger, tekst netjes onder elkaar. */
   @container (max-width: 480px) {
@@ -476,7 +476,7 @@
   @container (min-width: 760px) {
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card { padding: 14px 18px; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto; gap: 10px; align-items: stretch;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) auto auto auto; gap: 10px; align-items: stretch;
     }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .bar-title {
       display: block; margin: 0; align-self: center; padding-right: 8px;
@@ -514,6 +514,7 @@
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .label { font-size: 15px; font-weight: 500; color: var(--ink); }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row .count { font-size: 21px; font-weight: 500; }
     html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .search-btn { min-height: 54px; font-size: 15px; }
+    html.site-nieuw:not(.popup) body:not(.apt-mode) .card .grid3 .stepper-row { grid-column: 1 / -1; }
   }
 </style>
 </head>
@@ -534,11 +535,19 @@
           <input id="departure" type="hidden"><button type="button" class="date-btn" id="departure-btn" aria-haspopup="dialog"></button>
         </div>
       <div class="stepper-row">
-        <span class="label" id="guests-label" data-i18n="guests_short">Pers.</span>
-        <div class="stepper" role="group" aria-labelledby="guests-label">
-          <button type="button" class="round" id="guests-minus" data-i18n-aria="guests_less" aria-label="Minder personen">−</button>
-          <span class="count" id="guests-count" aria-live="polite">2</span>
-          <button type="button" class="round" id="guests-plus" data-i18n-aria="guests_more" aria-label="Meer personen">+</button>
+        <span class="label" id="adults-label" data-i18n="adults_short">Volwassenen</span>
+        <div class="stepper" role="group" aria-labelledby="adults-label">
+          <button type="button" class="round" id="adults-minus" data-i18n-aria="adults_less" aria-label="Minder volwassenen">−</button>
+          <span class="count" id="adults-count" aria-live="polite">2</span>
+          <button type="button" class="round" id="adults-plus" data-i18n-aria="adults_more" aria-label="Meer volwassenen">+</button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <span class="label" id="kids-label" data-i18n="kids_short">Kinderen &lt;15</span>
+        <div class="stepper" role="group" aria-labelledby="kids-label">
+          <button type="button" class="round" id="kids-minus" data-i18n-aria="kids_less" aria-label="Minder kinderen">−</button>
+          <span class="count" id="kids-count" aria-live="polite">0</span>
+          <button type="button" class="round" id="kids-plus" data-i18n-aria="kids_more" aria-label="Meer kinderen">+</button>
         </div>
       </div>
       <button type="button" class="search-btn" id="search-btn" data-i18n="search">Zoeken</button>
@@ -548,7 +557,7 @@
       <div id="kerst-note" class="kerst-note" hidden><span class="kn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><svg class="kn-kerst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M12 3l1.8 3.6-1.8-.6-1.8.6z"/><path d="M12 6.5L7.5 12h2.2L5.5 17h13l-4.2-5h2.2z"/><path d="M12 17v3.5M10 20.5h4"/></svg></span><p class="kn-title"></p><p class="kn-text"></p></div>
 
       <div class="actions" id="plan-actions"></div>
-      <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).</p>
+      <p class="tiny" id="footnote" hidden data-i18n="footnote">Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n. vanaf 15 jaar).</p>
     </div>
   </section>
 
@@ -653,9 +662,9 @@ CONFIG.bookingLanguage = LANG;
 
 const I18N = {
   nl: {
-    title_sr: 'Beschikbaarheid zoeken', bar_title: 'Boek je vakantie', arrival: 'Aankomst', departure: 'Vertrek', guests_short: 'Pers.',
-    guests_less: 'Minder personen', guests_more: 'Meer personen', search: 'Zoeken',
-    footnote: 'Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n.).',
+    title_sr: 'Beschikbaarheid zoeken', bar_title: 'Boek je vakantie', arrival: 'Aankomst', departure: 'Vertrek', adults_short: 'Volwassenen', kids_short: 'Kinderen <15',
+    adults_less: 'Minder volwassenen', adults_more: 'Meer volwassenen', kids_less: 'Minder kinderen onder 15', kids_more: 'Meer kinderen onder 15', search: 'Zoeken',
+    footnote: 'Prijzen incl. schoonmaak, schadeverzekering en toeristenbelasting (€ 4,50 p.p.p.n. vanaf 15 jaar).',
     back: 'Terug naar beschikbaarheid', period: 'Jouw gewenste periode', possible: 'Wat is voor jou mogelijk?',
     flex: 'Mijn data zijn flexibel (± een paar dagen)', combine: 'Twee appartementen combineren is prima',
     waitlist_check: 'Zet me op de wachtlijst als er iets vrijkomt', name: 'Naam', email: 'E-mail',
@@ -688,9 +697,9 @@ const I18N = {
     send_fail: 'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of mail naar {e}.'
   },
   de: {
-    title_sr: 'Verfügbarkeit suchen', bar_title: 'Buche deinen Urlaub', arrival: 'Anreise', departure: 'Abreise', guests_short: 'Pers.',
-    guests_less: 'Weniger Personen', guests_more: 'Mehr Personen', search: 'Suchen',
-    footnote: 'Preise inkl. Endreinigung, Schadensversicherung und Kurtaxe (€ 4,50 pro Person und Nacht).',
+    title_sr: 'Verfügbarkeit suchen', bar_title: 'Buche deinen Urlaub', arrival: 'Anreise', departure: 'Abreise', adults_short: 'Erwachsene', kids_short: 'Kinder <15',
+    adults_less: 'Weniger Erwachsene', adults_more: 'Mehr Erwachsene', kids_less: 'Weniger Kinder unter 15', kids_more: 'Mehr Kinder unter 15', search: 'Suchen',
+    footnote: 'Preise inkl. Endreinigung, Schadensversicherung und Kurtaxe (€ 4,50 pro Person ab 15 Jahren und Nacht).',
     back: 'Zurück zur Verfügbarkeit', period: 'Dein Wunschzeitraum', possible: 'Was ist für dich möglich?',
     flex: 'Meine Reisedaten sind flexibel (± ein paar Tage)', combine: 'Zwei Apartments zu kombinieren ist in Ordnung',
     waitlist_check: 'Auf die Warteliste setzen, falls etwas frei wird', name: 'Name', email: 'E-Mail',
@@ -723,9 +732,9 @@ const I18N = {
     send_fail: 'Deine Anfrage konnte nicht gesendet werden. Bitte versuch es erneut oder schreib an {e}.'
   },
   en: {
-    title_sr: 'Check availability', bar_title: 'Book your holiday', arrival: 'Arrival', departure: 'Departure', guests_short: 'Guests',
-    guests_less: 'Fewer guests', guests_more: 'More guests', search: 'Search',
-    footnote: 'Prices include cleaning, damage insurance and tourist tax (€4.50 per person per night).',
+    title_sr: 'Check availability', bar_title: 'Book your holiday', arrival: 'Arrival', departure: 'Departure', adults_short: 'Adults', kids_short: 'Under 15',
+    adults_less: 'Fewer adults', adults_more: 'More adults', kids_less: 'Fewer children under 15', kids_more: 'More children under 15', search: 'Search',
+    footnote: 'Prices include cleaning, damage insurance and tourist tax (€4.50 per person aged 15+ per night).',
     back: 'Back to availability', period: 'Your preferred dates', possible: 'What works for you?',
     flex: 'My dates are flexible (± a few days)', combine: 'Two apartments combined is fine',
     waitlist_check: 'Add me to the waiting list if something becomes available', name: 'Name', email: 'Email',
@@ -796,7 +805,7 @@ const DEMO = !CONFIG.occupancyUrl;
 const DAY = 86400000;
 const $ = (id) => document.getElementById(id);
 
-const state = { arrival: '', departure: '', guests: 2, kind: 'algemeen', lastResult: null, reqId: 0 };
+const state = { arrival: '', departure: '', guests: 2, children: 0, kind: 'algemeen', lastResult: null, reqId: 0 };
 
 /* ---------- bezoekersmeting ----------
    Geeft de website door wat er gezocht en geklikt wordt (nooit naam, e-mail of andere gegevens van de gast).
@@ -866,7 +875,7 @@ function stayTotal(apt, arrival, nights, guests) {
   if (addDays(arrival, nights - 1) > PRICES_VALID_UNTIL) return null;
   let t = 0;
   for (let i = 0; i < nights; i++) t += apt.p[seasonOf(addDays(arrival, i))];
-  return t + FEES + TOURIST_TAX * (guests || 0) * nights;
+  return t + FEES + TOURIST_TAX * (guests || 0) * nights;   // guests = alleen volwassenen (15+)
 }
 
 /* ---------- bezetting ---------- */
@@ -896,14 +905,14 @@ function isFree(occ, apt, arrival, departure) {
 }
 
 /* ---------- beschikbaarheid berekenen ---------- */
-async function fetchAvailability(arrival, departure, guests) {
+async function fetchAvailability(arrival, departure, guests, adults) {
   const occ = await loadOccupancy();
   const nights = nightsBetween(arrival, departure);
   const freeOn = (a, d) => APARTMENTS.filter((apt) => isFree(occ, apt, a, d));
 
   const available = freeOn(arrival, departure)
     .filter((a) => a.max >= guests)
-    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, guests) }));
+    .map((a) => ({ name: a.name, room: a.room, max: a.max, total: stayTotal(a, arrival, nights, adults) }));
 
   // Combinaties van vrije appartementen (bijv. 2p + 4p voor 6 personen, of 3 appartementen voor 12).
   // Getoond bij groepen vanaf 5 personen, en altijd als er geen enkel appartement groot genoeg vrij is.
@@ -916,7 +925,7 @@ async function fetchAvailability(arrival, departure, guests) {
       const cap = apts.reduce((sum, x) => sum + x.max, 0);
       if (cap < guests) return null;
       const parts = apts.map((x) => stayTotal(x, arrival, nights, 0));
-      const total = parts.every((v) => v !== null) ? parts.reduce((a2, v) => a2 + v, 0) + TOURIST_TAX * guests * nights : null;
+      const total = parts.every((v) => v !== null) ? parts.reduce((a2, v) => a2 + v, 0) + TOURIST_TAX * adults * nights : null;
       return { names: apts.map((x) => x.name), maxes: apts.map((x) => x.max), cap, total };
     };
     for (let i = 0; i < free.length; i++)
@@ -952,19 +961,27 @@ async function fetchAvailability(arrival, departure, guests) {
   };
   const alternatives = APARTMENTS.filter((apt) => apt.max >= guests).map((apt) => {
     const w = bestWindow(apt);
-    return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, guests) };
+    return w && { name: apt.name, room: apt.room, max: apt.max, ...w, total: stayTotal(apt, w.arrival, w.nights, adults) };
   }).filter(Boolean).sort((x, y) => x.arrival.localeCompare(y.arrival) || x.name.localeCompare(y.name));
 
   return { available: [], alternatives, combos, combination: combos[0] || null };
 }
 
 /* ---------- weergave stap 1 ---------- */
-function setGuests(n) {
-  state.guests = Math.max(1, Math.min(CONFIG.maxGuests, n));
-  $('guests-count').textContent = state.guests;
-  $('guests-minus').disabled = state.guests <= 1;
-  $('guests-plus').disabled = state.guests >= CONFIG.maxGuests;
+// Totaal = volwassenen + kinderen onder 15. Kinderen tellen mee voor de grootte van het appartement,
+// niet voor de toeristenbelasting.
+function setParty(adults, children) {
+  adults = Math.max(1, Math.min(CONFIG.maxGuests, adults));
+  children = Math.max(0, Math.min(CONFIG.maxGuests - adults, children));
+  state.children = children;
+  state.guests = adults + children;
+  $('adults-count').textContent = adults;
+  $('kids-count').textContent = children;
+  $('adults-minus').disabled = adults <= 1;
+  $('kids-minus').disabled = children <= 0;
+  $('adults-plus').disabled = $('kids-plus').disabled = state.guests >= CONFIG.maxGuests;
 }
+const stepParty = (da, dk) => { setParty(state.guests - state.children + da, state.children + dk); scheduleSearch(); };
 
 function button(label, cls, onClick, sub) {
   const b = document.createElement('button');
@@ -1160,7 +1177,7 @@ async function searchCore() {
   $('result').classList.add('loading');
   let data;
   try {
-    data = await fetchAvailability(arrival, departure, guests);
+    data = await fetchAvailability(arrival, departure, guests, guests - state.children);
   } catch (e) {
     if (id !== state.reqId) return;
     $('result').classList.remove('loading');
@@ -1329,6 +1346,8 @@ async function sendQuote() {
     'Vertrek': q.departure,
     'Nachten': n,
     'Personen': q.guests,
+    'Volwassenen (15+)': q.guests - state.children,
+    'Kinderen onder 15': state.children,
     'Data flexibel': yes(q.flexible),
     'Combinatie van appartementen': yes(q.combine) + (q.apartment ? ' (gekozen/vrij: ' + q.apartment + ')' : ''),
     'Wachtlijst': yes(q.waitlist),
@@ -1530,8 +1549,10 @@ $('arrival').addEventListener('change', (e) => {
   syncMin(); refreshPickers(); scheduleSearch();
 });
 $('departure').addEventListener('change', (e) => { state.departure = e.target.value; scheduleSearch(); });
-$('guests-minus').addEventListener('click', () => { setGuests(state.guests - 1); scheduleSearch(); });
-$('guests-plus').addEventListener('click', () => { setGuests(state.guests + 1); scheduleSearch(); });
+$('adults-minus').addEventListener('click', () => stepParty(-1, 0));
+$('adults-plus').addEventListener('click', () => stepParty(1, 0));
+$('kids-minus').addEventListener('click', () => stepParty(0, -1));
+$('kids-plus').addEventListener('click', () => stepParty(0, 1));
 $('back-btn').addEventListener('click', () => show('plan'));
 $('again-btn').addEventListener('click', () => show('plan'));
 $('send-btn').addEventListener('click', sendQuote);
@@ -1578,7 +1599,8 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
   state.arrival = params.get('arrival') || addDays(today, 14);
   state.departure = params.get('departure') || addDays(state.arrival, CONFIG.defaultNights);
   if (!params.get('arrival')) { beginData.arrival = state.arrival; beginData.departure = state.departure; }
-  setGuests(parseInt(params.get('guests'), 10) || 2);
+  const kids = parseInt(params.get('children'), 10) || 0;
+  setParty((parseInt(params.get('guests'), 10) || 2 + kids) - kids, kids);
   $('arrival').value = state.arrival;
   $('departure').value = state.departure;
   syncMin();
