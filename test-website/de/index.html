@@ -37,7 +37,8 @@ h1,h2{-webkit-hyphens:manual !important;hyphens:manual !important;overflow-wrap:
 header span.taal.taal{font-size:15px !important;gap:16px !important;font-weight:500 !important}
 @media (max-width:640px){header span.taal.taal{font-size:13.5px !important;gap:10px !important}}
 header span.taal.taal a{color:#221E20 !important;padding:8px 2px}
-@media (max-width:700px){
+@keyframes heroWissel{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}.hero-wissel{animation:heroWissel 20s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.hero-wissel{animation:none !important}}@media (max-width:700px){
+#top.hero-foto>img.hero-wissel{object-position:50% 55% !important}
 .hero-foto:not(#top),.hero-bg{min-height:440px !important}
 .hero-foto:not(#top)>div:not([aria-hidden]),.hero-bg>div{padding:96px 16px 32px !important}
 .hero-foto img[src*="contact-mallnbach-mallnitz"]{object-position:0% 25% !important}
@@ -123,6 +124,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </header>
 <section class="hero-foto" id="top" style="position: relative; min-height: 860px; display: flex; align-items: flex-end; overflow: hidden; background: #3A3436">
 <img alt="Wanderer auf einem Berggipfel mit Blick über die Hohen Tauern bei Mallnitz" decoding="async" fetchpriority="high" sizes="100vw" src="/quote/test-website/img/40f29a2e5b7d5350633f79e526d7854d.jpg" srcset="/quote/test-website/img/w/40f29a2e5b7d5350633f79e526d7854d-640.webp 640w, /quote/test-website/img/w/40f29a2e5b7d5350633f79e526d7854d-1280.webp 1280w, /quote/test-website/img/40f29a2e5b7d5350633f79e526d7854d.jpg 1920w" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover"/>
+<img alt="Kinder rodeln im Schnee in Mallnitz" class="hero-wissel" decoding="async" sizes="100vw" src="/quote/test-website/img/rodelen-met-kinderen-mallnitz.jpg" srcset="/quote/test-website/img/w/rodelen-met-kinderen-mallnitz-640.webp 640w, /quote/test-website/img/w/rodelen-met-kinderen-mallnitz-1280.webp 1280w, /quote/test-website/img/rodelen-met-kinderen-mallnitz.jpg 1440w" style="position: absolute; inset: 0; box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 55%; opacity: 0"/>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34,30,32,0) 0%, rgba(34,30,32,0) 22%, rgba(34,30,32,0) 45%, rgba(34,30,32,0.7) 100%); pointer-events: none"></div>
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
 <div style="color: #FFFFFF; max-width: 820px">
