@@ -447,9 +447,23 @@
 
   /* drie kleine foto's onder elk appartement in de zoekresultaten */
   .apt-thumbs { flex: 1 0 100%; grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 2px; }
+  .card .apt-list:has(.apt-thumbs img.groot) { align-items: start; }
+  .apt-thumbs img { cursor: zoom-in; }
+  .apt-thumbs img.groot { grid-column: 1 / -1; order: -1; cursor: zoom-out; aspect-ratio: 4 / 3; max-height: 420px; }
+  .apt-thumbs img:focus-visible { outline: 2px solid var(--accent, #9E060E); outline-offset: 2px; }
   .apt-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: rgba(34,30,32,0.06); }
   html.site-nieuw .apt-thumbs img { border-radius: 4px; }
   .apt-photo { grid-row: 4; }
+  /* prijs en knop onder de foto's */
+  html .card .apt-list li.has-thumbs.has-thumbs:not([hidden]) { text-align: left; display: flex !important; flex-direction: column; flex-wrap: nowrap !important; align-items: stretch !important; gap: 8px; }
+  .apt-list li.has-thumbs > * { flex: 0 0 auto !important; }
+  .apt-list li.has-thumbs .apt-info { order: 0; }
+  .apt-list li.has-thumbs .apt-photo { order: 1; margin: 0; }
+  .apt-list li.has-thumbs .apt-thumbs { order: 2; margin: 0; }
+  .apt-list li.has-thumbs .apt-foot { order: 3; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .apt-list li.has-thumbs .apt-foot > * { align-self: center !important; }
+  .apt-list li.has-thumbs .apt-foot .apt-price { text-align: left !important; font-size: 18px; }
+  .apt-list li.has-thumbs .apt-foot .apt-book { flex: 0 0 auto; min-width: 130px; justify-content: center; text-align: center; padding: 9px 18px; }
   /* Klikbare appartementnaam met foto */
   .apt-name { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(34,30,32,0.35); text-underline-offset: 3px; }
   .apt-name:hover, .apt-name[aria-expanded="true"] { text-decoration-color: currentColor; }
@@ -1104,17 +1118,29 @@ function aptList(items, arrival, departure, guests, showDates) {
     b.textContent = t('book');
     b.addEventListener('click', () => { meetZoekNu(); meet('naar_lighthouse', { arrival: arr, departure: dep, apt: a.name }); });
     b.setAttribute('aria-label', t('book_aria', { n: a.name, r: rangeLabel(arr, dep), p: price(a.total) }));
-    li.append(info, p, b);
-    if (a.room) {
+    if (!a.room) li.append(info, p, b);
+    else {
       const th = document.createElement('div'); th.className = 'apt-thumbs';
       for (let k = 1; k <= 3; k++) {
         const im = document.createElement('img');
         im.src = 'img/apt/' + a.room + '-' + k + '.jpg'; im.alt = t('photo_alt', { n: a.name }) + ' (' + k + '/3)';
         im.loading = 'lazy'; im.decoding = 'async'; im.width = 480; im.height = 360;
         im.addEventListener('error', () => im.remove());
+        im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-expanded', 'false');
+        const toggle = () => {
+          const open = !im.classList.contains('groot');
+          th.querySelectorAll('img.groot').forEach((x) => { x.classList.remove('groot'); x.setAttribute('aria-expanded', 'false'); });
+          if (open) {
+            if (!im.dataset.big) { im.dataset.big = '1'; im.src = 'img/apt/' + a.room + '-' + k + '-groot.jpg'; }
+            im.classList.add('groot'); im.setAttribute('aria-expanded', 'true');
+          }
+        };
+        im.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+        im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         th.appendChild(im);
       }
-      li.appendChild(th);
+      const foot = document.createElement('div'); foot.className = 'apt-foot'; foot.append(p, b);
+      li.classList.add('has-thumbs'); li.append(info, th, foot);
     }
     ul.appendChild(li);
   });
