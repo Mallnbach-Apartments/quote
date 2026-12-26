@@ -333,7 +333,7 @@ section div.reden-rij>a{flex:0 0 80%!important;width:auto!important;scroll-snap-
    var zoom=function(){wacht=false;var vh=innerHeight;fotos.forEach(function(i){
      var c=i.getBoundingClientRect(); if(!c.height||c.bottom<-50||c.top>vh+50||i.offsetWidth<150)return;
      if(i._r===undefined)i._r=parseFloat(getComputedStyle(i).borderTopLeftRadius)||parseFloat(getComputedStyle(i.parentElement).borderTopLeftRadius)||0;
-     var k=i.offsetHeight, mid=i.parentElement.getBoundingClientRect().top+i.offsetTop+k/2;
+     var k=i.offsetHeight, mid=c.top+c.height/2;
      var p=Math.min(1,Math.max(0,(vh+k/2-mid)/(vh+k))), z=1+0.14*p;
      i.style.transform='scale('+z.toFixed(4)+')';
      i.style.clipPath='inset('+((1-1/z)*50).toFixed(3)+'% round '+(i._r/z).toFixed(2)+'px)';
