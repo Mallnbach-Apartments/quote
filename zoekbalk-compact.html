@@ -851,7 +851,7 @@ const fmtShort = (iso) => {
   return LANG === 'de' ? day + '. ' + month : day + ' ' + month;
 };
 const fmtLong = (iso) => toD(iso).toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const eur = (n) => LANG === 'en' ? '€' + Math.round(n).toLocaleString('en-GB') : '€\u00a0' + Math.round(n).toLocaleString(LOCALE);
+const eur = (n) => LANG === 'en' ? '€' + Math.round(n).toLocaleString('en-GB') : '€\u00a0' + Math.round(n).toLocaleString(LOCALE) + ',-';
 const price = (n) => (n === null || n === undefined) ? t('on_request') : eur(n);
 function todayIso() {
   const now = new Date();
@@ -1221,7 +1221,7 @@ async function searchCore() {
     m1.textContent = sorted.length === 1 ? t('free_one') : t('free', { c: sorted.length });
     const m2 = document.createElement('span'); m2.className = 'rt-price';
     const cheapest = sorted[0];
-    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) + (LANG === 'en' ? '' : ',-') });
+    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) });
     const sp = document.createElement('span'); sp.className = 'rt-sep'; sp.textContent = ' · ';
     tx.append(m1, sp, m2);
     title.appendChild(tx);
