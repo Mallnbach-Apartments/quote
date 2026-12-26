@@ -445,6 +445,11 @@
   html.site-nieuw .more-btn, html.site-nieuw .apt-meta b, html.site-nieuw .apt-info strong, html.site-nieuw .apt-info .apt-dates,
   html.site-nieuw .apt-price, html.site-nieuw .checks legend, html.site-nieuw button { font-weight: 500; }
 
+  /* drie kleine foto's onder elk appartement in de zoekresultaten */
+  .apt-thumbs { flex: 1 0 100%; grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 2px; }
+  .apt-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: rgba(34,30,32,0.06); }
+  html.site-nieuw .apt-thumbs img { border-radius: 4px; }
+  .apt-photo { grid-row: 4; }
   /* Klikbare appartementnaam met foto */
   .apt-name { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(34,30,32,0.35); text-underline-offset: 3px; }
   .apt-name:hover, .apt-name[aria-expanded="true"] { text-decoration-color: currentColor; }
@@ -1100,6 +1105,17 @@ function aptList(items, arrival, departure, guests, showDates) {
     b.addEventListener('click', () => { meetZoekNu(); meet('naar_lighthouse', { arrival: arr, departure: dep, apt: a.name }); });
     b.setAttribute('aria-label', t('book_aria', { n: a.name, r: rangeLabel(arr, dep), p: price(a.total) }));
     li.append(info, p, b);
+    if (a.room) {
+      const th = document.createElement('div'); th.className = 'apt-thumbs';
+      for (let k = 1; k <= 3; k++) {
+        const im = document.createElement('img');
+        im.src = 'img/apt/' + a.room + '-' + k + '.jpg'; im.alt = t('photo_alt', { n: a.name }) + ' (' + k + '/3)';
+        im.loading = 'lazy'; im.decoding = 'async'; im.width = 480; im.height = 360;
+        im.addEventListener('error', () => im.remove());
+        th.appendChild(im);
+      }
+      li.appendChild(th);
+    }
     ul.appendChild(li);
   });
   wrap.appendChild(ul);
