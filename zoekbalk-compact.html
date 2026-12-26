@@ -632,7 +632,7 @@
       <label class="check consent"><input type="checkbox" id="q-consent"> <span><span data-i18n="consent">Ik ga akkoord dat Mallnbach Apartments mijn gegevens gebruikt om deze aanvraag te beantwoorden.</span> <a data-i18n="privacy" href="https://www.mallnbach.com/datenschutz-impressum" target="_blank" rel="noopener" style="color:var(--accent)">Datenschutz</a></span></label>
 
       <p class="error" id="quote-error" role="alert" hidden></p>
-      <button type="button" class="btn primary" id="send-btn" style="flex: 0 0 auto">Voorstel op maat</button>
+      <button type="button" class="btn primary" id="send-btn" style="flex: 0 0 auto">Aanvraag</button>
     </div>
   </section>
 
@@ -689,10 +689,10 @@ const I18N = {
     quote_title: 'Aanvraag', quote_lead: 'Wij zoeken de beste mogelijkheid voor je en sturen een persoonlijk voorstel met boekingslink.',
     wait_title: 'Op de wachtlijst', wait_lead: 'Komt er iets vrij op jouw data, bijvoorbeeld door een annulering? Dan hoor je het als eerste.',
     dicht_title: 'Deze data zijn nog niet te boeken', dicht_text: 'Onze kalender voor deze periode is nog niet open. Wil je toch komen? Wij stellen graag een voorstel op maat voor je samen: gebruik de knop hieronder.',
-    geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en vraag een voorstel op maat aan, dan kijken wij met je mee of er nog mogelijkheden zijn.',
+    geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en stuur een aanvraag, dan kijken wij met je mee of er nog mogelijkheden zijn.',
     kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
-    send_quote: 'Voorstel op maat', send_wait: 'Op de wachtlijst zetten',
-    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
+    send_quote: 'Aanvraag', send_wait: 'Op de wachtlijst zetten',
+    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Aanvraag', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} appartementen vrij', free_one: '1 appartement vrij', from_total: 'vanaf {p}', total: '{p} totaal',
@@ -724,10 +724,10 @@ const I18N = {
     quote_title: 'Anfrage', quote_lead: 'Wir suchen die beste Möglichkeit für dich und schicken dir ein persönliches Angebot mit Buchungslink.',
     wait_title: 'Auf die Warteliste', wait_lead: 'Wird zu deinen Reisedaten etwas frei, zum Beispiel durch eine Stornierung? Dann erfährst du es als Erste:r.',
     dicht_title: 'Diese Daten sind noch nicht buchbar', dicht_text: 'Unser Kalender für diesen Zeitraum ist noch nicht geöffnet. Möchtest du trotzdem kommen? Wir stellen dir gern einen Vorschlag nach Maß zusammen: nutze dafür den Button unten.',
-    geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und frag einen Vorschlag nach Maß an, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
+    geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und schick uns eine Anfrage, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
-    send_quote: 'Vorschlag nach Maß', send_wait: 'Auf die Warteliste setzen',
-    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
+    send_quote: 'Anfrage', send_wait: 'Auf die Warteliste setzen',
+    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Anfrage', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} Apartments frei', free_one: '1 Apartment frei', from_total: 'ab {p}', total: '{p} gesamt',
@@ -759,10 +759,10 @@ const I18N = {
     quote_title: 'Enquiry', quote_lead: 'We will find the best option for you and send you a personal offer with a booking link.',
     wait_title: 'Join the waiting list', wait_lead: 'If something becomes available on your dates, for example through a cancellation, you will be the first to know.',
     dicht_title: 'These dates cannot be booked yet', dicht_text: 'Our calendar for this period is not open yet. Would you still like to come? We are happy to put together a tailored proposal for you: use the button below.',
-    geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and ask for a tailored proposal, and we will look with you to see whether there are still options.',
+    geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and send an enquiry, and we will look with you to see whether there are still options.',
     kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
-    send_quote: 'Tailored proposal', send_wait: 'Join the waiting list',
-    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
+    send_quote: 'Enquiry', send_wait: 'Join the waiting list',
+    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Enquiry', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} apartments available', free_one: '1 apartment available', from_total: 'from {p}', total: '{p} total',
