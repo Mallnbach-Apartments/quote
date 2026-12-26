@@ -695,7 +695,7 @@ const I18N = {
     pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Voorstel op maat', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
-    on_request: 'prijs op aanvraag', free: '{c} vrij', from_total: 'vanaf {p} totaal', total: '{p} totaal',
+    on_request: 'prijs op aanvraag', free: '{c} appartementen vrij', free_one: '1 appartement vrij', from_total: 'vanaf {p}', total: '{p} totaal',
     err_dates: 'Kies je aankomst- en vertrekdatum.', err_order: 'Kies een vertrekdatum na de aankomstdatum.',
     err_past: 'Kies een aankomstdatum vanaf vandaag.',
     err_load: 'De beschikbaarheid kon niet worden geladen. Vraag een vrijblijvende offerte aan, dan kijken wij het voor je na.',
@@ -730,7 +730,7 @@ const I18N = {
     pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Vorschlag nach Maß', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
-    on_request: 'Preis auf Anfrage', free: '{c} frei', from_total: 'ab {p} gesamt', total: '{p} gesamt',
+    on_request: 'Preis auf Anfrage', free: '{c} Apartments frei', free_one: '1 Apartment frei', from_total: 'ab {p}', total: '{p} gesamt',
     err_dates: 'Bitte wähle dein An- und Abreisedatum.', err_order: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
     err_past: 'Bitte wähle ein Anreisedatum ab heute.',
     err_load: 'Die Verfügbarkeit konnte nicht geladen werden. Frag ein unverbindliches Angebot an, wir prüfen es gern für dich.',
@@ -765,7 +765,7 @@ const I18N = {
     pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Tailored proposal', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
-    on_request: 'price on request', free: '{c} available', from_total: 'from {p} total', total: '{p} total',
+    on_request: 'price on request', free: '{c} apartments available', free_one: '1 apartment available', from_total: 'from {p}', total: '{p} total',
     err_dates: 'Please choose your arrival and departure dates.', err_order: 'Please choose a departure date after your arrival date.',
     err_past: 'Please choose an arrival date from today onwards.',
     err_load: 'Availability could not be loaded. Request a free quote and we will check it for you.',
@@ -1218,10 +1218,10 @@ async function searchCore() {
     title.innerHTML = '<span class="dot" aria-hidden="true"></span>';
     const tx = document.createElement('span'); tx.className = 'rt-text';
     const m1 = document.createElement('span'); m1.className = 'rt-main';
-    m1.textContent = t('free', { c: sorted.length }) + ' · ' + plural(nights, 'night', 'nights');
+    m1.textContent = sorted.length === 1 ? t('free_one') : t('free', { c: sorted.length });
     const m2 = document.createElement('span'); m2.className = 'rt-price';
     const cheapest = sorted[0];
-    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) });
+    m2.textContent = cheapest.total == null ? t('on_request') : t('from_total', { p: eur(cheapest.total) + (LANG === 'en' ? '' : ',-') });
     const sp = document.createElement('span'); sp.className = 'rt-sep'; sp.textContent = ' · ';
     tx.append(m1, sp, m2);
     title.appendChild(tx);
