@@ -459,11 +459,16 @@
   .apt-thumbs img:focus-visible { outline: 2px solid var(--accent, #9E060E); outline-offset: 2px; }
   .apt-bigwrap { position: relative; }
   .apt-bigwrap[hidden] { display: none; }
-  .apt-arrow.big { width: 38px; height: 38px; }
+  .apt-arrow.big { width: 40px; height: 40px; }
+  .apt-arrow.big svg { width: 18px; height: 18px; }
   .apt-arrow.big.prev { left: 10px; } .apt-arrow.big.next { right: 10px; }
-  .apt-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; min-width: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: #221E20; font-size: 22px; line-height: 1; box-shadow: 0 1px 6px rgba(0,0,0,0.25); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .apt-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0; min-width: 0; border-radius: 50% !important; border: 1px solid rgba(255,255,255,0.35); background: rgba(34,30,32,0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 20px; font-weight: 300; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+  .apt-close:hover { background: rgba(34,30,32,0.78); }
   .apt-big { touch-action: pan-y; user-select: none; -webkit-user-drag: none; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 420px; object-fit: cover; border-radius: 6px; cursor: zoom-out; background: rgba(34,30,32,0.06); }
-  .apt-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: #221E20; box-shadow: 0 1px 6px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; min-width: 0; }
+  .apt-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; padding: 0; border-radius: 50% !important; border: 1px solid rgba(255,255,255,0.35); background: rgba(34,30,32,0.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; box-shadow: none; display: flex; align-items: center; justify-content: center; cursor: pointer; min-width: 0; transition: background .2s, transform .2s; }
+  .apt-arrow:hover { background: rgba(34,30,32,0.78); }
+  .apt-arrow:active { transform: translateY(-50%) scale(0.94); }
+  .apt-arrow svg { width: 15px; height: 15px; stroke-width: 1.7; }
   .apt-arrow[hidden] { display: none; }
   .apt-arrow.prev { left: 6px; } .apt-arrow.next { right: 6px; }
   /* prijs en knop onder de foto's */
