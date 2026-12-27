@@ -216,13 +216,16 @@ f.addEventListener('submit',function(e){e.preventDefault();fout('');
  var open=f.querySelector('.cf-meer').open;
  var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+f.onderwerp.value,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Onderwerp:f.onderwerp.value,Naam:naam,'E-mail':mail,Bericht:msg,
   Aankomst:f.aankomst.value||'-',Vertrek:f.vertrek.value||'-','Volwassenen (15+)':open?n.volw:'-','Kinderen onder 15':open?n.kind:'-','Voorkeur appartement':apts||'-','Telefoon / WhatsApp':f.telefoon.value.trim()||'-'};
- var btn=f.querySelector('.cf-send');btn.disabled=true;btn.textContent=T.send;
- var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
- fetch('https://formsubmit.co/ajax/'+encodeURIComponent(MAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),signal:c.signal})
- .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
- .then(function(){document.getElementById('cf-ok-naam').textContent=naam.split(' ')[0];document.getElementById('cf-ok-mail').textContent=mail;f.hidden=true;var o=document.getElementById('cf-ok');o.hidden=false;o.scrollIntoView({block:'center',behavior:'smooth'})})
- .catch(function(){btn.disabled=false;btn.textContent=T.btn;fout(T.fail+MAIL+'.')})
- .finally(function(){clearTimeout(t)});
+ var btn=f.querySelector('.cf-send');
+ var o=document.getElementById('cf-ok');
+ document.getElementById('cf-ok-naam').textContent=naam.split(' ')[0];document.getElementById('cf-ok-mail').textContent=mail;
+ f.hidden=true;o.hidden=false;o.scrollIntoView({block:'center',behavior:'smooth'});
+ function post(){var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
+  return fetch('https://formsubmit.co/ajax/'+encodeURIComponent(MAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),keepalive:true,signal:c.signal})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
+  .finally(function(){clearTimeout(t)})}
+ post().catch(function(){return new Promise(function(r){setTimeout(r,2000)}).then(post)})
+ .catch(function(){o.hidden=true;f.hidden=false;btn.disabled=false;fout(T.fail+MAIL+'.');f.scrollIntoView({block:'center',behavior:'smooth'})});
 });})();</script>
 </div>
 </section>
