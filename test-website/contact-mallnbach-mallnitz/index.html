@@ -143,7 +143,7 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <div style="display: flex; gap: 20px; font-size: 15px; font-weight: 500"><a href="https://www.instagram.com/mallnbach.apartments/" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; color: #9E060E; text-decoration: none" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".6"></circle></svg>Instagram</a><a href="https://www.facebook.com/mallnbach.apartments" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; color: #9E060E; text-decoration: none" target="_blank"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></div>
 </div>
 <style>
-#cf button,#cf input,#cf textarea,#cf output,#cf summary,.cf-ok{font-family:inherit}
+#cf button,#cf input,#cf textarea,#cf output,#cf summary,.cf-ok,.cf-ok button{font-family:inherit}
 #cf,.cf-ok{background:#fff;border-radius:6px;padding:40px;display:flex;flex-direction:column;gap:20px;font-family:inherit}
 .cf-ok{align-items:flex-start;gap:12px}.cf-ok[hidden]{display:none}
 .cf-title{margin:0;font-size:26px;font-weight:500}.cf-sub{margin:-12px 0 0;color:#6B6563;font-size:15px}
@@ -167,7 +167,12 @@ a{color:#9E060E}a:hover{color:#7A0409}
 .cf-send{align-self:stretch;background:#9E060E;color:#fff;border:0;font-family:inherit;font-weight:500;font-size:16px;padding:16px 28px;border-radius:4px;cursor:pointer}.cf-send:hover{background:#85050B}.cf-send:disabled{opacity:.6;cursor:wait}
 .cf-note{margin:0;font-size:14px;color:#6B6563}.cf-note a{color:#9E060E}.cf-err{margin:0;color:#9E060E;font-size:14px;font-weight:500}.cf-err[hidden]{display:none}
 .cf-vink{width:56px;height:56px;border-radius:50%;background:#EAF2E7;color:#3F6B3A;display:flex;align-items:center;justify-content:center}.cf-ok h3{margin:4px 0 0;font-size:26px;font-weight:500}.cf-ok p{margin:0;font-size:16px;line-height:1.5}
-@media(max-width:600px){#cf,.cf-ok{padding:24px 20px}}
+.cf-ok,.cf-ok *{font-family:Poppins,system-ui,sans-serif}
+.cf-ok{position:fixed;inset:0;z-index:2000;background:rgba(34,30,32,.55);padding:20px;border-radius:0;align-items:center;justify-content:center;overflow:auto}
+.cf-card{background:#fff;border-radius:8px;padding:36px 32px 28px;max-width:440px;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:cfpop .25s ease-out}
+.cf-close{align-self:stretch;margin-top:8px;background:#9E060E;color:#fff;border:0;border-radius:4px;padding:14px 24px;font-size:16px;font-weight:500;cursor:pointer}.cf-close:hover{background:#85050B}
+@keyframes cfpop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){#cf{padding:24px 20px}.cf-card{padding:28px 22px 22px}}
 </style><form id="cf" novalidate="">
 <h3 class="cf-title">Stuur ons een bericht</h3>
 <p class="cf-sub">Je hoeft maar drie dingen in te vullen. Wij reageren binnen 24 uur.</p>
@@ -177,9 +182,9 @@ a{color:#9E060E}a:hover{color:#7A0409}
 <label><input name="onderwerp" type="radio" value="Iets anders"/><span>Iets anders</span></label>
 </fieldset>
 <label class="cf-f">Je naam<input autocomplete="name" name="naam" required="" type="text"/></label>
-<label class="cf-f">Je e-mailadres<input autocomplete="email" inputmode="email" name="email" required="" type="email"/></label>
+<label class="cf-f">Je e-mailadres<input autocomplete="email" inputmode="email" name="email" required="" type="email"/></label><label class="cf-f">Telefoon of WhatsApp<input autocomplete="tel" inputmode="tel" name="telefoon" placeholder="Optioneel" type="tel"/></label>
 <label class="cf-f">Je vraag<textarea name="bericht" placeholder="Bijvoorbeeld: wij zijn met 4 personen en willen graag in februari skiën." required="" rows="4"></textarea></label>
-<details class="cf-meer"><summary><span aria-hidden="true" class="cf-plus">+</span> Data, gezelschap of telefoonnummer toevoegen <em>(optioneel)</em></summary>
+<details class="cf-meer"><summary><span aria-hidden="true" class="cf-plus">+</span> Data en gezelschap toevoegen <em>(optioneel)</em></summary>
 <div class="cf-meer-in">
 <div class="cf-rij"><label class="cf-f">Aankomst<input name="aankomst" type="date"/></label><label class="cf-f">Vertrek<input name="vertrek" type="date"/></label></div>
 <div class="cf-rij">
@@ -188,14 +193,13 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </div>
 <div class="cf-f"><span>Voorkeur voor een appartement</span>
 <div class="cf-chips"><label><input name="apt" type="checkbox" value="Häusler Alm"/><span>Häusler Alm</span></label><label><input name="apt" type="checkbox" value="Am Bach"/><span>Am Bach</span></label><label><input name="apt" type="checkbox" value="Ankogel"/><span>Ankogel</span></label><label><input name="apt" type="checkbox" value="Stappitz"/><span>Stappitz</span></label><label><input name="apt" type="checkbox" value="Alm Blick"/><span>Alm Blick</span></label><label><input name="apt" type="checkbox" value="Dosen"/><span>Dosen</span></label><label><input name="apt" type="checkbox" value="Büro"/><span>Büro</span></label><label><input name="apt" type="checkbox" value="Säuleck"/><span>Säuleck</span></label></div></div>
-<label class="cf-f">Telefoon of WhatsApp<input autocomplete="tel" inputmode="tel" name="telefoon" type="tel"/></label>
 </div></details>
 <input aria-hidden="true" autocomplete="off" name="_honey" style="position:absolute;left:-9999px;opacity:0" tabindex="-1" type="text"/>
 <p class="cf-err" hidden="" id="cf-err" role="alert"></p>
 <button class="cf-send" type="submit">Verstuur bericht</button>
 <p class="cf-note">Liever direct contact? Bel of app ons op <a href="tel:+436645146964">+43 664 514 6964</a>.</p>
 </form>
-<div class="cf-ok" hidden="" id="cf-ok"><div aria-hidden="true" class="cf-vink"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="30"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><h3>Bedankt, <span id="cf-ok-naam"></span>!</h3><p>We hebben je bericht ontvangen en reageren binnen 24 uur op <b id="cf-ok-mail"></b>.</p><p class="cf-note">Heb je haast? Bel of app ons op <a href="tel:+436645146964">+43 664 514 6964</a>.</p></div><script>(function(){
+<div class="cf-ok" hidden="" id="cf-ok"><div aria-labelledby="cf-ok-t" aria-modal="true" class="cf-card" role="dialog"><div aria-hidden="true" class="cf-vink"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="30"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><h3 id="cf-ok-t">Bedankt, <span id="cf-ok-naam"></span>!</h3><p>We hebben je bericht ontvangen en reageren binnen 24 uur op <b id="cf-ok-mail"></b>.</p><p class="cf-note">Heb je haast? Bel of app ons op <a href="tel:+436645146964">+43 664 514 6964</a>.</p><button class="cf-close" type="button">Sluiten</button></div></div><script>(function(){
 var f=document.getElementById('cf');if(!f)return;var MAIL='info@mallnbach.com';
 var L=(document.documentElement.lang||'nl').slice(0,2);
 var TT={nl:{all:'Vul je naam, e-mailadres en vraag in, dan kunnen we je helpen.',mail:'Dit e-mailadres lijkt niet te kloppen.',leeg:'Dit veld is nog leeg.',send:'Versturen…',btn:'Verstuur bericht',fail:'Versturen lukt nu niet. Probeer het opnieuw, of mail ons op ',subj:'Contactformulier website: '},
@@ -219,14 +223,20 @@ f.addEventListener('submit',function(e){e.preventDefault();fout('');
  var btn=f.querySelector('.cf-send');
  var o=document.getElementById('cf-ok');
  document.getElementById('cf-ok-naam').textContent=naam.split(' ')[0];document.getElementById('cf-ok-mail').textContent=mail;
- f.hidden=true;o.hidden=false;o.scrollIntoView({block:'center',behavior:'smooth'});
+ document.body.appendChild(o);o.hidden=false;document.body.style.overflow='hidden';o.querySelector('.cf-close').focus();
  function post(){var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
   return fetch('https://formsubmit.co/ajax/'+encodeURIComponent(MAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p),keepalive:true,signal:c.signal})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw 0})})
   .finally(function(){clearTimeout(t)})}
  post().catch(function(){return new Promise(function(r){setTimeout(r,2000)}).then(post)})
- .catch(function(){o.hidden=true;f.hidden=false;btn.disabled=false;fout(T.fail+MAIL+'.');f.scrollIntoView({block:'center',behavior:'smooth'})});
-});})();</script>
+ .catch(function(){o.hidden=true;document.body.style.overflow='';btn.disabled=false;fout(T.fail+MAIL+'.')});
+});
+var ok=document.getElementById('cf-ok');
+function sluit(){ok.hidden=true;document.body.style.overflow='';f.reset();n.volw=2;n.kind=0;document.getElementById('cf-volw').textContent='2';document.getElementById('cf-kind').textContent='0';f.querySelector('.cf-meer').open=false;fout('');f.querySelector('.cf-send').disabled=false}
+ok.querySelector('.cf-close').addEventListener('click',sluit);
+ok.addEventListener('click',function(e){if(e.target===ok)sluit()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ok.hidden)sluit()});
+})();</script>
 </div>
 </section>
 <footer style="background: #E8E4E1; color: #45403F; font-size: 14px">
