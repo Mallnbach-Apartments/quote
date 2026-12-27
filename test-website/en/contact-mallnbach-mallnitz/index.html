@@ -220,7 +220,7 @@ f.addEventListener('submit',function(e){e.preventDefault();fout('');
  if(f._honey.value)return;
  var apts=[].map.call(f.querySelectorAll('input[name=apt]:checked'),function(x){return x.value}).join(', ');
  var open=f.querySelector('.cf-meer').open;
- var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+naam,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Naam:naam,'E-mail':mail,Bericht:msg,
+ var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+naam,_template:'table',_captcha:'false',_replyto:mail,Taal:L.toUpperCase(),Naam:naam,'E-mail':mail,Bericht:msg,
   Aankomst:f.aankomst.value||'-',Vertrek:f.vertrek.value||'-','Volwassenen (15+)':open?n.volw:'-','Kinderen onder 15':open?n.kind:'-','Voorkeur appartement':apts||'-','Telefoon / WhatsApp':f.telefoon.value.trim()||'-'};
  var btn=f.querySelector('.cf-send');
  var o=document.getElementById('cf-ok');
