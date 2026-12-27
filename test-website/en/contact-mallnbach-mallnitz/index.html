@@ -182,11 +182,6 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </style><form id="cf" novalidate="">
 <h3 class="cf-title">Send us a message</h3>
 <p class="cf-sub">You only need to fill in three things. We reply within 24 hours.</p>
-<fieldset class="cf-onder"><legend>What is your question about?</legend>
-<label><input checked="" name="onderwerp" type="radio" value="Beschikbaarheid en prijs"/><span>Availability and price</span></label>
-<label><input name="onderwerp" type="radio" value="Vraag over een appartement"/><span>An apartment</span></label>
-<label><input name="onderwerp" type="radio" value="Iets anders"/><span>Something else</span></label>
-</fieldset>
 <label class="cf-f">Your name<input autocomplete="name" name="naam" required="" type="text"/></label>
 <label class="cf-f">Your email address<input autocomplete="email" inputmode="email" name="email" required="" type="email"/></label><label class="cf-f">Phone or WhatsApp<input autocomplete="tel" inputmode="tel" name="telefoon" placeholder="Optional" type="tel"/></label>
 <label class="cf-f">Your question<textarea name="bericht" placeholder="For example: there are four of us and we'd like to go skiing in February." required="" rows="4"></textarea></label>
@@ -224,7 +219,7 @@ f.addEventListener('submit',function(e){e.preventDefault();fout('');
  if(f._honey.value)return;
  var apts=[].map.call(f.querySelectorAll('input[name=apt]:checked'),function(x){return x.value}).join(', ');
  var open=f.querySelector('.cf-meer').open;
- var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+f.onderwerp.value,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Onderwerp:f.onderwerp.value,Naam:naam,'E-mail':mail,Bericht:msg,
+ var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+naam,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Naam:naam,'E-mail':mail,Bericht:msg,
   Aankomst:f.aankomst.value||'-',Vertrek:f.vertrek.value||'-','Volwassenen (15+)':open?n.volw:'-','Kinderen onder 15':open?n.kind:'-','Voorkeur appartement':apts||'-','Telefoon / WhatsApp':f.telefoon.value.trim()||'-'};
  var btn=f.querySelector('.cf-send');
  var o=document.getElementById('cf-ok');

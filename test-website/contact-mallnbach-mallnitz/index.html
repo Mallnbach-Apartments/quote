@@ -182,11 +182,6 @@ a{color:#9E060E}a:hover{color:#7A0409}
 </style><form id="cf" novalidate="">
 <h3 class="cf-title">Stuur ons een bericht</h3>
 <p class="cf-sub">Je hoeft maar drie dingen in te vullen. Wij reageren binnen 24 uur.</p>
-<fieldset class="cf-onder"><legend>Waar gaat je vraag over?</legend>
-<label><input checked="" name="onderwerp" type="radio" value="Beschikbaarheid en prijs"/><span>Beschikbaarheid en prijs</span></label>
-<label><input name="onderwerp" type="radio" value="Vraag over een appartement"/><span>Een appartement</span></label>
-<label><input name="onderwerp" type="radio" value="Iets anders"/><span>Iets anders</span></label>
-</fieldset>
 <label class="cf-f">Je naam<input autocomplete="name" name="naam" required="" type="text"/></label>
 <label class="cf-f">Je e-mailadres<input autocomplete="email" inputmode="email" name="email" required="" type="email"/></label><label class="cf-f">Telefoon of WhatsApp<input autocomplete="tel" inputmode="tel" name="telefoon" placeholder="Optioneel" type="tel"/></label>
 <label class="cf-f">Je vraag<textarea name="bericht" placeholder="Bijvoorbeeld: wij zijn met 4 personen en willen graag in februari skiën." required="" rows="4"></textarea></label>
@@ -224,7 +219,7 @@ f.addEventListener('submit',function(e){e.preventDefault();fout('');
  if(f._honey.value)return;
  var apts=[].map.call(f.querySelectorAll('input[name=apt]:checked'),function(x){return x.value}).join(', ');
  var open=f.querySelector('.cf-meer').open;
- var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+f.onderwerp.value,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Onderwerp:f.onderwerp.value,Naam:naam,'E-mail':mail,Bericht:msg,
+ var p={_subject:'Contactformulier website ('+L.toUpperCase()+'): '+naam,_template:'table',_captcha:'false',Taal:L.toUpperCase(),Naam:naam,'E-mail':mail,Bericht:msg,
   Aankomst:f.aankomst.value||'-',Vertrek:f.vertrek.value||'-','Volwassenen (15+)':open?n.volw:'-','Kinderen onder 15':open?n.kind:'-','Voorkeur appartement':apts||'-','Telefoon / WhatsApp':f.telefoon.value.trim()||'-'};
  var btn=f.querySelector('.cf-send');
  var o=document.getElementById('cf-ok');
