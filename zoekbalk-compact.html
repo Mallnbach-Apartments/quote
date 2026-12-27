@@ -1246,6 +1246,7 @@ async function searchCore() {
   if (id !== state.reqId) return;
   $('result').classList.remove('loading');
   state.lastResult = data;
+  try { if (window.parent !== window) window.parent.postMessage({ type: 'mallnbach-zoek', guests: state.guests }, '*'); } catch (e) {}
   meetZoek(data.available.length ? 'vrij' : data.combos && data.combos.length ? 'combinatie' : 'vol', data.available.length);
 
   const nights = nightsBetween(arrival, departure);

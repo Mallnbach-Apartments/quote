@@ -322,5 +322,5 @@ document.addEventListener('click',function(e){var z=e.target.closest&&e.target.c
 document.querySelectorAll('#seizoenen ul,#karinthie ul').forEach(function(u){u.classList.add('m-hide');var b=document.createElement('button');b.type='button';b.className='m-more';b.textContent=M;
 b.onclick=function(){var o=b.textContent===M;u.classList.toggle('m-hide',!o);b.textContent=o?N:M;b.classList.toggle('open',o)};u.after(b)})})();</script>
 <script defer="" src="/quote/test-website/site.js"></script>
-</body>
+<script>window.addEventListener("message",function(e){try{var d=e.data;if(d&&d.type==="mallnbach-zoek"){var n=parseInt(d.guests,10);if(n>0&&n<20)sessionStorage.setItem("mallnbach_gasten",String(n))}}catch(x){}});</script></body>
 </html>
