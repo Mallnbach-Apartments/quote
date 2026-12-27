@@ -446,25 +446,33 @@
   html.site-nieuw .apt-price, html.site-nieuw .checks legend, html.site-nieuw button { font-weight: 500; }
 
   /* drie kleine foto's onder elk appartement in de zoekresultaten */
-  .apt-thumbs { flex: 1 0 100%; grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 2px; }
   .card .apt-list:has(.apt-thumbs img.groot) { align-items: start; }
-  .apt-thumbs img { cursor: zoom-in; }
-  .apt-thumbs img.groot { grid-column: 1 / -1; order: -1; cursor: zoom-out; aspect-ratio: 4 / 3; max-height: 420px; }
   .apt-thumbs img:focus-visible { outline: 2px solid var(--accent, #9E060E); outline-offset: 2px; }
-  .apt-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: rgba(34,30,32,0.06); }
   html.site-nieuw .apt-thumbs img { border-radius: 4px; }
   .apt-photo { grid-row: 4; }
+  .apt-slider { position: relative; min-width: 0; }
+  .apt-thumbs { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .apt-thumbs::-webkit-scrollbar { display: none; }
+  .apt-thumbs img { flex: 0 0 calc((100% - 12px) / 3); width: calc((100% - 12px) / 3); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; scroll-snap-align: start; cursor: zoom-in; background: rgba(34,30,32,0.06); display: block; }
+  html.site-nieuw .apt-thumbs img { border-radius: 4px; }
+  .apt-thumbs img.groot { outline: 2px solid var(--accent, #9E060E); outline-offset: -2px; cursor: zoom-out; }
+  .apt-thumbs img:focus-visible { outline: 2px solid var(--accent, #9E060E); outline-offset: 2px; }
+  .apt-big { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 420px; object-fit: cover; border-radius: 6px; cursor: zoom-out; background: rgba(34,30,32,0.06); }
+  .apt-big[hidden] { display: none; }
+  .apt-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: #221E20; box-shadow: 0 1px 6px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; min-width: 0; }
+  .apt-arrow[hidden] { display: none; }
+  .apt-arrow.prev { left: 6px; } .apt-arrow.next { right: 6px; }
   /* prijs en knop onder de foto's */
   html .card .apt-list li.has-thumbs.has-thumbs:not([hidden]) { text-align: left; display: flex !important; flex-direction: column; flex-wrap: nowrap !important; align-items: stretch !important; gap: 8px; }
   .apt-list li.has-thumbs > * { flex: 0 0 auto !important; }
   .apt-list li.has-thumbs .apt-info { order: 0; }
   .apt-list li.has-thumbs .apt-photo { order: 1; margin: 0; }
-  .apt-list li.has-thumbs .apt-thumbs { order: 2; margin: 0; }
-  .apt-list li.has-thumbs .apt-foot { order: 3; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .apt-list li.has-thumbs .apt-big { order: 1; margin: 0; }
+  .apt-list li.has-thumbs .apt-slider { order: 2; margin: 0; }
+  .apt-list li.has-thumbs .apt-foot { order: 3; width: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
   .apt-list li.has-thumbs .apt-foot > * { align-self: center !important; }
-  .apt-list li.has-thumbs .apt-foot .apt-book { order: 0; }
-  .apt-list li.has-thumbs .apt-foot .apt-price { order: 1; text-align: right !important; font-size: 18px; }
-  .apt-list li.has-thumbs .apt-foot .apt-book { flex: 0 0 auto; min-width: 130px; justify-content: center; text-align: center; padding: 9px 18px; }
+  .apt-list li.has-thumbs .apt-foot .apt-price { order: 0; text-align: right !important; font-size: 18px; }
+  .apt-list li.has-thumbs .apt-foot .apt-book { order: 1; flex: 0 0 auto; min-width: 130px; justify-content: center; text-align: center; padding: 9px 18px; }
   /* Klikbare appartementnaam met foto */
   .apt-name { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(34,30,32,0.35); text-underline-offset: 3px; }
   .apt-name:hover, .apt-name[aria-expanded="true"] { text-decoration-color: currentColor; }
@@ -712,7 +720,7 @@ const I18N = {
     geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en stuur een aanvraag, dan kijken wij met je mee of er nog mogelijkheden zijn.',
     kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
     send_quote: 'Aanvraag', send_wait: 'Op de wachtlijst zetten',
-    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Aanvraag', wait_btn: 'Wachtlijst',
+    pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', photo_prev: 'Vorige foto\'s', photo_next: 'Volgende foto\'s', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Aanvraag', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} appartementen vrij', free_one: '1 appartement vrij', from_total: 'vanaf {p}', total: '{p} totaal',
@@ -747,7 +755,7 @@ const I18N = {
     geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und schick uns eine Anfrage, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     send_quote: 'Anfrage', send_wait: 'Auf die Warteliste setzen',
-    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Anfrage', wait_btn: 'Warteliste',
+    pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', photo_prev: 'Vorherige Fotos', photo_next: 'Weitere Fotos', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Anfrage', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} Apartments frei', free_one: '1 Apartment frei', from_total: 'ab {p}', total: '{p} gesamt',
@@ -782,7 +790,7 @@ const I18N = {
     geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and send an enquiry, and we will look with you to see whether there are still options.',
     kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
     send_quote: 'Enquiry', send_wait: 'Join the waiting list',
-    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Enquiry', wait_btn: 'Waiting list',
+    pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', photo_prev: 'Previous photos', photo_next: 'More photos', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Enquiry', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} apartments available', free_one: '1 apartment available', from_total: 'from {p}', total: '{p} total',
@@ -839,6 +847,7 @@ const DEMO = !CONFIG.occupancyUrl;
 const DAY = 86400000;
 const $ = (id) => document.getElementById(id);
 
+const FOTO_AANTAL = {"43530": 8, "43531": 9, "43532": 7, "43533": 6, "43534": 8, "43535": 7, "43536": 8, "43537": 9};
 const state = { arrival: '', departure: '', guests: 2, children: 0, kind: 'algemeen', lastResult: null, reqId: 0 };
 
 /* ---------- bezoekersmeting ----------
@@ -1121,27 +1130,42 @@ function aptList(items, arrival, departure, guests, showDates) {
     b.setAttribute('aria-label', t('book_aria', { n: a.name, r: rangeLabel(arr, dep), p: price(a.total) }));
     if (!a.room) li.append(info, p, b);
     else {
+      const N = FOTO_AANTAL[a.room] || 3;
+      const big = document.createElement('img'); big.className = 'apt-big'; big.hidden = true; big.alt = '';
+      const sl = document.createElement('div'); sl.className = 'apt-slider';
       const th = document.createElement('div'); th.className = 'apt-thumbs';
-      for (let k = 1; k <= 3; k++) {
+      let open = null;
+      const close = () => { if (open) { open.classList.remove('groot'); open.setAttribute('aria-expanded', 'false'); open = null; } big.hidden = true; };
+      big.addEventListener('click', (e) => { e.stopPropagation(); close(); });
+      for (let k = 1; k <= N; k++) {
         const im = document.createElement('img');
-        im.src = 'img/apt/' + a.room + '-' + k + '.jpg'; im.alt = t('photo_alt', { n: a.name }) + ' (' + k + '/3)';
+        im.src = 'img/apt/' + a.room + '-' + k + '.jpg'; im.alt = t('photo_alt', { n: a.name }) + ' (' + k + '/' + N + ')';
         im.loading = 'lazy'; im.decoding = 'async'; im.width = 480; im.height = 360;
         im.addEventListener('error', () => im.remove());
         im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-expanded', 'false');
         const toggle = () => {
-          const open = !im.classList.contains('groot');
-          th.querySelectorAll('img.groot').forEach((x) => { x.classList.remove('groot'); x.setAttribute('aria-expanded', 'false'); });
-          if (open) {
-            if (!im.dataset.big) { im.dataset.big = '1'; im.src = 'img/apt/' + a.room + '-' + k + '-groot.jpg'; }
-            im.classList.add('groot'); im.setAttribute('aria-expanded', 'true');
-          }
+          const was = open === im; close();
+          if (was) return;
+          big.src = 'img/apt/' + a.room + '-' + k + '-groot.jpg'; big.alt = im.alt; big.hidden = false;
+          im.classList.add('groot'); im.setAttribute('aria-expanded', 'true'); open = im;
         };
         im.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
         im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
         th.appendChild(im);
       }
+      const arrow = (dir) => {
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'apt-arrow ' + (dir < 0 ? 'prev' : 'next');
+        x.setAttribute('aria-label', t(dir < 0 ? 'photo_prev' : 'photo_next'));
+        x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+        x.addEventListener('click', (e) => { e.stopPropagation(); th.scrollBy({ left: dir * th.clientWidth * 0.9, behavior: 'smooth' }); });
+        return x;
+      };
+      const pv = arrow(-1), nx = arrow(1);
+      const upd = () => { pv.hidden = th.scrollLeft < 8; nx.hidden = th.scrollLeft + th.clientWidth > th.scrollWidth - 8; };
+      th.addEventListener('scroll', upd, { passive: true }); setTimeout(upd, 80); setTimeout(upd, 600); window.addEventListener('resize', upd);
+      sl.append(th, pv, nx);
       const foot = document.createElement('div'); foot.className = 'apt-foot'; foot.append(p, b);
-      li.classList.add('has-thumbs'); li.append(info, th, foot);
+      li.classList.add('has-thumbs'); li.append(info, big, sl, foot);
     }
     ul.appendChild(li);
   });
