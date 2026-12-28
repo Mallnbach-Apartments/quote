@@ -1308,7 +1308,7 @@ async function searchCore() {
   if (id !== state.reqId) return;
   $('result').classList.remove('loading');
   state.lastResult = data;
-  try { if (window.parent !== window) window.parent.postMessage({ type: 'mallnbach-zoek', guests: state.guests }, '*'); } catch (e) {}
+  try { if (window.parent !== window) window.parent.postMessage({ type: 'mallnbach-zoek', guests: state.guests, children: state.children, arrival: state.arrival, departure: state.departure }, '*'); } catch (e) {}
   meetZoek(data.available.length ? 'vrij' : data.combos && data.combos.length ? 'combinatie' : 'vol', data.available.length);
 
   const nights = nightsBetween(arrival, departure);
@@ -1732,7 +1732,7 @@ $('q-departure').addEventListener('change', updateQuoteSummary);
     $('footnote').textContent = 'Demo-modus: voorbeeldbeschikbaarheid. Vul occupancyUrl in voor live data uit Lighthouse.';
     $('footnote').className = 'demo';
   }
-  if (params.get('arrival')) search();
+  if (params.get('arrival') || PREFER) search();
   else if (!APT_MODE) loadOccupancy().catch(() => {});
   // ?view=quote → direct het offerteformulier (voor de knoppen Aanvraag / Vrijblijvende offerte op de website)
   if (params.get('view') === 'quote') {

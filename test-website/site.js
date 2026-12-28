@@ -29,6 +29,15 @@ document.addEventListener('click', function (e) {
     if (!ov) build();
     last = document.activeElement;
     fr.style.height = '260px';
+    /* Vanaf een appartementpagina (prefer=…): neem de eerder gekozen data en gasten mee, dan staan de prijzen direct klaar. */
+    try {
+      if (url.indexOf('prefer=') > -1 && url.indexOf('arrival=') < 0) {
+        var z = JSON.parse(sessionStorage.getItem('mallnbach_zoek') || 'null');
+        if (z && z.arrival && z.departure && z.arrival >= new Date().toISOString().slice(0, 10)) {
+          url += '&arrival=' + encodeURIComponent(z.arrival) + '&departure=' + encodeURIComponent(z.departure) + '&guests=' + (parseInt(z.guests, 10) || 2) + '&children=' + (parseInt(z.children, 10) || 0);
+        }
+      }
+    } catch (x) {}
     fr.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'popup=1';
     ov.hidden = false; document.body.style.overflow = 'hidden';
     ov.querySelector('.mb-x').focus();
@@ -43,6 +52,10 @@ document.addEventListener('click', function (e) {
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.hidden) close(); });
   window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'mallnbach-zoek') {
+      try { if (d.arrival && d.departure) sessionStorage.setItem('mallnbach_zoek', JSON.stringify({ arrival: d.arrival, departure: d.departure, guests: d.guests, children: d.children || 0 })); } catch (x) {}
+    }
     if (!e.data || e.data.type !== 'mallnbach-height') return;
     var h = Math.ceil(e.data.height) + 'px';
     if (fr && e.source === fr.contentWindow) fr.style.height = h;
