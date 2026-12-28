@@ -252,7 +252,8 @@
   .apt-list li.preferred { background: rgba(255, 255, 255, 0.75); }
   .pref-tag { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 1px 7px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: #FFFFFF; border: 1px solid var(--accent); border-radius: 3px; white-space: nowrap; }
   .pref-busy { margin: 2px 0 4px; }
-  .apt-info .pref-tag { color: var(--accent); font-size: 10px; }
+  .apt-info .pref-tag { color: var(--accent); font-size: 12.5px; padding: 3px 10px; margin-left: 8px; font-weight: 600; letter-spacing: 0.05em; border-width: 1.5px; border-radius: 4px; }
+  @media (max-width: 600px) { .apt-info .pref-tag { font-size: 12px; padding: 2px 9px; } }
   .card .apt-list li.preferred { grid-column: 1 / -1; }
   .card .apt-list li.preferred + li { border-top-color: transparent; }
   .apt-meta b { color: var(--ink); font-weight: 600; }
