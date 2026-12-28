@@ -105,7 +105,14 @@
   .kerst-note .kn-icon svg { width: 24px; height: 24px; }
   .kerst-note .kn-icon svg[hidden] { display: none; }
   .kerst-note[hidden] { display: none; }
-  @media (max-width: 600px) { .kerst-note { padding: 20px 18px; grid-template-columns: 1fr; row-gap: 10px; } .kerst-note .kn-icon { grid-row: auto; } .kerst-note.geen .kn-text { grid-row: auto !important; align-self: start !important; } .kerst-note .kn-title { align-self: start; } }
+  @media (max-width: 600px) {
+    .kerst-note { padding: 14px 14px; grid-template-columns: 36px 1fr; column-gap: 12px; row-gap: 4px; align-items: start; }
+    .kerst-note .kn-icon { grid-column: 1; grid-row: 1 / span 2; width: 36px; height: 36px; }
+    .kerst-note .kn-icon svg { width: 19px; height: 19px; }
+    .kerst-note .kn-title { grid-column: 2; grid-row: 1; align-self: start; font-size: 14.5px; }
+    .kerst-note .kn-text { grid-column: 2; grid-row: 2; font-size: 13.5px; line-height: 1.5; }
+    .kerst-note.geen .kn-text { grid-column: 2; grid-row: 1 / span 2 !important; align-self: start !important; }
+  }
   .kerst-note p { margin: 0; }
   .kerst-note.geen .kn-text { align-self: center; grid-row: 1 / span 2; }
   .kerst-note .kn-title { font-size: 15px; font-weight: 500; align-self: end; }
