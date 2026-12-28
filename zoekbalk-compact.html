@@ -262,6 +262,10 @@
   .apt-info .pref-tag { color: var(--accent); font-size: 12.5px; padding: 3px 10px; margin-left: 8px; font-weight: 600; letter-spacing: 0.05em; border-width: 1.5px; border-radius: 4px; }
   @media (max-width: 600px) { .apt-info .pref-tag { font-size: 12px; padding: 2px 9px; } }
   .card .apt-list li.preferred { grid-column: 1 / -1; }
+  .apt-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 6px; padding: 6px 10px; background: #FFFFFF; border: 1px solid var(--accent); border-radius: 6px; font-size: 13px; color: var(--ink); }
+  .apt-alt svg { color: var(--accent); flex-shrink: 0; }
+  .apt-alt-label { color: var(--accent); font-weight: 600; }
+  .apt-alt b { font-weight: 600; }
   .apt-specs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12.5px; color: var(--ink); }
   .apt-specs .spec { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .apt-specs .spec svg { color: var(--accent); flex-shrink: 0; }
@@ -471,6 +475,7 @@
   .apt-thumbs::-webkit-scrollbar { display: none; }
   .apt-thumbs img { flex: 0 0 calc((100% - 12px) / 3); width: calc((100% - 12px) / 3); height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; scroll-snap-align: start; cursor: zoom-in; background: rgba(34,30,32,0.06); display: block; }
   html.site-nieuw .apt-thumbs img { border-radius: 4px; }
+  @media (min-width: 700px) { .apt-thumbs img { flex-basis: calc((100% - 24px) / 5); width: calc((100% - 24px) / 5); } }
   .apt-thumbs img.groot { outline: 2px solid var(--accent, #9E060E); outline-offset: -2px; cursor: zoom-out; }
   .apt-thumbs img:focus-visible { outline: 2px solid var(--accent, #9E060E); outline-offset: 2px; }
   .apt-bigwrap { position: relative; }
@@ -746,7 +751,7 @@ const I18N = {
     geen_text: 'Zie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op en stuur een aanvraag, dan kijken wij met je mee of er nog mogelijkheden zijn.',
     kerst_title: 'Kerst en Oud & Nieuw', kerst_text: 'Rond kerst en oud & nieuw is de vraag groot.\nZie je geen beschikbaarheid op jouw gewenste data voor een vakantiebeleving bij ons? Neem dan nu contact met ons op, en dan kijken wij met je mee of er nog mogelijkheden zijn.',
     send_quote: 'Aanvraag', send_wait: 'Op de wachtlijst zetten',
-    spec_bed: '{n} slaapkamers', spec_studio: 'Studio', spec_balcony: 'Balkon', spec_terrace: 'Terras', spec_roof: 'Dakterras en terras', spec_view: 'Bergzicht', pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', photo_prev: 'Vorige foto\'s', photo_close: 'Foto sluiten', photo_next: 'Volgende foto\'s', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Aanvraag', wait_btn: 'Wachtlijst',
+    spec_bed: '{n} slaapkamers', spec_studio: 'Studio', spec_balcony: 'Balkon', spec_terrace: 'Terras', spec_roof: 'Dakterras en terras', spec_view: 'Bergzicht', alt_label: 'Wel vrij op andere data:', pref_tag: 'Jouw keuze', photo_show: 'Foto van {n} bekijken', photo_alt: 'Appartement {n}', photo_prev: 'Vorige foto\'s', photo_close: 'Foto sluiten', photo_next: 'Volgende foto\'s', pref_busy: '{n} is in deze periode niet vrij. Dit zijn de andere opties:', book_now: 'Direct boeken', check_apt: 'Bekijk & boek', quote_btn: 'Aanvraag', wait_btn: 'Wachtlijst',
     apt: 'Appartement {n}', upto: 'tot {n} pers.', night: 'nacht', nights: 'nachten', person: 'persoon', persons: 'personen',
     book: 'Nu boeken', book_aria: 'Boek appartement {n}, {r}, {p}', show_all: 'Toon alle {n} appartementen',
     on_request: 'prijs op aanvraag', free: '{c} appartementen vrij', free_one: '1 appartement vrij', from_total: 'vanaf {p}', total: '{p} totaal',
@@ -781,7 +786,7 @@ const I18N = {
     geen_text: 'Siehst du für deine Wunschdaten keine Verfügbarkeit für dein Urlaubserlebnis bei uns? Nimm jetzt Kontakt mit uns auf und schick uns eine Anfrage, dann schauen wir gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     kerst_title: 'Weihnachten und Silvester', kerst_text: 'Rund um Weihnachten und Silvester ist die Nachfrage groß.\nDu findest für deine Wunschdaten keine Verfügbarkeit für ein Urlaubserlebnis bei uns? Dann nimm jetzt Kontakt mit uns auf, und wir schauen gemeinsam mit dir, ob es noch Möglichkeiten gibt.',
     send_quote: 'Anfrage', send_wait: 'Auf die Warteliste setzen',
-    spec_bed: '{n} Schlafzimmer', spec_studio: 'Studio', spec_balcony: 'Balkon', spec_terrace: 'Terrasse', spec_roof: 'Dachterrasse und Terrasse', spec_view: 'Bergblick', pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', photo_prev: 'Vorherige Fotos', photo_close: 'Foto schließen', photo_next: 'Weitere Fotos', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Anfrage', wait_btn: 'Warteliste',
+    spec_bed: '{n} Schlafzimmer', spec_studio: 'Studio', spec_balcony: 'Balkon', spec_terrace: 'Terrasse', spec_roof: 'Dachterrasse und Terrasse', spec_view: 'Bergblick', alt_label: 'Frei an anderen Daten:', pref_tag: 'Deine Wahl', photo_show: 'Foto von {n} ansehen', photo_alt: 'Apartment {n}', photo_prev: 'Vorherige Fotos', photo_close: 'Foto schließen', photo_next: 'Weitere Fotos', pref_busy: '{n} ist in diesem Zeitraum nicht frei. Das sind die anderen Möglichkeiten:', book_now: 'Direkt buchen', check_apt: 'Ansehen & buchen', quote_btn: 'Anfrage', wait_btn: 'Warteliste',
     apt: 'Apartment {n}', upto: 'bis {n} Pers.', night: 'Nacht', nights: 'Nächte', person: 'Person', persons: 'Personen',
     book: 'Jetzt buchen', book_aria: 'Apartment {n} buchen, {r}, {p}', show_all: 'Alle {n} Apartments anzeigen',
     on_request: 'Preis auf Anfrage', free: '{c} Apartments frei', free_one: '1 Apartment frei', from_total: 'ab {p}', total: '{p} gesamt',
@@ -816,7 +821,7 @@ const I18N = {
     geen_text: 'Do you not see any availability for your preferred dates for a holiday with us? Get in touch with us now and send an enquiry, and we will look with you to see whether there are still options.',
     kerst_title: 'Christmas and New Year', kerst_text: 'Demand is high around Christmas and New Year.\nNo availability on your preferred dates for a holiday with us? Get in touch now, and we\'ll look with you at whether there are still any options.',
     send_quote: 'Enquiry', send_wait: 'Join the waiting list',
-    spec_bed: '{n} bedrooms', spec_studio: 'Studio', spec_balcony: 'Balcony', spec_terrace: 'Terrace', spec_roof: 'Roof terrace and terrace', spec_view: 'Mountain view', pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', photo_prev: 'Previous photos', photo_close: 'Close photo', photo_next: 'More photos', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Enquiry', wait_btn: 'Waiting list',
+    spec_bed: '{n} bedrooms', spec_studio: 'Studio', spec_balcony: 'Balcony', spec_terrace: 'Terrace', spec_roof: 'Roof terrace and terrace', spec_view: 'Mountain view', alt_label: 'Available on other dates:', pref_tag: 'Your choice', photo_show: 'View photo of {n}', photo_alt: 'Apartment {n}', photo_prev: 'Previous photos', photo_close: 'Close photo', photo_next: 'More photos', pref_busy: '{n} is not available for these dates. Here are the other options:', book_now: 'Book now', check_apt: 'View & book', quote_btn: 'Enquiry', wait_btn: 'Waiting list',
     apt: 'Apartment {n}', upto: 'up to {n} guests', night: 'night', nights: 'nights', person: 'guest', persons: 'guests',
     book: 'Book now', book_aria: 'Book apartment {n}, {r}, {p}', show_all: 'Show all {n} apartments',
     on_request: 'price on request', free: '{c} apartments available', free_one: '1 apartment available', from_total: 'from {p}', total: '{p} total',
@@ -1179,13 +1184,17 @@ function aptList(items, arrival, departure, guests, showDates) {
     if (isPref) { const tag = document.createElement('span'); tag.className = 'pref-tag'; tag.textContent = t('pref_tag'); n.append(' ', tag); }
     const g = document.createElement('span'); g.className = 'apt-meta';
     g.textContent = a.max ? t('upto', { n: a.max }) : '';
+    let altBox = null;
     if (showDates) {
+      altBox = document.createElement('div'); altBox.className = 'apt-alt';
+      altBox.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+      const lab = document.createElement('span'); lab.className = 'apt-alt-label'; lab.textContent = t('alt_label');
       const d = document.createElement('b');
       d.textContent = rangeLabel(arr, dep).replace(/ /g, '\u00a0') + ' · ' + plural(a.nights, 'night', 'nights').replace(/ /g, '\u00a0');
-      const sep = document.createElement('i'); sep.className = 'sep'; sep.textContent = ' · ';
-      g.append(sep, d);
+      altBox.append(lab, d);
     }
     info.append(n, g);
+    if (altBox) info.append(altBox);
     { const sr = specRow(a); if (sr) info.append(sr); }
     const p = document.createElement('span'); p.className = 'apt-price'; p.textContent = price(a.total);
     const b = document.createElement('a');
