@@ -36,6 +36,7 @@
 <script>
   /* Lettertype van mallnbach.com. Aanpassen kan hier, of met ?font=Naam in de link (Google Fonts-naam). */
   (function () {
+    if (window.parent === window) document.documentElement.classList.add('los');
     if (new URLSearchParams(location.search).get('popup')) document.documentElement.classList.add('popup');
     if (new URLSearchParams(location.search).get('site') === 'nieuw') document.documentElement.classList.add('site-nieuw');
     var f = new URLSearchParams(location.search).get('font') || 'Poppins';
@@ -64,6 +65,8 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: transparent; overflow: hidden; }
+  /* losse preview: gewoon scrollen als de pagina niet in een iframe staat */
+  html.los, html.los body { overflow-y: auto; }
   body { padding: 4px 10px 20px; }
   body {
     font-family: var(--font, system-ui, sans-serif);
