@@ -478,6 +478,7 @@
   @media (min-width: 700px) { .apt-thumbs img { flex-basis: calc((100% - 24px) / 5); width: calc((100% - 24px) / 5); } }
   /* prijs direct boven de (grotere) knop, met ruimte erboven en eronder */
   html .card .apt-list li.has-thumbs .apt-foot { flex-direction: column !important; align-items: flex-end !important; justify-content: flex-start !important; gap: 6px !important; margin-top: 12px; padding-bottom: 8px; }
+  html .card .apt-list li.has-thumbs .apt-foot > * { align-self: flex-end !important; }
   html .card .apt-list li.has-thumbs .apt-foot .apt-price { font-size: 19px; line-height: 1.1; text-align: right !important; }
   html .card .apt-list li.has-thumbs .apt-foot .apt-book { box-sizing: border-box; flex: 0 0 auto !important; width: auto !important; min-width: 170px; height: auto !important; padding: 12px 28px !important; font-size: 15px !important; border-radius: 8px; }
   @media (max-width: 600px) {
