@@ -601,6 +601,11 @@
   .card .apt-list { gap: 10px !important; }
   .card .apt-list li:not([hidden]) { border: 1px solid var(--line-strong) !important; border-radius: 6px !important; padding: 10px 12px !important; margin: 0 !important; background: #F6F4F1 !important; }
   .card .apt-list li.preferred:not([hidden]) { border-color: var(--accent) !important; }
+  /* prijs gecentreerd boven de knop, beide even breed en rechts uitgelijnd */
+  html .card .apt-list li.has-thumbs .apt-foot { width: fit-content !important; margin-left: auto !important; align-items: stretch !important; }
+  html .card .apt-list li.has-thumbs .apt-foot > * { align-self: stretch !important; }
+  html .card .apt-list li.has-thumbs .apt-foot .apt-price { text-align: center !important; }
+  html .card .apt-list li.has-thumbs .apt-foot .apt-book { text-align: center; }
 </style>
 </head>
 <body>
