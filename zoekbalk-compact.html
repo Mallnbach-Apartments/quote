@@ -670,6 +670,29 @@
     .apt-detail .row:nth-child(2) { grid-column: 1 / -1; }
     .apt-detail .row:nth-child(2) small { display: block; margin-top: 2px; font-size: 12.5px; color: #6b6560; }
   }
+
+  /* Mobiel v2: kleiner en strakker */
+  @media (max-width: 699px) {
+    .apt-list li.has-thumbs .apt-more { padding-top: 10px; }
+    .apt-desc { font-size: 13px !important; line-height: 1.45; margin: 0 0 10px; }
+    .apt-detail { gap: 8px 10px; }
+    .apt-detail .row { font-size: 12.5px; line-height: 1.3; gap: 7px; align-items: center; }
+    .apt-detail .row svg { width: 16px; height: 16px; margin-top: 0; }
+    .apt-detail .row.wide, .apt-detail .row:nth-child(2) { grid-column: 1 / -1; }
+    .apt-detail .row:nth-child(2) small { font-size: 11.5px; margin-top: 1px; }
+    .apt-detail .row:nth-child(2) { align-items: flex-start; }
+    .apt-detail .row:nth-child(2) svg { margin-top: 1px; }
+    .apt-list li.has-thumbs .apt-info strong { font-size: 17px; }
+    html .card .apt-list li.has-thumbs .apt-foot { margin-top: 8px; }
+    html .card .apt-list li.has-thumbs .apt-foot .apt-price { font-size: 17px !important; }
+    html .card .apt-list li.has-thumbs .apt-foot .apt-book { min-width: 140px; padding: 10px 22px !important; font-size: 14px !important; }
+  }
+
+  @media (max-width: 699px) {
+    .apt-detail .row:nth-child(2) { grid-column: auto; align-items: center; }
+    .apt-detail .row:nth-child(2) small { display: none; }
+    .apt-detail .row:nth-child(2) svg { margin-top: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1059,7 +1082,7 @@ function detailBlock(a) {
   const rows = inf.rows.slice();
   if (SPECS[a.room] && SPECS[a.room].floor) rows.splice(2, 0, ['floor', t('spec_floor'), '']);
   rows.forEach(([ic, tx, sub]) => {
-    const li = document.createElement('div'); li.className = 'row';
+    const li = document.createElement('div'); li.className = 'row' + (tx.length > 21 ? ' wide' : '');
     li.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (DETAIL_ICON[ic] || '') + '</svg>';
     const w = document.createElement('span'); w.textContent = tx; li.appendChild(w);
     if (sub) { const q = document.createElement('small'); q.textContent = sub; w.appendChild(q); }
